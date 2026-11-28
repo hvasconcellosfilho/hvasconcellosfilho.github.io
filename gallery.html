@@ -270,9 +270,9 @@
       background: var(--ink);
       color: #ffffff;
       font-family: "DM Mono", ui-monospace, monospace;
-      font-size: max(9px, calc(8.5 * var(--u)));
-      letter-spacing: 0.12em;
-      padding: calc(5 * var(--u)) calc(10 * var(--u));
+      font-size: max(10px, calc(9.5 * var(--u)));
+      letter-spacing: 0.13em;
+      padding: calc(6 * var(--u)) calc(12 * var(--u));
       border-radius: 99px;
       opacity: 0;
       transition: opacity 0.12s ease;
@@ -282,8 +282,6 @@
 
     #open-pill.show {
       opacity: 1;
-      pointer-events: auto;
-      cursor: pointer;
     }
 
     /* List View */
@@ -525,12 +523,12 @@
 
   <div class="gui" id="gui">
     <div class="gui-arrows">
-      <button type="button" class="arrow-btn" id="btn-next" aria-label="Walk forward">
+      <button type="button" class="arrow-btn" id="btn-next" aria-label="Walk backward">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
           <path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </button>
-      <button type="button" class="arrow-btn" id="btn-prev" aria-label="Walk backward">
+      <button type="button" class="arrow-btn" id="btn-prev" aria-label="Walk forward">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
           <path d="M12 5v14M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
@@ -1618,9 +1616,10 @@
     const hint1El = document.getElementById('hint-1');
     const hint2El = document.getElementById('hint-2');
     const openPillEl = document.getElementById('open-pill');
-    openPillEl.addEventListener('click', () => {
-      if (focusedSlot && !isOverlayOpen()) openLightbox(focusedSlot.photoIdx);
-    });
+    // The pill only appears while the mouse is over the focused photo. Touch screens
+    // cannot hover, so there it stays visible whenever a photo is focused.
+    const canHover = window.matchMedia('(hover: hover)').matches;
+    let pillHover = false;
 
     function setHintMode(focused) {
       if (focused) {
@@ -1804,7 +1803,10 @@
 
       const hit = raycastSlot(e.clientX, e.clientY);
       galleryEl.classList.toggle('hover-print', Boolean(hit));
+      pillHover = Boolean(hit) && hit === focusedSlot;
     });
+
+    galleryEl.addEventListener('pointerleave', () => { pillHover = false; });
 
     galleryEl.addEventListener('pointerup', (e) => {
       if (!pointerDown) return;
@@ -1816,6 +1818,7 @@
 
       if (!dragging && !isOverlayOpen()) {
         const hit = raycastSlot(e.clientX, e.clientY);
+        pillHover = Boolean(hit);
         if (hit) {
           if (focusedSlot === hit) {
             openLightbox(hit.photoIdx);
@@ -1848,8 +1851,8 @@
       targetTh = (Math.round((targetTh - D) / STEP) + dir) * STEP + D;
     }
 
-    document.getElementById('btn-prev').addEventListener('click', () => stepSlot(-1));
-    document.getElementById('btn-next').addEventListener('click', () => stepSlot(1));
+    document.getElementById('btn-prev').addEventListener('click', () => stepSlot(1));
+    document.getElementById('btn-next').addEventListener('click', () => stepSlot(-1));
 
     // --- Opening walk + background music ---
     // The camera drifts slowly forward until the visitor first drags, scrolls or uses the
@@ -2145,7 +2148,7 @@
       applyCameraPose();
 
       // Keep the pill above the focused photo
-      if (focusedSlot && !glide && !isOverlayOpen()) {
+      if (focusedSlot && !glide && !isOverlayOpen() && (!canHover || pillHover)) {
         const rect = getProjectedScreenRect(focusedSlot.art);
         openPillEl.style.left = `${rect.left + rect.width * 0.5}px`;
         openPillEl.style.top = `${Math.max(48, rect.top - 28)}px`;

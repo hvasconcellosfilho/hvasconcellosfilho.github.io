@@ -107,6 +107,45 @@
       visibility: hidden;
     }
 
+    /* After ENTER: the top buttons slide up and the bottom content slides down, out of view.
+       They slide back in (reverse motion) once the visitor has been interacting for a while. */
+    .gui .gui-music,
+    .gui .gui-hint,
+    .gui .gui-caption,
+    .gui .gui-toggle,
+    .gui .gui-arrows {
+      translate: 0 0;
+      transition: translate 0.95s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.3s ease, visibility 0s linear 0s;
+    }
+
+    body.ui-away .gui .gui-music {
+      translate: 0 calc(-1 * max(220px, 32vh));
+    }
+
+    body.ui-away .gui .gui-hint,
+    body.ui-away .gui .gui-caption,
+    body.ui-away .gui .gui-toggle,
+    body.ui-away .gui .gui-arrows {
+      translate: 0 max(340px, 48vh);
+    }
+
+    body.ui-away .gui .gui-music,
+    body.ui-away .gui .gui-hint,
+    body.ui-away .gui .gui-caption,
+    body.ui-away .gui .gui-toggle,
+    body.ui-away .gui .gui-arrows {
+      visibility: hidden;
+      pointer-events: none;
+      transition: translate 0.95s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.3s ease, visibility 0s linear 0.95s;
+    }
+
+    /* On small screens the hint sits at the top, so it leaves upwards with the top buttons */
+    @media (max-width: 819px), (orientation: portrait) and (max-width: 1100px), (orientation: landscape) and (max-height: 500px) {
+      body.ui-away .gui .gui-hint {
+        translate: 0 calc(-1 * max(220px, 32vh));
+      }
+    }
+
     .gui-arrows,
     .gui-toggle,
     .gui-music {
@@ -240,6 +279,44 @@
       letter-spacing: 0.12em;
       line-height: 1.65;
       text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: calc(12 * var(--u));
+    }
+
+    .hint-text {
+      flex: 1;
+      transition: translate 0.5s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.35s ease, visibility 0s linear 0s;
+    }
+
+    .gui-hint.collapsed .hint-text {
+      translate: calc(40 * var(--u)) 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: translate 0.5s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.35s ease, visibility 0s linear 0.5s;
+    }
+
+    .hint-toggle {
+      flex: none;
+      order: -1;
+      padding: calc(8 * var(--u)) calc(10 * var(--u));
+      margin: calc(-8 * var(--u)) 0;
+      font: inherit;
+      letter-spacing: 0;
+      color: var(--ink);
+      line-height: 1;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: opacity 0.25s ease, translate 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    .hint-toggle:hover {
+      opacity: 0.55;
+    }
+
+    /* With the text hidden, the "<" travels to the right-hand edge, in line with the buttons */
+    .gui-hint.collapsed .hint-toggle {
+      translate: var(--hint-shift, 0px) 0;
     }
 
     .gui-toggle {
@@ -454,7 +531,7 @@
     /* Small-screen layout */
     @media (max-width: 819px), (orientation: portrait) and (max-width: 1100px), (orientation: landscape) and (max-height: 500px) {
       .gui-hint {
-        top: 16px;
+        top: 76px;
         left: 16px;
         right: 16px;
         bottom: auto;
@@ -613,8 +690,11 @@
     <button type="button" class="gui-play" id="start-play" aria-label="Enter">ENTER</button>
 
     <div class="gui-hint" id="gui-hint">
-      <span class="mask"><span class="rise" id="hint-1">Scroll or drag to walk round</span></span>
-      <span class="mask"><span class="rise" id="hint-2">Click a photo to look closer</span></span>
+      <div class="hint-text">
+        <span class="mask"><span class="rise" id="hint-1">Scroll or drag to walk round</span></span>
+        <span class="mask"><span class="rise" id="hint-2">Click a photo to look closer</span></span>
+      </div>
+      <button type="button" class="hint-toggle" id="hint-toggle" aria-label="Hide tips" aria-expanded="true">&gt;</button>
     </div>
 
     <div class="gui-toggle" role="tablist" aria-label="View mode">
@@ -1969,10 +2049,30 @@
     // Start button in the middle of the screen: begins the music while the camera keeps drifting.
     const startPlayEl = document.getElementById('start-play');
     function hideStartPlay() { startPlayEl.classList.add('gone'); }
+    // ENTER also clears the interface away; it returns after the visitor has interacted for a bit.
+    const UI_RETURN_DELAY = 2500;  // milliseconds of interaction before the interface slides back
+    let uiReturnTimer = 0;
+    function hideUi() {
+      clearTimeout(uiReturnTimer);
+      uiReturnTimer = 0;
+      document.body.classList.add('ui-away');
+    }
+    function showUi() {
+      clearTimeout(uiReturnTimer);
+      uiReturnTimer = 0;
+      document.body.classList.remove('ui-away');
+    }
+    // A plain click (not a drag) brings the interface straight back.
+    galleryEl.addEventListener('pointerup', (e) => {
+      if (document.body.classList.contains('ui-away') && Math.hypot(e.clientX - downX, e.clientY - downY) <= 6) {
+        showUi();
+      }
+    });
     startPlayEl.addEventListener('click', () => {
       musicWanted = true;
       startMusic();
       hideStartPlay();
+      hideUi();
     });
 
     // Full screen (hidden where the browser does not allow it, e.g. iPhone Safari)
@@ -2021,6 +2121,9 @@
 
     function firstInteraction() {
       hideStartPlay();
+      if (document.body.classList.contains('ui-away') && !uiReturnTimer) {
+        uiReturnTimer = setTimeout(showUi, UI_RETURN_DELAY);
+      }
       setAutoWalk(false);
       if (!musicWanted) {
         musicWanted = true;
@@ -2029,7 +2132,6 @@
     }
 
     musicBtn.addEventListener('click', () => {
-      hideStartPlay();
       musicMuted = !musicMuted;
       musicBtn.classList.toggle('muted', musicMuted);
       musicBtn.setAttribute('aria-pressed', String(musicMuted));
@@ -2053,6 +2155,26 @@
     document.getElementById('btn-next').addEventListener('click', firstInteraction);
     window.addEventListener('keydown', (e) => {
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) firstInteraction();
+    });
+
+    // The ">" next to the tips hides them; it turns into "<" to bring them back.
+    const hintBoxEl = document.getElementById('gui-hint');
+    const hintToggleEl = document.getElementById('hint-toggle');
+    const hintTextEl = document.querySelector('.hint-text');
+    function updateHintShift() {
+      const gap = parseFloat(getComputedStyle(hintBoxEl).columnGap) || 0;
+      const pad = parseFloat(getComputedStyle(hintToggleEl).paddingRight) || 0;
+      hintBoxEl.style.setProperty('--hint-shift', `${hintTextEl.offsetWidth + gap + pad}px`);
+    }
+    updateHintShift();
+    if (window.ResizeObserver) new ResizeObserver(updateHintShift).observe(hintTextEl);
+    window.addEventListener('resize', updateHintShift);
+    hintToggleEl.addEventListener('click', () => {
+      updateHintShift();
+      const hidden = hintBoxEl.classList.toggle('collapsed');
+      hintToggleEl.setAttribute('aria-expanded', String(!hidden));
+      hintToggleEl.setAttribute('aria-label', hidden ? 'Show tips' : 'Hide tips');
+      hintToggleEl.textContent = hidden ? '<' : '>';
     });
 
     // --- List View ---

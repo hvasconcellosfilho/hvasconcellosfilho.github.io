@@ -10,18 +10,19 @@
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
       }
     }
   </script>
   <style>
     :root {
-      --wall: #FFF9EC;
-      --ink: #3A3550;
-      --ink-60: rgba(58, 53, 80, .6);
-      --ink-35: rgba(58, 53, 80, .35);
-      --ink-15: rgba(58, 53, 80, .15);
-      --page: #FFF9EF;
+      --wall: #eeeeee;
+      --ink: #141415;
+      --ink-60: rgba(11, 11, 11, 0.6);
+      --ink-35: rgba(13, 13, 14, 0.35);
+      --ink-15: rgba(13, 13, 14, 0.15);
+      --page: #d7d6d6;
       --u: min(calc(100vw / 1440), calc(100vh / 900));
     }
 
@@ -107,8 +108,24 @@
     }
 
     .gui-arrows,
-    .gui-toggle {
+    .gui-toggle,
+    .gui-music {
       pointer-events: auto;
+    }
+
+    .gui-music {
+      position: absolute;
+      top: calc(27 * var(--u));
+      right: calc(27 * var(--u));
+    }
+
+    .music-btn .slash {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .music-btn.muted .slash {
+      opacity: 1;
     }
 
     .mask {
@@ -287,7 +304,7 @@
       break-inside: avoid;
       cursor: zoom-in;
       overflow: hidden;
-      background: #F6EAD8;
+      background: #E2E2E2;
     }
 
     .list-grid img {
@@ -331,7 +348,7 @@
 
     .lightbox .lb-btn {
       position: absolute;
-      color: #FFF9EC;
+      color: #eeeeee;
       font-family: "DM Mono", ui-monospace, monospace;
       font-size: 13px;
       letter-spacing: 0.12em;
@@ -404,6 +421,11 @@
         bottom: 20px;
       }
 
+      .gui-music {
+        top: 16px;
+        right: 16px;
+      }
+
       .arrow-btn {
         width: 44px;
         height: 44px;
@@ -455,6 +477,11 @@
         bottom: 20px;
       }
 
+      .gui-music {
+        top: 16px;
+        right: 16px;
+      }
+
       .gui-toggle {
         top: 16px;
         right: 16px;
@@ -477,14 +504,25 @@
 
   <div class="gui" id="gui">
     <div class="gui-arrows">
-      <button type="button" class="arrow-btn" id="btn-prev" aria-label="Walk backward">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-          <path d="M19 12H5M11 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </button>
       <button type="button" class="arrow-btn" id="btn-next" aria-label="Walk forward">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-          <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <button type="button" class="arrow-btn" id="btn-prev" aria-label="Walk backward">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M12 5v14M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="gui-music">
+      <button type="button" class="arrow-btn music-btn" id="btn-music" aria-label="Mute music" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V6l10-2v12" />
+          <circle cx="6.5" cy="18" r="2.5" />
+          <circle cx="16.5" cy="16" r="2.5" />
+          <path class="slash" d="M3 3l18 18" />
         </svg>
       </button>
     </div>
@@ -505,6 +543,8 @@
     </div>
   </div>
 
+  <audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
+
   <div id="open-pill">OPEN THE PHOTO</div>
 
   <section id="list" aria-hidden="true">
@@ -521,6 +561,7 @@
 
   <script type="module">
     import * as THREE from 'three';
+    import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
     // --- Photos ---
     // Paths are relative to this page, so gallery.html must sit next to the photos/ folder.
@@ -735,8 +776,8 @@
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#FFF9EC');
-    scene.fog = new THREE.Fog('#FFF9EC', 10, 46);
+    scene.background = new THREE.Color('#EEEEEE');
+    scene.fog = new THREE.Fog('#EEEEEE', 10, 46);
 
     const camera = new THREE.PerspectiveCamera(
       window.innerWidth >= window.innerHeight ? 56 : 70,
@@ -768,9 +809,9 @@
       c.height = 1024;
       const ctx = c.getContext('2d');
       const g = ctx.createRadialGradient(512, 512, 512 * 12.2 / 18, 512, 512, 512);
-      g.addColorStop(0, '#EDD6B0');
-      g.addColorStop(0.55, '#F3E1C3');
-      g.addColorStop(1, '#EFDAB8');
+      g.addColorStop(0, '#CFCECE');
+      g.addColorStop(0.55, '#D7D6D6');
+      g.addColorStop(1, '#D2D1D1');
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, 1024, 1024);
       const tex = new THREE.CanvasTexture(c);
@@ -795,7 +836,7 @@
     const outerWall = new THREE.Mesh(
       new THREE.CylinderGeometry(18, 18, 6.2, 160, 1, true),
       new THREE.MeshBasicMaterial({
-        map: makeVerticalGradientTexture([[0, '#F5EBD8'], [0.2, '#FBF3E3'], [0.6, '#FBF3E3'], [0.86, '#F8EDD9'], [1, '#EFDFC4']]),
+        map: makeVerticalGradientTexture([[0, '#E6E6E6'], [0.2, '#F0F0F0'], [0.6, '#F0F0F0'], [0.86, '#EAEAEA'], [1, '#DCDCDC']]),
         side: THREE.BackSide
       })
     );
@@ -805,7 +846,7 @@
     const innerPillar = new THREE.Mesh(
       new THREE.CylinderGeometry(12.2, 12.2, 6.2, 120, 1, true),
       new THREE.MeshBasicMaterial({
-        map: makeVerticalGradientTexture([[0, '#F7EEDD'], [0.3, '#FFFAF0'], [0.8, '#FDF5E6'], [1, '#F1E1C6']]),
+        map: makeVerticalGradientTexture([[0, '#E9E9E9'], [0.3, '#F4F4F4'], [0.8, '#F0F0F0'], [1, '#E0E0E0']]),
         side: THREE.FrontSide
       })
     );
@@ -821,7 +862,7 @@
 
     const ceilingMesh = new THREE.Mesh(
       new THREE.CircleGeometry(18, 160),
-      new THREE.MeshBasicMaterial({ color: '#FAF1E0', side: THREE.BackSide })
+      new THREE.MeshBasicMaterial({ color: '#EBEBEB', side: THREE.BackSide })
     );
     ceilingMesh.rotation.x = -Math.PI / 2;
     ceilingMesh.position.y = 6.2;
@@ -848,13 +889,13 @@
       fog: true
     });
     const shadowMat = new THREE.MeshBasicMaterial({
-      map: makeRadialAlphaTexture([[0, 'rgba(120,90,50,0.28)'], [0.25, 'rgba(120,90,50,0.28)'], [1, 'rgba(120,90,50,0)']]),
+      map: makeRadialAlphaTexture([[0, 'rgba(70,70,70,0.24)'], [0.25, 'rgba(70,70,70,0.24)'], [1, 'rgba(70,70,70,0)']]),
       transparent: true,
       depthWrite: false,
       fog: true
     });
     const frameMat = new THREE.MeshBasicMaterial({ color: '#D3AA72', fog: true });
-    const placeholderMat = new THREE.MeshBasicMaterial({ color: '#F6EAD8', fog: true });
+    const placeholderMat = new THREE.MeshBasicMaterial({ color: '#E2E2E2', fog: true });
 
     const unitPlane = new THREE.PlaneGeometry(1, 1);
     const frameGeo = new THREE.BoxGeometry(1, 1, 0.06);
@@ -917,6 +958,7 @@
         tex: null,
         hiTex: null,
         hiLoading: false,
+        plantLinks: [],
         needsLoad: false,
         fadeStart: -1,
         w: 1,
@@ -940,13 +982,14 @@
       slot.halo.scale.set(w + 1.5, 1.75 * h, 1);
       slot.shadow.scale.set(w + 0.34, 1.18 * h, 1);
       slot.label.position.set(-w / 2 + LABEL_W / 2, PY - h / 2 - 0.42, 0.02);
+      if (slot.plantLinks) slot.plantLinks.forEach(placePlant);
     }
 
     function drawLabel(slot) {
       const ctx = slot.labelCanvas.getContext('2d');
       ctx.clearRect(0, 0, LABEL_CW, LABEL_CH);
       if (slot.photoIdx >= 0) {
-        ctx.fillStyle = '#3A3550';
+        ctx.fillStyle = '#141415';
         ctx.font = '500 46px "Newsreader", Georgia, serif';
         ctx.fillText(WALL_LABEL, 24, 66);
       }
@@ -961,6 +1004,364 @@
     for (let k = 0; k < INNER_COUNT; k++) {
       createSlot('inner', k, INNER_COUNT, (k + 0.5) * (2 * Math.PI / INNER_COUNT), 12.22);
     }
+
+    // --- Greenery: potted plants between frames ---
+    function mulberry32(a) {
+      return function () {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    const GREENS = ['#2E6B3F', '#3D7D47', '#4E8F4F', '#629F58', '#7DB067', '#2B5D45'];
+    const POTS = [
+      { body: '#C8754E', band: null },
+      { body: '#EFE4D2', band: '#3A3A3F' },
+      { body: '#3A3A3F', band: '#EFE4D2' },
+      { body: '#E3A58F', band: null }
+    ];
+    const SOIL = '#5A4332';
+    const TRUNK = '#7A5A3C';
+    const LEMON = '#F2CF45';
+    const PLANT_SCALE = 1.35;
+    const PLANT_MAX_H = 1.3;
+
+    const plantMat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, fog: true });
+    const tmpObj = new THREE.Object3D();
+
+    function partMatrix(x, y, z, rx = 0, ry = 0, rz = 0, s = 1) {
+      tmpObj.position.set(x, y, z);
+      tmpObj.rotation.set(rx, ry, rz, 'YXZ');
+      if (Array.isArray(s)) tmpObj.scale.set(s[0], s[1], s[2]);
+      else tmpObj.scale.setScalar(s);
+      tmpObj.updateMatrix();
+      return tmpObj.matrix.clone();
+    }
+
+    function bakePart(geo, color, matrix) {
+      const g = geo.index ? geo.toNonIndexed() : geo.clone();
+      geo.dispose();
+      if (g.attributes.normal) g.deleteAttribute('normal');
+      if (g.attributes.uv) g.deleteAttribute('uv');
+      if (matrix) g.applyMatrix4(matrix);
+      const c = new THREE.Color(color);
+      const n = g.attributes.position.count;
+      const arr = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) {
+        arr[i * 3] = c.r;
+        arr[i * 3 + 1] = c.g;
+        arr[i * 3 + 2] = c.b;
+      }
+      g.setAttribute('color', new THREE.BufferAttribute(arr, 3));
+      return g;
+    }
+
+    // A pointed leaf in the XY plane, base at the origin, optionally curved toward +Z.
+    function leafGeometry(w, L, bend = 0) {
+      const s = new THREE.Shape();
+      s.moveTo(0, 0);
+      s.quadraticCurveTo(w, L * 0.45, 0, L);
+      s.quadraticCurveTo(-w, L * 0.45, 0, 0);
+      const g = new THREE.ShapeGeometry(s, 5);
+      if (bend) {
+        const p = g.attributes.position;
+        for (let i = 0; i < p.count; i++) {
+          const t = p.getY(i) / L;
+          p.setZ(i, bend * t * t);
+        }
+      }
+      return g;
+    }
+
+    function addPot(parts, rnd) {
+      const pot = POTS[Math.floor(rnd() * POTS.length)];
+      const r = 0.15 + rnd() * 0.04;
+      const h = 0.24 + rnd() * 0.06;
+      const rb = r * 0.78;
+      const rAt = (y) => rb + (r - rb) * (y / h);
+      parts.push(bakePart(new THREE.CylinderGeometry(r, rb, h, 22, 1, true), pot.body, partMatrix(0, h / 2, 0)));
+      parts.push(bakePart(new THREE.CylinderGeometry(r * 1.07, r * 1.07, h * 0.14, 22, 1, true), pot.body, partMatrix(0, h - h * 0.07, 0)));
+      if (pot.band) {
+        const y0 = h * 0.4;
+        const bh = h * 0.13;
+        parts.push(bakePart(
+          new THREE.CylinderGeometry(rAt(y0 + bh) * 1.012, rAt(y0) * 1.012, bh, 22, 1, true),
+          pot.band,
+          partMatrix(0, y0 + bh / 2, 0)
+        ));
+      }
+      parts.push(bakePart(new THREE.CircleGeometry(r * 0.97, 22), SOIL, partMatrix(0, h * 0.92, 0, -Math.PI / 2)));
+      return { top: h * 0.92, r };
+    }
+
+    const pick = (arr, rnd) => arr[Math.floor(rnd() * arr.length)];
+
+    const PLANT_TYPES = [
+      // Snake plant: upright blades
+      (parts, rnd, top) => {
+        const n = 7 + Math.floor(rnd() * 4);
+        for (let i = 0; i < n; i++) {
+          const yaw = rnd() * Math.PI * 2;
+          const off = rnd() * 0.05;
+          const L = 0.4 + rnd() * 0.2;
+          const color = rnd() < 0.15 ? '#8BAF5A' : pick([GREENS[0], GREENS[1], GREENS[5]], rnd);
+          parts.push(bakePart(
+            leafGeometry(0.045 + rnd() * 0.025, L, 0.03),
+            color,
+            partMatrix(Math.cos(yaw) * off, top, Math.sin(yaw) * off, 0.05 + rnd() * 0.28, yaw, (rnd() - 0.5) * 0.3)
+          ));
+        }
+      },
+      // Fern / palm: arching fronds
+      (parts, rnd, top) => {
+        const n = 10 + Math.floor(rnd() * 5);
+        for (let i = 0; i < n; i++) {
+          const yaw = (i / n) * Math.PI * 2 + rnd() * 0.4;
+          const L = 0.3 + rnd() * 0.12;
+          parts.push(bakePart(
+            leafGeometry(0.07 + rnd() * 0.03, L, 0.09),
+            pick(GREENS.slice(1, 5), rnd),
+            partMatrix(0, top, 0, 0.5 + rnd() * 0.4, yaw, 0)
+          ));
+        }
+        // a few upright fronds in the middle
+        for (let i = 0; i < 4; i++) {
+          parts.push(bakePart(
+            leafGeometry(0.06, 0.3 + rnd() * 0.1, 0.04),
+            pick(GREENS.slice(2, 5), rnd),
+            partMatrix(0, top, 0, 0.12 + rnd() * 0.15, rnd() * Math.PI * 2, 0)
+          ));
+        }
+      },
+      // Round shrub: clustered blobs
+      (parts, rnd, top) => {
+        const n = 9 + Math.floor(rnd() * 4);
+        for (let i = 0; i < n; i++) {
+          const r = 0.09 + rnd() * 0.05;
+          const a = (i / n) * Math.PI * 2 + rnd() * 0.5;
+          const d = i < 3 ? rnd() * 0.05 : 0.1 + rnd() * 0.07;
+          const y = i < 3 ? 0.22 + rnd() * 0.06 : 0.08 + rnd() * 0.12;
+          parts.push(bakePart(
+            new THREE.IcosahedronGeometry(r, 1),
+            pick(GREENS, rnd),
+            partMatrix(Math.cos(a) * d, top + y, Math.sin(a) * d)
+          ));
+        }
+      },
+      // Little lemon tree
+      (parts, rnd, top) => {
+        const trunkH = 0.36;
+        parts.push(bakePart(
+          new THREE.CylinderGeometry(0.018, 0.026, trunkH, 8),
+          TRUNK,
+          partMatrix(0, top + trunkH / 2, 0, (rnd() - 0.5) * 0.08, 0, (rnd() - 0.5) * 0.08)
+        ));
+        const cy = top + trunkH + 0.08;
+        const n = 5 + Math.floor(rnd() * 3);
+        for (let i = 0; i < n; i++) {
+          const a = rnd() * Math.PI * 2;
+          const d = rnd() * 0.11;
+          parts.push(bakePart(
+            new THREE.IcosahedronGeometry(0.09 + rnd() * 0.04, 1),
+            pick(GREENS.slice(1, 5), rnd),
+            partMatrix(Math.cos(a) * d, cy + (rnd() - 0.5) * 0.12, Math.sin(a) * d)
+          ));
+        }
+        const lemons = 5 + Math.floor(rnd() * 3);
+        for (let i = 0; i < lemons; i++) {
+          const a = rnd() * Math.PI * 2;
+          const e = (rnd() - 0.3) * 0.9;
+          const rr = 0.15;
+          parts.push(bakePart(
+            new THREE.IcosahedronGeometry(0.03, 1),
+            LEMON,
+            partMatrix(Math.cos(a) * Math.cos(e) * rr, cy + Math.sin(e) * rr, Math.sin(a) * Math.cos(e) * rr, 0, a, 0, [1, 1.25, 1])
+          ));
+        }
+      }
+    ];
+
+    function buildPlant(seed, type) {
+      const rnd = mulberry32(seed);
+      const parts = [];
+      const pot = addPot(parts, rnd);
+      PLANT_TYPES[type](parts, rnd, pot.top);
+      const geo = mergeGeometries(parts, false);
+      parts.forEach((g) => g.dispose());
+      geo.scale(PLANT_SCALE, PLANT_SCALE, PLANT_SCALE * 0.75); // bigger, and kept close to the wall
+      geo.computeBoundingBox();
+      let bb = geo.boundingBox;
+      if (bb.max.y > PLANT_MAX_H) {
+        const s = PLANT_MAX_H / bb.max.y;
+        geo.scale(s, s, s);
+        geo.computeBoundingBox();
+        bb = geo.boundingBox;
+      }
+      return {
+        geo,
+        halfW: Math.max(-bb.min.x, bb.max.x),
+        minZ: bb.min.z,
+        potR: pot.r
+      };
+    }
+
+    // Put each plant beside the frame edge that has no label, and keep it out of the
+    // neighbouring frame's space. Re-run whenever either frame changes size.
+    function placePlant(p) {
+      const minX = p.anchor.w / 2 + 0.035 + 0.04 + p.halfW;
+      const maxX = p.dist - p.other.w / 2 - 0.035 - 0.04 - p.halfW;
+      const x = minX <= maxX ? minX : (minX + maxX) / 2;
+      p.mesh.position.x = x;
+      p.shadow.position.x = x;
+    }
+
+    function addPlants() {
+      scene.updateMatrixWorld(true);
+      let plantIndex = 0;
+      for (const [wall, count] of [['outer', OUTER_COUNT], ['inner', INNER_COUNT]]) {
+        const wallSlots = slots.filter((s) => s.wall === wall);
+        let prevType = -1;
+        for (let i = 0; i < count; i += 2) {
+          const a = wallSlots[i];
+          const b = wallSlots[(i + 1) % count];
+          const bLocal = a.group.worldToLocal(b.group.position.clone());
+          const anchor = bLocal.x > 0 ? a : b;
+          const other = anchor === a ? b : a;
+
+          const seed = 9001 + plantIndex * 7919;
+          let type = Math.floor(mulberry32(seed + 1)() * PLANT_TYPES.length);
+          if (type === prevType) type = (type + 1) % PLANT_TYPES.length;
+          prevType = type;
+
+          const plant = buildPlant(seed, type);
+          const z = -plant.minZ + 0.13;
+          const mesh = new THREE.Mesh(plant.geo, plantMat);
+          mesh.position.set(0, 0, z);
+          anchor.group.add(mesh);
+
+          const shadow = new THREE.Mesh(unitPlane, shadowMat);
+          shadow.rotation.x = -Math.PI / 2;
+          shadow.position.set(0, 0.012, z);
+          shadow.scale.set(plant.potR * 3.4, plant.potR * 3.4, 1);
+          anchor.group.add(shadow);
+
+          const link = { mesh, shadow, anchor, other, dist: Math.abs(bLocal.x), halfW: plant.halfW };
+          anchor.plantLinks.push(link);
+          other.plantLinks.push(link);
+          placePlant(link);
+          plantIndex++;
+        }
+      }
+    }
+
+    addPlants();
+
+    // --- Greenery: hanging planters from the ceiling ---
+    const CEIL_Y = 6.2;
+    const HANG_VINE = ['#2E6B3F', '#3D7D47', '#4E8F4F', '#629F58', '#2B5D45'];
+    const CORD = '#8C8C8C';
+    const Y_AXIS = new THREE.Vector3(0, 1, 0);
+    const tmpQ = new THREE.Quaternion();
+    const tmpS = new THREE.Vector3();
+
+    // A thin cylinder running from point a to point b.
+    function rodBetween(a, b, radius, color) {
+      const dir = b.clone().sub(a);
+      const len = dir.length();
+      tmpQ.setFromUnitVectors(Y_AXIS, dir.normalize());
+      const m = new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(0.5), tmpQ, tmpS.set(1, 1, 1));
+      return bakePart(new THREE.CylinderGeometry(radius, radius, len, 5, 1, true), color, m);
+    }
+
+    // Origin = the ceiling hook; everything hangs down (-y).
+    function buildHangingPlant(seed) {
+      const rnd = mulberry32(seed);
+      const parts = [];
+      const cordL = 0.7 + rnd() * 0.7;
+      const potR = 0.17 + rnd() * 0.04;
+      const potH = 0.2 + rnd() * 0.04;
+      const body = pick(['#C8754E', '#EFE4D2', '#3A3A3F', '#E3A58F', '#B9B9BD'], rnd);
+
+      // ceiling plate
+      parts.push(bakePart(new THREE.CircleGeometry(0.07, 14), '#4A4A4F', partMatrix(0, -0.004, 0, Math.PI / 2)));
+
+      // three cords up to a small ring
+      const ringY = -0.12;
+      const rimY = -cordL;
+      const hook = new THREE.Vector3(0, ringY, 0);
+      parts.push(rodBetween(new THREE.Vector3(0, 0, 0), hook, 0.006, CORD));
+      for (let i = 0; i < 3; i++) {
+        const a = (i / 3) * Math.PI * 2 + 0.4;
+        parts.push(rodBetween(hook, new THREE.Vector3(Math.cos(a) * potR, rimY, Math.sin(a) * potR), 0.005, CORD));
+      }
+
+      // pot (open bowl), soil and a rim
+      const rb = potR * 0.62;
+      parts.push(bakePart(new THREE.CylinderGeometry(potR, rb, potH, 20, 1, true), body, partMatrix(0, rimY - potH / 2, 0)));
+      parts.push(bakePart(new THREE.CylinderGeometry(potR * 1.06, potR * 1.06, potH * 0.14, 20, 1, true), body, partMatrix(0, rimY - potH * 0.07, 0)));
+      parts.push(bakePart(new THREE.CircleGeometry(potR * 0.96, 20), SOIL, partMatrix(0, rimY - potH * 0.1, 0, -Math.PI / 2)));
+      parts.push(bakePart(new THREE.CircleGeometry(rb, 16), body, partMatrix(0, rimY - potH, 0, Math.PI / 2)));
+
+      // leafy crown on top of the soil
+      for (let i = 0; i < 9; i++) {
+        const a = (i / 9) * Math.PI * 2 + rnd() * 0.5;
+        const d = rnd() * potR * 0.7;
+        parts.push(bakePart(
+          new THREE.IcosahedronGeometry(0.07 + rnd() * 0.04, 1),
+          pick(HANG_VINE, rnd),
+          partMatrix(Math.cos(a) * d, rimY + 0.03 + rnd() * 0.07, Math.sin(a) * d)
+        ));
+      }
+
+      // trailing vines: a thin stem with pairs of leaves along it
+      const vines = 8 + Math.floor(rnd() * 4);
+      for (let v = 0; v < vines; v++) {
+        const a = (v / vines) * Math.PI * 2 + rnd() * 0.5;
+        const ca = Math.cos(a), sa = Math.sin(a);
+        const len = 0.45 + rnd() * 0.75;
+        const nodes = 6 + Math.floor(rnd() * 4);
+        let prev = new THREE.Vector3(ca * potR * 0.9, rimY - potH * 0.15, sa * potR * 0.9);
+        for (let n = 1; n <= nodes; n++) {
+          const t = n / nodes;
+          const out = potR * 0.9 + 0.12 * Math.sin(Math.min(t * 2, 1) * Math.PI / 2) + 0.03 * Math.sin(t * 5 + v);
+          const p = new THREE.Vector3(ca * out, rimY - potH * 0.15 - t * len, sa * out);
+          parts.push(rodBetween(prev, p, 0.0045, '#3A6B3C'));
+          for (let side = -1; side <= 1; side += 2) {
+            const yaw = a + side * (0.9 + rnd() * 0.6);
+            parts.push(bakePart(
+              leafGeometry(0.045 + rnd() * 0.02, 0.1 + rnd() * 0.05, 0.02),
+              rnd() < 0.12 ? '#8BAF5A' : pick(HANG_VINE, rnd),
+              partMatrix(p.x, p.y, p.z, Math.PI * (0.72 + rnd() * 0.2), yaw, 0)
+            ));
+          }
+          prev = p;
+        }
+      }
+
+      const geo = mergeGeometries(parts, false);
+      parts.forEach((g) => g.dispose());
+      return geo;
+    }
+
+    function addHangingPlants() {
+      const geos = [];
+      for (let i = 0; i < 6; i++) geos.push(buildHangingPlant(4242 + i * 6151));
+      // [radius, count, angular offset] - one row over each side of the walkway
+      for (const [radius, count, offset] of [[16.7, 14, 0.15], [13.5, 11, 0.62]]) {
+        for (let i = 0; i < count; i++) {
+          const th = offset + (i / count) * Math.PI * 2;
+          const mesh = new THREE.Mesh(geos[(i * 5 + (radius > 15 ? 0 : 3)) % geos.length], plantMat);
+          mesh.position.set(radius * Math.cos(th), CEIL_Y, radius * Math.sin(th));
+          mesh.rotation.y = i * 2.1;
+          scene.add(mesh);
+        }
+      }
+    }
+
+    addHangingPlants();
 
     // --- Loading photos (memory-limited) ---
     // Each photo is downloaded, shrunk on a canvas, sent to the GPU, and the canvas is then
@@ -1428,6 +1829,86 @@
     document.getElementById('btn-prev').addEventListener('click', () => stepSlot(-1));
     document.getElementById('btn-next').addEventListener('click', () => stepSlot(1));
 
+    // --- Opening walk + background music ---
+    // The camera drifts slowly forward until the visitor first drags, scrolls or uses the
+    // arrows. That first interaction also starts the music (browsers only allow sound
+    // after the visitor has done something).
+    const AUTO_WALK_SPEED = 0.04;  // radians per second (about one frame every 4 seconds); the drift runs in the opposite direction to the forward arrow
+    const MUSIC_VOLUME = 0.6;
+    let autoWalk = true;
+
+    const musicEl = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('btn-music');
+    musicEl.volume = 0;
+    let musicMuted = false;
+    let musicWanted = false;   // the first interaction has happened
+    let fadeRaf = 0;
+
+    function fadeMusicTo(target, ms) {
+      cancelAnimationFrame(fadeRaf);
+      const from = musicEl.volume;
+      const t0 = performance.now();
+      const step = (now) => {
+        const t = Math.max(0, Math.min(1, (now - t0) / ms));
+        musicEl.volume = Math.max(0, Math.min(1, from + (target - from) * t));
+        if (t < 1) fadeRaf = requestAnimationFrame(step);
+      };
+      fadeRaf = requestAnimationFrame(step);
+    }
+
+    function startMusic() {
+      if (!musicWanted || musicMuted || !musicEl.paused) return;
+      const attempt = musicEl.play();
+      if (attempt && attempt.then) {
+        attempt.then(() => fadeMusicTo(MUSIC_VOLUME, 1500)).catch(() => {
+          // Scrolling alone is not always enough for the browser; try again on the next click, key or tap.
+          const retry = () => {
+            window.removeEventListener('pointerdown', retry, true);
+            window.removeEventListener('keydown', retry, true);
+            window.removeEventListener('touchend', retry, true);
+            startMusic();
+          };
+          window.addEventListener('pointerdown', retry, true);
+          window.addEventListener('keydown', retry, true);
+          window.addEventListener('touchend', retry, true);
+        });
+      }
+    }
+
+    function firstInteraction() {
+      autoWalk = false;
+      if (!musicWanted) {
+        musicWanted = true;
+      }
+      startMusic();
+    }
+
+    musicBtn.addEventListener('click', () => {
+      musicMuted = !musicMuted;
+      musicBtn.classList.toggle('muted', musicMuted);
+      musicBtn.setAttribute('aria-pressed', String(musicMuted));
+      musicBtn.setAttribute('aria-label', musicMuted ? 'Unmute music' : 'Mute music');
+      if (musicMuted) {
+        cancelAnimationFrame(fadeRaf);
+        musicEl.pause();
+      } else if (musicWanted) {
+        startMusic();
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) musicEl.pause();
+      else if (musicWanted && !musicMuted) startMusic();
+    });
+
+    galleryEl.addEventListener('pointerdown', firstInteraction);
+    galleryEl.addEventListener('wheel', firstInteraction, { passive: true });
+    document.getElementById('btn-prev').addEventListener('click', firstInteraction);
+    document.getElementById('btn-next').addEventListener('click', firstInteraction);
+    window.addEventListener('keydown', (e) => {
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) firstInteraction();
+    });
+
     // --- List View ---
     const listEl = document.getElementById('list');
     const listGridEl = document.getElementById('list-grid');
@@ -1540,10 +2021,10 @@
         return;
       }
       if (!isOverlayOpen()) {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
           e.preventDefault();
           stepSlot(1);
-        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
           e.preventDefault();
           stepSlot(-1);
         }
@@ -1597,6 +2078,9 @@
           if (done) done();
         }
       } else if (!focusedSlot) {
+        if (autoWalk && !isReducedMotion() && !isOverlayOpen()) {
+          targetTh -= AUTO_WALK_SPEED * dt;
+        }
         if (isReducedMotion()) {
           pose.th = targetTh;
         } else {

@@ -126,6 +126,54 @@
       display: none;
     }
 
+    .fs-btn .icon-exit {
+      display: none;
+    }
+
+    .fs-btn.is-fs .icon-exit {
+      display: block;
+    }
+
+    .fs-btn.is-fs .icon-enter {
+      display: none;
+    }
+
+    /* Centered ENTER pill: outline only, starts the music */
+    .gui-play {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      padding: calc(13 * var(--u)) calc(36 * var(--u));
+      min-width: 112px;
+      border-radius: 99px;
+      border: 1.5px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font-family: "DM Mono", ui-monospace, monospace;
+      font-size: max(12px, calc(13 * var(--u)));
+      letter-spacing: 0.18em;
+      text-indent: 0.18em;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+      transition: background 0.25s ease, color 0.25s ease, opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .gui-play:hover {
+      background: var(--ink);
+      color: var(--wall);
+    }
+
+    .gui-play.gone,
+    body.list-open .gui-play {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
     .scroll-btn.paused .icon-play {
       display: block;
     }
@@ -541,7 +589,7 @@
           <path d="M9 6v12M15 6v12" />
         </svg>
         <svg class="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M8 5.5v13l11-6.5z" />
+          <path d="M7.2 5.5v13l10.6-6.5z" />
         </svg>
       </button>
       <button type="button" class="arrow-btn music-btn" id="btn-music" aria-label="Mute music" aria-pressed="false">
@@ -552,7 +600,17 @@
           <path class="slash" d="M3 3l18 18" />
         </svg>
       </button>
+      <button type="button" class="arrow-btn fs-btn" id="btn-fullscreen" aria-label="Full screen">
+        <svg class="icon-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+        </svg>
+        <svg class="icon-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
+        </svg>
+      </button>
     </div>
+
+    <button type="button" class="gui-play" id="start-play" aria-label="Enter">ENTER</button>
 
     <div class="gui-hint" id="gui-hint">
       <span class="mask"><span class="rise" id="hint-1">Scroll or drag to walk round</span></span>
@@ -1908,6 +1966,40 @@
       }
     }
 
+    // Start button in the middle of the screen: begins the music while the camera keeps drifting.
+    const startPlayEl = document.getElementById('start-play');
+    function hideStartPlay() { startPlayEl.classList.add('gone'); }
+    startPlayEl.addEventListener('click', () => {
+      musicWanted = true;
+      startMusic();
+      hideStartPlay();
+    });
+
+    // Full screen (hidden where the browser does not allow it, e.g. iPhone Safari)
+    const fsBtn = document.getElementById('btn-fullscreen');
+    const fsRoot = document.documentElement;
+    const fsEnabled = Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+    const fsActive = () => Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    if (!fsEnabled) fsBtn.style.display = 'none';
+    fsBtn.addEventListener('click', () => {
+      try {
+        if (fsActive()) {
+          (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        } else {
+          const req = fsRoot.requestFullscreen || fsRoot.webkitRequestFullscreen;
+          const r = req.call(fsRoot);
+          if (r && r.catch) r.catch(() => {});
+        }
+      } catch (err) { /* ignore */ }
+    });
+    function syncFsButton() {
+      const on = fsActive();
+      fsBtn.classList.toggle('is-fs', on);
+      fsBtn.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+    }
+    document.addEventListener('fullscreenchange', syncFsButton);
+    document.addEventListener('webkitfullscreenchange', syncFsButton);
+
     const autoBtn = document.getElementById('btn-autoscroll');
     function setAutoWalk(on) {
       autoWalk = on;
@@ -1916,6 +2008,7 @@
       autoBtn.setAttribute('aria-label', on ? 'Pause auto scroll' : 'Start auto scroll');
     }
     autoBtn.addEventListener('click', () => {
+      hideStartPlay();
       if (!autoWalk && focusedSlot) stepBackToWalk();
       setAutoWalk(!autoWalk);
       musicWanted = true;
@@ -1927,6 +2020,7 @@
     });
 
     function firstInteraction() {
+      hideStartPlay();
       setAutoWalk(false);
       if (!musicWanted) {
         musicWanted = true;
@@ -1935,6 +2029,7 @@
     }
 
     musicBtn.addEventListener('click', () => {
+      hideStartPlay();
       musicMuted = !musicMuted;
       musicBtn.classList.toggle('muted', musicMuted);
       musicBtn.setAttribute('aria-pressed', String(musicMuted));

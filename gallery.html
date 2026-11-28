@@ -117,6 +117,21 @@
       position: absolute;
       top: calc(27 * var(--u));
       right: calc(27 * var(--u));
+      display: flex;
+      flex-direction: row;
+      gap: calc(10 * var(--u));
+    }
+
+    .scroll-btn .icon-play {
+      display: none;
+    }
+
+    .scroll-btn.paused .icon-play {
+      display: block;
+    }
+
+    .scroll-btn.paused .icon-pause {
+      display: none;
     }
 
     .music-btn .slash {
@@ -245,24 +260,30 @@
       margin: -0.08em 0 -0.14em;
     }
 
-    /* Floating Cursor Pill */
+    /* "Open the photo" pill, sits above the focused photo */
     #open-pill {
       position: fixed;
       top: 0;
       left: 0;
       z-index: 22;
       pointer-events: none;
-      background: #1e1b2b;
+      background: var(--ink);
       color: #ffffff;
       font-family: "DM Mono", ui-monospace, monospace;
-      font-size: max(11px, calc(10 * var(--u)));
-      letter-spacing: 0.14em;
-      padding: calc(7 * var(--u)) calc(13 * var(--u));
+      font-size: max(9px, calc(8.5 * var(--u)));
+      letter-spacing: 0.12em;
+      padding: calc(5 * var(--u)) calc(10 * var(--u));
       border-radius: 99px;
       opacity: 0;
       transition: opacity 0.12s ease;
-      transform: translate(-50%, -50%);
+      transform: translate(-50%, -100%);
       white-space: nowrap;
+    }
+
+    #open-pill.show {
+      opacity: 1;
+      pointer-events: auto;
+      cursor: pointer;
     }
 
     /* List View */
@@ -517,6 +538,14 @@
     </div>
 
     <div class="gui-music">
+      <button type="button" class="arrow-btn scroll-btn" id="btn-autoscroll" aria-label="Pause auto scroll" aria-pressed="true">
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 6v12M15 6v12" />
+        </svg>
+        <svg class="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 5.5v13l11-6.5z" />
+        </svg>
+      </button>
       <button type="button" class="arrow-btn music-btn" id="btn-music" aria-label="Mute music" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <path d="M9 18V6l10-2v12" />
@@ -545,7 +574,7 @@
 
   <audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
 
-  <div id="open-pill">OPEN THE PHOTO</div>
+  <div id="open-pill">CLICK PHOTO TO OPEN</div>
 
   <section id="list" aria-hidden="true">
     <h2 class="list-heading">PHOTOGRAPHY PORTFOLIO — ALL PHOTOS</h2>
@@ -1589,6 +1618,9 @@
     const hint1El = document.getElementById('hint-1');
     const hint2El = document.getElementById('hint-2');
     const openPillEl = document.getElementById('open-pill');
+    openPillEl.addEventListener('click', () => {
+      if (focusedSlot && !isOverlayOpen()) openLightbox(focusedSlot.photoIdx);
+    });
 
     function setHintMode(focused) {
       if (focused) {
@@ -1633,7 +1665,7 @@
       if (focusedSlot) dropHiRes(focusedSlot);
       focusedSlot = null;
       setHintMode(false);
-      openPillEl.style.opacity = '0';
+      openPillEl.classList.remove('show');
       const wp = getWalkPoseParams();
       D = getWalkOffsetD();
       targetTh = pose.th + D;
@@ -1772,16 +1804,6 @@
 
       const hit = raycastSlot(e.clientX, e.clientY);
       galleryEl.classList.toggle('hover-print', Boolean(hit));
-
-      if (!isSmallScreen()) {
-        if (focusedSlot && hit === focusedSlot) {
-          openPillEl.style.left = `${e.clientX}px`;
-          openPillEl.style.top = `${e.clientY}px`;
-          openPillEl.style.opacity = '1';
-        } else {
-          openPillEl.style.opacity = '0';
-        }
-      }
     });
 
     galleryEl.addEventListener('pointerup', (e) => {
@@ -1875,8 +1897,26 @@
       }
     }
 
+    const autoBtn = document.getElementById('btn-autoscroll');
+    function setAutoWalk(on) {
+      autoWalk = on;
+      autoBtn.classList.toggle('paused', !on);
+      autoBtn.setAttribute('aria-pressed', String(on));
+      autoBtn.setAttribute('aria-label', on ? 'Pause auto scroll' : 'Start auto scroll');
+    }
+    autoBtn.addEventListener('click', () => {
+      if (!autoWalk && focusedSlot) stepBackToWalk();
+      setAutoWalk(!autoWalk);
+      musicWanted = true;
+      startMusic();
+    });
+
+    musicEl.addEventListener('error', () => {
+      console.warn('Music file not found or unreadable: ' + musicEl.getAttribute('src'));
+    });
+
     function firstInteraction() {
-      autoWalk = false;
+      setAutoWalk(false);
       if (!musicWanted) {
         musicWanted = true;
       }
@@ -2002,7 +2042,7 @@
       document.body.classList.toggle('list-open', listOpen);
       listEl.setAttribute('aria-hidden', String(!listOpen));
       lightboxEl.setAttribute('aria-hidden', String(!isLightboxOpen()));
-      openPillEl.style.opacity = '0';
+      openPillEl.classList.remove('show');
     }
 
     window.addEventListener('keydown', (e) => {
@@ -2104,12 +2144,14 @@
 
       applyCameraPose();
 
-      // Small-screen automatic pill positioning on focused photo
-      if (isSmallScreen() && focusedSlot && !glide && !isOverlayOpen()) {
+      // Keep the pill above the focused photo
+      if (focusedSlot && !glide && !isOverlayOpen()) {
         const rect = getProjectedScreenRect(focusedSlot.art);
         openPillEl.style.left = `${rect.left + rect.width * 0.5}px`;
-        openPillEl.style.top = `${rect.top + rect.height * 0.55}px`;
-        openPillEl.style.opacity = '1';
+        openPillEl.style.top = `${Math.max(48, rect.top - 28)}px`;
+        openPillEl.classList.add('show');
+      } else if (openPillEl.classList.contains('show')) {
+        openPillEl.classList.remove('show');
       }
 
       renderer.render(scene, camera);

@@ -447,6 +447,24 @@
       pointer-events: auto;
     }
 
+    /* opens on the warm beige, then slowly settles to the plain light grey (--page) */
+    section#list::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: var(--page);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0s 0.4s;                 /* reset only after the list has faded out */
+    }
+    section#list.open::before {
+      opacity: 1;
+      transition: opacity 1.8s ease 0.5s;          /* change the 1.8s (speed) and 0.5s (delay) to taste */
+    }
+    section#list.open .list-grid figure { animation: ph-settle 1.8s ease 0.5s forwards; }
+    @keyframes ph-settle { from { background: #E9E1D0; } to { background: #E2E2E2; } }
+
     .list-heading {
       font-family: "Oswald", "Arial Narrow", sans-serif;
       font-weight: 600;

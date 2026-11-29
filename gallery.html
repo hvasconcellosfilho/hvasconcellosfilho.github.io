@@ -201,6 +201,15 @@
       transition: background 0.25s ease, color 0.25s ease, opacity 0.4s ease, visibility 0.4s ease;
     }
 
+    @keyframes enterNudge {
+      0% { box-shadow: 0 0 0 0 rgba(20, 20, 21, 0.35); }
+      100% { box-shadow: 0 0 0 calc(18 * var(--u)) rgba(20, 20, 21, 0); }
+    }
+
+    .gui-play.nudge {
+      animation: enterNudge 0.9s ease-out 2;
+    }
+
     .gui-play:hover {
       background: var(--ink);
       color: var(--wall);
@@ -968,19 +977,49 @@
       return tex;
     }
 
+    // Square floor tiles. One small block of tiles is painted at high detail and repeated across
+    // the whole floor, which keeps the tile edges sharp up close without using much memory.
+    const FLOOR_TILES = 30;        // tiles across the whole 36-unit floor (about 1.2 units each)
+    const FLOOR_BLOCK = 5;         // tiles per side in the repeated block (must divide FLOOR_TILES)
+    const FLOOR_GROUT = 'rgba(70, 70, 72, 0.20)';
+
     function makeFloorTexture() {
+      const SIZE = 2048;           // pixels for one block (about 400 pixels per tile)
       const c = document.createElement('canvas');
-      c.width = 1024;
-      c.height = 1024;
+      c.width = SIZE;
+      c.height = SIZE;
       const ctx = c.getContext('2d');
-      const g = ctx.createRadialGradient(512, 512, 512 * 12.2 / 18, 512, 512, 512);
-      g.addColorStop(0, '#CFCECE');
-      g.addColorStop(0.55, '#D7D6D6');
-      g.addColorStop(1, '#D2D1D1');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, 1024, 1024);
+      ctx.fillStyle = '#D5D4D4';
+      ctx.fillRect(0, 0, SIZE, SIZE);
+
+      const step = SIZE / FLOOR_BLOCK;
+      const rnd = mulberry32(777);
+      for (let i = 0; i < FLOOR_BLOCK; i++) {
+        for (let j = 0; j < FLOOR_BLOCK; j++) {
+          const v = (rnd() - 0.5) * 0.07;
+          ctx.fillStyle = v > 0 ? `rgba(255,255,255,${v})` : `rgba(0,0,0,${-v})`;
+          ctx.fillRect(i * step, j * step, step, step);
+        }
+      }
+
+      // Grout lines, drawn on the block edges too so the repeats join up seamlessly.
+      ctx.strokeStyle = FLOOR_GROUT;
+      ctx.lineWidth = 12;
+      ctx.beginPath();
+      for (let k = 0; k <= FLOOR_BLOCK; k++) {
+        ctx.moveTo(k * step, 0);
+        ctx.lineTo(k * step, SIZE);
+        ctx.moveTo(0, k * step);
+        ctx.lineTo(SIZE, k * step);
+      }
+      ctx.stroke();
+
       const tex = new THREE.CanvasTexture(c);
       tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(FLOOR_TILES / FLOOR_BLOCK, FLOOR_TILES / FLOOR_BLOCK);
+      tex.anisotropy = maxAniso;
       return tex;
     }
 
@@ -1001,7 +1040,7 @@
     const outerWall = new THREE.Mesh(
       new THREE.CylinderGeometry(18, 18, 6.2, 160, 1, true),
       new THREE.MeshBasicMaterial({
-        map: makeVerticalGradientTexture([[0, '#E6E6E6'], [0.2, '#F0F0F0'], [0.6, '#F0F0F0'], [0.86, '#EAEAEA'], [1, '#DCDCDC']]),
+        map: makeVerticalGradientTexture([[0, '#E2E2E3'], [0.14, '#E8E8E9'], [0.34, '#EEEEEE'], [0.55, '#F0F0F0'], [0.86, '#EAEAEA'], [1, '#DCDCDC']]),
         side: THREE.BackSide
       })
     );
@@ -1011,7 +1050,7 @@
     const innerPillar = new THREE.Mesh(
       new THREE.CylinderGeometry(12.2, 12.2, 6.2, 120, 1, true),
       new THREE.MeshBasicMaterial({
-        map: makeVerticalGradientTexture([[0, '#E9E9E9'], [0.3, '#F4F4F4'], [0.8, '#F0F0F0'], [1, '#E0E0E0']]),
+        map: makeVerticalGradientTexture([[0, '#E6E6E7'], [0.14, '#EBEBEC'], [0.34, '#F1F1F1'], [0.55, '#F4F4F4'], [0.8, '#F0F0F0'], [1, '#E0E0E0']]),
         side: THREE.FrontSide
       })
     );
@@ -1528,6 +1567,63 @@
 
     addHangingPlants();
 
+    // --- Ceiling beams: brown wooden beams spanning the corridor, from the central pillar to the outer wall ---
+    const BEAM_COUNT = 24;          // how many beams around the room
+    const BEAM_WIDTH = 0.3;         // thickness seen from below
+    const BEAM_DEPTH = 0.36;        // how far a beam hangs below the ceiling
+    const BEAM_BASE = '#7A5232';    // wood colour
+
+    function makeWoodTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 128;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = BEAM_BASE;
+      ctx.fillRect(0, 0, 512, 128);
+      const rnd = mulberry32(31337);
+      for (let i = 0; i < 70; i++) {
+        const y = rnd() * 128;
+        const dark = rnd() < 0.6;
+        ctx.strokeStyle = dark ? `rgba(40,22,10,${0.10 + rnd() * 0.18})` : `rgba(190,140,90,${0.06 + rnd() * 0.10})`;
+        ctx.lineWidth = 0.6 + rnd() * 1.8;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        for (let x = 0; x <= 512; x += 64) ctx.lineTo(x, y + (rnd() - 0.5) * 3);
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.repeat.set(2, 1);
+      tex.anisotropy = maxAniso;
+      return tex;
+    }
+
+    function addCeilingBeams() {
+      const length = 18 - 12.2 + 0.1;
+      const geo = new THREE.BoxGeometry(length, BEAM_DEPTH, BEAM_WIDTH).toNonIndexed();
+      const nrm = geo.attributes.normal;
+      const shade = new Float32Array(nrm.count * 3);
+      for (let i = 0; i < nrm.count; i++) {
+        // no lights in the scene, so each face gets a fixed brightness (underside brightest)
+        const k = nrm.getY(i) < -0.5 ? 1 : (Math.abs(nrm.getZ(i)) > 0.5 ? 0.72 : (nrm.getY(i) > 0.5 ? 0.6 : 0.55));
+        shade[i * 3] = shade[i * 3 + 1] = shade[i * 3 + 2] = k;
+      }
+      geo.setAttribute('color', new THREE.BufferAttribute(shade, 3));
+      geo.deleteAttribute('normal');
+      const mat = new THREE.MeshBasicMaterial({ map: makeWoodTexture(), vertexColors: true, fog: true });
+      for (let i = 0; i < BEAM_COUNT; i++) {
+        const th = (i + 0.5) * (2 * Math.PI / BEAM_COUNT);
+        const r = (12.2 + 18) / 2;
+        const beam = new THREE.Mesh(geo, mat);
+        beam.position.set(r * Math.cos(th), CEIL_Y - BEAM_DEPTH / 2, r * Math.sin(th));
+        beam.rotation.y = -th;
+        scene.add(beam);
+      }
+    }
+
+    addCeilingBeams();
+
     // --- Loading photos (memory-limited) ---
     // Each photo is downloaded, shrunk on a canvas, sent to the GPU, and the canvas is then
     // emptied, so only the small GPU copy stays in memory.
@@ -1970,9 +2066,22 @@
       dragging = false;
     });
 
+    // Trackpads keep sending momentum scroll events after the fingers lift. Right after ENTER
+    // those leftovers are ignored, otherwise they would cancel the drift ENTER just restarted.
+    let enterGrace = false, enterGraceStart = 0, lastWheelAt = 0;
+    // true while the scroll events are just the tail of the gesture that was under way at ENTER
+    function wheelIsInertiaTail() {
+      if (!enterGrace) return false;
+      const now = performance.now();
+      if (now - lastWheelAt > 350 || now - enterGraceStart > 3500) { enterGrace = false; return false; }
+      lastWheelAt = now;
+      return true;
+    }
     galleryEl.addEventListener('wheel', (e) => {
       if (isOverlayOpen()) return;
       e.preventDefault();
+      if (e.__tail === undefined) e.__tail = wheelIsInertiaTail();
+      if (e.__tail) return;
       if (focusedSlot) {
         stepBackToWalk();
       }
@@ -1987,6 +2096,29 @@
       }
       D = getWalkOffsetD();
       targetTh = (Math.round((targetTh - D) / STEP) + dir) * STEP + D;
+    }
+
+    // With a photo focused, left/right jump to the neighbouring photo on screen instead of leaving.
+    function focusNeighbor(dir) {
+      if (!focusedSlot || isOverlayOpen()) return;
+      camera.updateMatrixWorld(true);
+      const p = new THREE.Vector3();
+      const sx = (slot) => {
+        slot.art.updateWorldMatrix(true, false);
+        p.setFromMatrixPosition(slot.art.matrixWorld).project(camera);
+        return p.z < 1 ? p.x : null;
+      };
+      const cur = sx(focusedSlot);
+      if (cur === null) return;
+      let best = null, bestD = Infinity;
+      for (const s of slots) {
+        if (s === focusedSlot || s.wall !== focusedSlot.wall) continue;
+        const x = sx(s);
+        if (x === null) continue;
+        const d = (x - cur) * dir;
+        if (d > 0.05 && d < bestD) { bestD = d; best = s; }
+      }
+      if (best) focusSlot(best);
     }
 
     document.getElementById('btn-prev').addEventListener('click', () => stepSlot(1));
@@ -2027,28 +2159,54 @@
       fadeRaf = requestAnimationFrame(step);
     }
 
+    // Browsers only allow sound after a click, tap or key press - a scroll or trackpad swipe does
+    // not count. So when the music is blocked, the ENTER pill stays on screen (and pulses once),
+    // and the music starts on the next click, tap or key press anywhere on the page.
+    let playPending = false;
+    let retryArmed = false;
+
+    function armRetry() {
+      if (retryArmed) return;
+      retryArmed = true;
+      const retry = () => {
+        window.removeEventListener('pointerdown', retry, true);
+        window.removeEventListener('keydown', retry, true);
+        window.removeEventListener('touchend', retry, true);
+        retryArmed = false;
+        startMusic();
+      };
+      window.addEventListener('pointerdown', retry, true);
+      window.addEventListener('keydown', retry, true);
+      window.addEventListener('touchend', retry, true);
+    }
+
     function startMusic() {
-      if (!musicWanted || musicMuted || !musicEl.paused) return;
+      if (!musicWanted || musicMuted || !musicEl.paused || playPending) return;
+      playPending = true;
+      const started = () => {
+        playPending = false;
+        fadeMusicTo(MUSIC_VOLUME, 1500);
+        hideStartPlay();
+      };
+      const blocked = () => {
+        playPending = false;
+        nudgeStartPlay();
+        armRetry();
+      };
       const attempt = musicEl.play();
-      if (attempt && attempt.then) {
-        attempt.then(() => fadeMusicTo(MUSIC_VOLUME, 1500)).catch(() => {
-          // Scrolling alone is not always enough for the browser; try again on the next click, key or tap.
-          const retry = () => {
-            window.removeEventListener('pointerdown', retry, true);
-            window.removeEventListener('keydown', retry, true);
-            window.removeEventListener('touchend', retry, true);
-            startMusic();
-          };
-          window.addEventListener('pointerdown', retry, true);
-          window.addEventListener('keydown', retry, true);
-          window.addEventListener('touchend', retry, true);
-        });
-      }
+      if (attempt && attempt.then) attempt.then(started, blocked);
+      else started();
     }
 
     // Start button in the middle of the screen: begins the music while the camera keeps drifting.
     const startPlayEl = document.getElementById('start-play');
     function hideStartPlay() { startPlayEl.classList.add('gone'); }
+    function nudgeStartPlay() {
+      if (startPlayEl.classList.contains('gone')) return;
+      startPlayEl.classList.remove('nudge');
+      void startPlayEl.offsetWidth;
+      startPlayEl.classList.add('nudge');
+    }
     // ENTER also clears the interface away; it returns after the visitor has interacted for a bit.
     const UI_RETURN_DELAY = 2500;  // milliseconds of interaction before the interface slides back
     let uiReturnTimer = 0;
@@ -2064,15 +2222,36 @@
     }
     // A plain click (not a drag) brings the interface straight back.
     galleryEl.addEventListener('pointerup', (e) => {
+      if (performance.now() - enteredAt < 800) return;   // the release of the ENTER press
       if (document.body.classList.contains('ui-away') && Math.hypot(e.clientX - downX, e.clientY - downY) <= 6) {
         showUi();
       }
     });
-    startPlayEl.addEventListener('click', () => {
+    // Scrolling while the cursor is over the pill should still walk the gallery.
+    startPlayEl.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      galleryEl.dispatchEvent(new WheelEvent('wheel', {
+        deltaX: e.deltaX, deltaY: e.deltaY, deltaMode: e.deltaMode, bubbles: true, cancelable: true
+      }));
+    }, { passive: false });
+    // The press itself starts the music, and the pill disappears as soon as the music plays,
+    // which is before the mouse button is released. If ENTER waited for the "click" it would
+    // never arrive (the release lands on the gallery instead), so ENTER fires on the press.
+    let enteredAt = -1e9;
+    function enterGallery() {
+      enteredAt = performance.now();
+      if (focusedSlot) stepBackToWalk();
+      enterGrace = true; enterGraceStart = lastWheelAt = performance.now();
+      setAutoWalk(true);   // pressing ENTER after scrolling picks the drift back up
+      if (!focusedSlot && !glide) targetTh = pose.th;   // stop any scroll coasting so the drift starts at once
       musicWanted = true;
       startMusic();
       hideStartPlay();
       hideUi();
+    }
+    startPlayEl.addEventListener('pointerdown', enterGallery);
+    startPlayEl.addEventListener('click', () => {   // keyboard (Enter / Space) activation
+      if (performance.now() - enteredAt > 800) enterGallery();
     });
 
     // Full screen (hidden where the browser does not allow it, e.g. iPhone Safari)
@@ -2120,7 +2299,7 @@
     });
 
     function firstInteraction() {
-      hideStartPlay();
+      if (musicMuted) hideStartPlay();   // otherwise the pill goes once the music has actually started
       if (document.body.classList.contains('ui-away') && !uiReturnTimer) {
         uiReturnTimer = setTimeout(showUi, UI_RETURN_DELAY);
       }
@@ -2150,7 +2329,10 @@
     });
 
     galleryEl.addEventListener('pointerdown', firstInteraction);
-    galleryEl.addEventListener('wheel', firstInteraction, { passive: true });
+    galleryEl.addEventListener('wheel', (e) => {
+      if (e.__tail) return;
+      firstInteraction();
+    }, { passive: true });
     document.getElementById('btn-prev').addEventListener('click', firstInteraction);
     document.getElementById('btn-next').addEventListener('click', firstInteraction);
     window.addEventListener('keydown', (e) => {
@@ -2289,10 +2471,13 @@
         return;
       }
       if (!isOverlayOpen()) {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+        if (focusedSlot && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+          e.preventDefault();
+          focusNeighbor(e.key === 'ArrowRight' ? 1 : -1);
+        } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
           e.preventDefault();
           stepSlot(1);
-        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
           e.preventDefault();
           stepSlot(-1);
         }

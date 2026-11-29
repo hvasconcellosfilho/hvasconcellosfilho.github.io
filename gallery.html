@@ -100,7 +100,6 @@
       transition: opacity 0.3s ease, visibility 0.3s ease;
     }
 
-    body.list-open .gui-arrows,
     body.list-open .gui-hint,
     body.list-open .gui-caption {
       opacity: 0;
@@ -367,8 +366,10 @@
 
     .gui-kicker {
       font-family: "DM Mono", ui-monospace, monospace;
-      font-size: max(11px, calc(11.5 * var(--u)));
-      letter-spacing: 0.14em;
+      font-size: max(16px, calc(21 * var(--u)));
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 500;
       width: max-content;
       margin: 0 0 calc(10 * var(--u)) calc(3 * var(--u));
     }
@@ -435,6 +436,7 @@
       opacity: 1;
       pointer-events: auto;
     }
+
 
     .list-heading {
       font-family: "Oswald", "Arial Narrow", sans-serif;
@@ -554,7 +556,7 @@
       }
 
       .gui-kicker {
-        font-size: 11px;
+        font-size: 14px;
         margin-left: 0;
       }
 
@@ -712,7 +714,7 @@
     </div>
 
     <div class="gui-caption">
-      <p class="gui-kicker"><span class="mask"><span class="rise">YOU ARE WALKING PAST</span></span></p>
+      <p class="gui-kicker"><span class="mask"><span class="rise">HENRIQUE VASCONCELLOS FILHO</span></span></p>
       <h1 class="gui-headline"><span class="mask"><span class="rise">PHOTOGRAPHY <br class="br-mobile" />PORTFOLIO</span></span></h1>
     </div>
   </div>
@@ -722,7 +724,7 @@
   <div id="open-pill">CLICK PHOTO TO OPEN</div>
 
   <section id="list" aria-hidden="true">
-    <h2 class="list-heading">PHOTOGRAPHY PORTFOLIO — ALL PHOTOS</h2>
+    <h2 class="list-heading">PHOTOGRAPHY PORTFOLIO — HENRIQUE VASCONCELLOS FILHO</h2>
     <div class="list-grid" id="list-grid"></div>
   </section>
 
@@ -2083,6 +2085,8 @@
       let best = null, bestD = Infinity;
       for (const s of slots) {
         if (s === focusedSlot || s.wall !== focusedSlot.wall) continue;
+        // only frames close along the wall: on the inner pillar, frames on the far side would otherwise project in between
+        if (Math.abs(wrapAngle(s.theta - focusedSlot.theta)) > 1.0) continue;
         const x = sx(s);
         if (x === null) continue;
         const d = (x - cur) * dir;
@@ -2091,8 +2095,8 @@
       if (best) focusSlot(best);
     }
 
-    document.getElementById('btn-prev').addEventListener('click', () => stepSlot(1));
-    document.getElementById('btn-next').addEventListener('click', () => stepSlot(-1));
+    document.getElementById('btn-prev').addEventListener('click', () => { if (listEl.classList.contains('open')) scrollList(1); else stepSlot(1); });
+    document.getElementById('btn-next').addEventListener('click', () => { if (listEl.classList.contains('open')) scrollList(-1); else stepSlot(-1); });
 
     // --- Opening walk + background music ---
     // The camera drifts slowly forward until the visitor first drags, scrolls or uses the
@@ -2390,7 +2394,9 @@
       lbImg.alt = photoLabel(lbIndex);
     }
 
+    let lbFromList = false;
     function openLightbox(i) {
+      lbFromList = listEl.classList.contains('open');
       showLightboxPhoto(i);
       lightboxEl.classList.add('open');
       syncOverlayState();
@@ -2399,6 +2405,28 @@
     function closeLightbox() {
       lightboxEl.classList.remove('open');
       syncOverlayState();
+      // after paging through photos, come back to the painting that was last viewed, not the one opened
+      if (!lbFromList && focusedSlot && focusedSlot.photoIdx !== lbIndex) focusPhoto(lbIndex, focusedSlot.wall);
+    }
+
+    function focusPhoto(idx, wall) {
+      let best = null, bestD = Infinity, bestTh = 0;
+      for (const sl of slots) {
+        if (sl.wall !== wall) continue;
+        for (let lap = -N; lap <= N; lap++) {
+          const k = sl.index + sl.count * lap;
+          const pi = wall === 'outer' ? mod(-k - 1, N) : mod(-k + INNER_OFFSET, N);
+          if (pi !== idx) continue;
+          const th = sl.theta + 2 * Math.PI * lap, d = Math.abs(th - pose.th);
+          if (d < bestD) { bestD = d; best = sl; bestTh = th; }
+        }
+      }
+      if (!best) return;
+      if (bestD > Math.PI) {                 // far away: jump there first so the right photo is on that frame
+        pose.th = bestTh; targetTh = bestTh;
+        updateSlots();
+      }
+      focusSlot(best);
     }
 
     function isLightboxOpen() {
@@ -2425,6 +2453,9 @@
       openPillEl.classList.remove('show');
     }
 
+    const LIST_SCROLL_STEP = 330;                 // one press = three small steps
+    function scrollList(dir) { listEl.scrollBy({ top: dir * LIST_SCROLL_STEP, behavior: 'smooth' }); }
+
     window.addEventListener('keydown', (e) => {
       if (isLightboxOpen()) {
         if (e.key === 'Escape') closeLightbox();
@@ -2438,6 +2469,11 @@
         } else if (focusedSlot) {
           stepBackToWalk();
         }
+        return;
+      }
+      if (listEl.classList.contains('open') && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+        e.preventDefault();                       // in the list, up/down scroll it just like the mouse wheel
+        scrollList(e.key === 'ArrowDown' ? 1 : -1);
         return;
       }
       if (!isOverlayOpen()) {

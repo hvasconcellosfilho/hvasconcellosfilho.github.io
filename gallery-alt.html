@@ -2454,15 +2454,78 @@
       resolveFirstLoads = resolve;
     });
 
+    // --- Opening view: which frames the visitor sees when the room first appears ---
+    // The room stays behind the loading screen until every one of these photos has arrived
+    // (or OPEN_LIMIT_MS passes), so the first view is complete rather than full of blank frames.
+    const OPEN_LIMIT_MS = 7000;     // longest the loading screen waits for the opening view
+    const MIN_VISIBLE_PX = 14;      // frames smaller than this on screen (far off in the fog) don't hold up the opening
+    const PILLAR_R = 12.22;         // the central pillar hides frames on the far side of it
+    let firstView = null;           // Map: slot -> how large it looks (pixels), filled on the first load pass
+    let firstViewTotal = 0;
+
+    function findOpeningView() {
+      const wp = getWalkPoseParams();
+      const d0 = getWalkOffsetD();
+      // where the opening glide starts, where it settles, and a little way into the slow drift after it
+      const poses = [
+        { th: d0 + 0.16, r: wp.r - 0.35, yaw: wp.yaw, y: wp.y, pitch: wp.pitch },
+        { th: d0, ...wp },
+        { th: d0 - 0.05, ...wp }
+      ];
+      const probe = camera.clone();
+      probe.aspect = window.innerWidth / window.innerHeight;
+      probe.updateProjectionMatrix();
+      const frustum = new THREE.Frustum();
+      const m = new THREE.Matrix4();
+      const centre = new THREE.Vector3();
+      const viewH = window.innerHeight;
+      const found = new Map();
+      scene.updateMatrixWorld(true);
+      for (const p of poses) {
+        const px = p.r * Math.cos(p.th), pz = p.r * Math.sin(p.th);
+        const tx = Math.sin(p.th), tz = -Math.cos(p.th), nx = Math.cos(p.th), nz = Math.sin(p.th);
+        const dx = Math.cos(p.yaw) * tx + Math.sin(p.yaw) * nx;
+        const dz = Math.cos(p.yaw) * tz + Math.sin(p.yaw) * nz;
+        probe.position.set(px, p.y, pz);
+        probe.lookAt(px + dx, p.y + p.pitch, pz + dz);
+        probe.updateMatrixWorld(true);
+        frustum.setFromProjectionMatrix(m.multiplyMatrices(probe.projectionMatrix, probe.matrixWorldInverse));
+        for (const slot of slots) {
+          if (!frustum.intersectsObject(slot.art)) continue;
+          slot.art.getWorldPosition(centre);
+          // hidden behind the pillar? (does the sight line pass through it)
+          const fr = Math.hypot(centre.x, centre.z);
+          const k = (slot.wall === 'inner' ? fr + 0.15 : fr - 0.15) / fr;   // a point just in front of the frame
+          const ex = centre.x * k, ez = centre.z * k;
+          const sx = ex - px, sz = ez - pz;
+          const t = Math.max(0, Math.min(1, -(px * sx + pz * sz) / (sx * sx + sz * sz)));
+          if (Math.hypot(px + sx * t, pz + sz * t) < PILLAR_R - 0.02) continue;
+          // how tall it looks on screen
+          const dist = probe.position.distanceTo(centre);
+          const px_h = viewH * slot.h / (2 * dist * Math.tan(THREE.MathUtils.degToRad(probe.fov) / 2));
+          if (px_h < MIN_VISIBLE_PX) continue;
+          found.set(slot, Math.max(found.get(slot) || 0, px_h));
+        }
+      }
+      return found;
+    }
+
     function pumpLoads() {
+      if (!firstView) {
+        firstView = findOpeningView();
+        firstViewTotal = firstView.size;
+        if (!firstViewTotal) resolveFirstLoads();   // nothing to wait for
+      }
       while (activeLoads < MAX_CONCURRENT) {
         let best = null;
-        let bestD = Infinity;
+        let bestScore = -Infinity;
         for (const slot of slots) {
           if (!slot.needsLoad) continue;
-          const d = Math.abs(wrapAngle(slot.theta - pose.th));
-          if (d < bestD) {
-            bestD = d;
+          // frames in the opening view come first, largest first; everything else nearest first
+          const size = firstView.get(slot);
+          const score = size !== undefined ? 1e6 + size : -Math.abs(wrapAngle(slot.theta - pose.th));
+          if (score > bestScore) {
+            bestScore = score;
             best = slot;
           }
         }
@@ -2496,8 +2559,10 @@
         .finally(() => {
           activeLoads--;
           settledLoads++;
-          setLoaderProgress(0.25 + 0.75 * Math.min(1, settledLoads / 6));
-          if (settledLoads >= 6) resolveFirstLoads();
+          if (firstView && firstView.delete(slot) && firstViewTotal) {
+            setLoaderProgress(0.25 + 0.75 * (1 - firstView.size / firstViewTotal));
+            if (firstView.size === 0) resolveFirstLoads();
+          }
         });
     }
 
@@ -2675,8 +2740,8 @@
     // Labels need the fonts; redraw once they are ready.
     document.fonts.ready.then(() => slots.forEach(drawLabel));
 
-    // Start once the nearest photos are in (or after 4 s, whichever comes first).
-    const failsafeTimer = setTimeout(startIntro, 4000);
+    // Start once every photo in the opening view is in (or after OPEN_LIMIT_MS, whichever comes first).
+    const failsafeTimer = setTimeout(startIntro, OPEN_LIMIT_MS);
     Promise.all([firstLoadsPromise, document.fonts.ready]).then(() => {
       clearTimeout(failsafeTimer);
       startIntro();

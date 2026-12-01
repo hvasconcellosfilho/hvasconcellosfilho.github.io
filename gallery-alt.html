@@ -803,7 +803,7 @@
     </div>
   </div>
 
-  <audio id="bg-music" loop preload="none"></audio>
+  <audio id="bg-music" loop preload="auto"></audio>
 
   <div id="open-pill">CLICK PHOTO TO OPEN</div>
 
@@ -1019,7 +1019,7 @@
     const loaderEl = document.getElementById('loader');
     function setLoaderProgress(p) { if (loaderEl) loaderEl.style.setProperty('--p', String(Math.min(1, Math.max(0.08, p)))); }
     function hideLoader() {
-      setTimeout(() => { if (typeof warmMusic === 'function') warmMusic(); }, 600);
+      if (typeof warmMusic === 'function') warmMusic();
       if (!loaderEl || loaderEl.classList.contains('done')) return;
       setLoaderProgress(1);
       setTimeout(() => { loaderEl.classList.add('done'); setTimeout(() => loaderEl.remove(), 1200); }, 250);
@@ -2923,9 +2923,10 @@
     // The song lives in music.mp3 next to this page. It starts downloading only after the
     // gallery has opened (or straight away if the visitor presses play first), so it never
     // competes with the first photos.
-    musicEl.src = 'music.mp3';
+    // Giving the player its file starts the download; it is never reset afterwards, so a
+    // song that has already started can't be interrupted.
     musicEl.addEventListener('error', () => console.warn('Music file not found or unreadable: music.mp3'));
-    function warmMusic() { if (musicEl.preload !== 'auto') { musicEl.preload = 'auto'; musicEl.load(); } }
+    function warmMusic() { if (!musicEl.getAttribute('src')) musicEl.src = 'music.mp3'; }
     const musicBtn = document.getElementById('btn-music');
     musicEl.volume = 0;
     let musicMuted = false;
@@ -2968,6 +2969,7 @@
     function startMusic() {
       if (!musicWanted || musicMuted || !musicEl.paused || playPending) return;
       playPending = true;
+      warmMusic();
       const started = () => {
         playPending = false;
         fadeMusicTo(MUSIC_VOLUME, 1500);

@@ -514,9 +514,18 @@
     animation: vt-fade-in 450ms ease 750ms both;
   }
   ::view-transition-group(headshot) {
+    z-index: 2;   /* always above the growing card sheet */
     animation-duration: 1050ms; animation-delay: 225ms; animation-timing-function: cubic-bezier(.65,0,.25,1);
   }
   ::view-transition-old(headshot), ::view-transition-new(headshot) { height: 100%; object-fit: cover; }
+  /* one photo, fully visible the whole way, its corners squaring from circle to rectangle */
+  ::view-transition-image-pair(headshot) {
+    overflow: clip; border-radius: 4px;
+    animation: vt-round-out 1050ms cubic-bezier(.65,0,.25,1) 225ms both;
+  }
+  ::view-transition-old(headshot) { animation: none; opacity: 0; }
+  ::view-transition-new(headshot) { animation: none; opacity: 1; }
+  @keyframes vt-round-out { from { border-radius: 50%; } }
   ::view-transition-old(root) { animation: vt-fade-out 375ms ease both; }
   ::view-transition-new(root) { animation: vt-rise 750ms cubic-bezier(.65,0,.25,1) 450ms both; }
   @keyframes vt-fade-out { to { opacity: 0; } }

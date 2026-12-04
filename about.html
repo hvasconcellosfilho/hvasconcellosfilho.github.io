@@ -1,0 +1,1280 @@
+<meta charset="utf-8">
+<title>About Me — Henrique Vasconcellos Filho</title>
+<script>
+  // Apply the theme chosen on any page of the site before the page draws
+  try { if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+</script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Georgia:ital,wght@0,400;0,700;1,400&display=swap">
+
+<style>
+  :root {
+    --bg: #ffffff;
+    --panel: #f4f4f4;
+    --text: #1a1a18;
+    --text-muted: #5a5a54;
+    --text-hint: #9a9a90;
+    --border: #e8e8e8;
+    --accent: #4a7a72;
+    --arrow-bg: #1a1a18;
+    --arrow-fg: #ffffff;
+    --card: #ffffff;
+    --card-accent: #7a9e96;
+    --card-accent-bg: #d4e6e1;
+    --link: #4a7a72;
+    --frost: rgba(255, 255, 255, 0.85);
+    --peek-border: #c4c4c0;
+    --ff-body: Georgia, 'Times New Roman', serif;
+    --ff-label: system-ui, -apple-system, sans-serif;
+  }
+
+  [data-theme="dark"] {
+    --bg: #111110;
+    --panel: #1c1c1a;
+    --card: #1c1c1a;
+    --card-accent: #7a9e96;
+    --card-accent-bg: #1e3330;
+    --text: #f0f0ee;
+    --text-muted: #9a9a90;
+    --text-hint: #6a6a60;
+    --border: #2e2e2c;
+    --arrow-bg: #f0f0ee;
+    --arrow-fg: #111110;
+    --link: #7abfb5;
+    --frost: rgba(17, 17, 16, 0.85);
+    --peek-border: #4a4a46;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s ease, color 0.3s ease;
+    font-family: var(--ff-body);
+    font-size: 16px;
+    line-height: 1.7;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+  }
+
+  .page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: calc(3rem + 32px + 3.5rem) 3rem 5rem;   /* room for the fixed Back button */
+  }
+
+  /* Back button */
+  .back-btn {
+    position: fixed;          /* stays in the top-left corner while scrolling */
+    top: max(20px, env(safe-area-inset-top, 0px));
+    left: max(20px, env(safe-area-inset-left, 0px));
+    z-index: 60;
+    padding: 6px 14px 6px 6px;
+    border-radius: 999px;
+    background: var(--frost);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--ff-label);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-hint);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .back-btn:hover { color: var(--text); }
+
+  .back-btn .arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--arrow-bg);
+    color: var(--arrow-fg);
+    border-radius: 50%;
+    font-size: 14px;
+    transition: opacity 0.15s;
+  }
+
+  .back-btn:hover .arrow { opacity: 0.75; }
+
+  /* Header */
+  .page-header {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .portrait {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--panel);
+    flex-shrink: 0;
+  }
+
+  .portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .header-text { flex: 1; }
+
+  .eyebrow {
+    font-family: var(--ff-label);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-hint);
+    margin: 0 0 0.5rem 0;
+  }
+
+  .page-title {
+    font-family: var(--ff-body);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0 0 0.4rem 0;
+  }
+
+  .page-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* Sections — full-width stacked boxes, alternating text / photo */
+  .sections-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2.5rem 2.75rem;
+    min-width: 0;
+  }
+
+  /* Every other box: photo on the left, text on the right */
+  .section:nth-child(even) { flex-direction: row-reverse; }
+
+  .section-body {
+    flex: 0 1 460px;
+    min-width: 0;
+  }
+
+  /* Photo placeholder — swap the div for an <img> when ready */
+  .section-photo {
+    flex: 0 1 40%;
+    aspect-ratio: 16 / 10;
+    background: #aaaaaa;
+    overflow: hidden;
+  }
+
+  /* Carousel */
+  .carousel { position: relative; }
+
+  .track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .track::-webkit-scrollbar { display: none; }
+
+  .slide {
+    flex: 0 0 100%;
+    height: 100%;
+    scroll-snap-align: start;
+    background: #aaaaaa;
+  }
+  /* Slightly different greys so you can see placeholders move — remove once real photos are in */
+  .slide:nth-child(2) { background: #9c9c9c; }
+  .slide:nth-child(3) { background: #b6b6b6; }
+
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* "Zoomed out" slide: whole photo visible, blurred copy fills the sides.
+     Use it by adding class="slide fit" and style="--photo: url('…same image…');" */
+  .slide.fit {
+    position: relative;
+    overflow: hidden;
+  }
+  .slide.fit::before {
+    content: "";
+    position: absolute;
+    inset: -30px;
+    background: var(--photo) center / cover;
+    filter: blur(24px) brightness(0.85);
+  }
+  .slide.fit img {
+    position: relative;
+    object-fit: contain;
+  }
+
+  .carousel .nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    color: #1a1a18;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .carousel .prev { left: 10px; }
+  .carousel .next { right: 10px; }
+  .carousel:hover .nav,
+  .carousel .nav:focus-visible { opacity: 1; }
+  @media (hover: none) { .carousel .nav { opacity: 1; } }
+
+  .dots {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+  }
+  .dots button {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .dots button.active {
+    background: #ffffff;
+    transform: scale(1.25);
+  }
+
+  .section-label {
+    font-family: var(--ff-label);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0 0 0.75rem 0;
+  }
+
+  .section h2 {
+    font-family: var(--ff-body);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0 0 1.1rem 0;
+    line-height: 1.25;
+  }
+
+  .section p {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin: 0 0 0.75rem 0;
+    line-height: 1.75;
+  }
+
+  .section p:last-child { margin-bottom: 0; }
+
+  /* Fact list */
+  .fact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .fact-list li {
+    display: flex;
+    gap: 0.65rem;
+    font-size: 15px;
+    color: var(--text-muted);
+    align-items: baseline;
+    line-height: 1.5;
+    min-width: 0;
+  }
+
+  .fact-list li::before {
+    content: "—";
+    color: var(--text-hint);
+    flex-shrink: 0;
+  }
+
+  /* Responsive */
+  /* Tablet/phone: stack photo above text */
+  @media (max-width: 760px) {
+    .section,
+    .section:nth-child(even) {
+      flex-direction: column-reverse;
+      align-items: stretch;
+      gap: 1.5rem;
+      padding: 1.75rem 1.5rem;
+    }
+    .section-body,
+    .section-photo { flex: none; width: 100%; }
+  }
+
+  @media (max-width: 480px) {
+    .page-header {
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .page-title { font-size: 1.6rem; }
+  }
+
+  /* ---------- Pop-out side cards ---------- */
+
+  :root {
+    --peek-slide: 0.45s;   /* sliding in / out from the edge */
+    --peek-size: 0.35s;    /* expanding / collapsing */
+    --peek-ease: cubic-bezier(.2,.8,.2,1);
+  }
+  html, body { overflow-x: clip; }   /* hidden cards sit just off-screen; don't let them add sideways scrolling */
+  .peek {
+    position: absolute;   /* scrolls with the page, pinned to its box's centre */
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: stretch;
+    min-height: 170px;
+    background: var(--bg);
+    border: 1px solid var(--peek-border);   /* pop-out card border: a shade darker than the boxes */
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform var(--peek-slide) var(--peek-ease), opacity var(--peek-slide) ease;
+  }
+  /* Text-left sections get a card on the left edge, text-right sections on the right */
+  .peek.side-left {
+    left: 0;
+    border-left: none;
+    border-radius: 0 14px 14px 0;
+    transform: translate(-110%, -50%);
+  }
+  .peek.side-right {
+    right: 0;
+    border-right: none;
+    border-radius: 14px 0 0 14px;
+    flex-direction: row-reverse;
+    transform: translate(110%, -50%);
+  }
+  .peek.show {
+    transform: translate(0, -50%);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .peek:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+
+  .peek-body {
+    width: 0;
+    overflow: hidden;
+    opacity: 0;
+    /* closing: text fades quickly, then width collapses — same every time */
+    transition: width var(--peek-size) var(--peek-ease), opacity calc(var(--peek-size) * 0.5) ease;
+  }
+  .peek-body > * { width: calc(var(--body-w, 260px) - 2rem); }
+  .peek-body .section-label { margin: 1.4rem 0 0.4rem 1.4rem; font-size: 10px; }
+  .peek-body h3 {
+    font-family: var(--ff-body);
+    font-size: 1.15rem;
+    margin: 0 0 0.6rem 1.4rem;
+    line-height: 1.25;
+  }
+  .peek-body p:not(.section-label) {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin: 0 0 1.4rem 1.4rem;
+  }
+  .peek.side-right .peek-body > * { margin-left: 1.2rem; margin-right: 0.8rem; }
+  .peek.side-left .peek-body > * { margin-left: 1.2rem; }
+
+
+  .peek-body .peek-link {
+    display: inline-block;
+    margin: -0.6rem 0 1.4rem 1.2rem;
+    font-family: var(--ff-label);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    transition: opacity 0.15s;
+  }
+  .peek-body .peek-link:hover { opacity: 0.65; }
+
+  .peek.open .peek-body {
+    width: var(--body-w, 260px);
+    opacity: 1;
+    /* opening: width grows, then text fades in */
+    transition: width var(--peek-size) var(--peek-ease), opacity calc(var(--peek-size) * 0.6) ease calc(var(--peek-size) * 0.4);
+  }
+
+  .peek-arrow {
+    flex: 0 0 52px;
+    border: none;
+    background: none;
+    color: var(--text);
+    font-size: 40px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+  .peek-arrow::before { content: ""; } /* keeps the glyph centred */
+  .peek-arrow { font-family: var(--ff-label); }
+  .peek.side-right .peek-arrow { transform: scaleX(-1); }   /* points "<" on the right side */
+
+  /* Pulse while closed, to invite a click */
+  .peek:not(.open) .peek-arrow { animation: peek-pulse 1.6s ease-in-out infinite; }
+  @keyframes peek-pulse {
+    0%, 100% { opacity: 1;    translate: 0 0; }
+    50%      { opacity: 0.45; translate: 5px 0; }
+  }
+  .peek.side-right:not(.open) .peek-arrow { animation-name: peek-pulse-r; }
+  @keyframes peek-pulse-r {
+    0%, 100% { opacity: 1;    translate: 0 0; }
+    50%      { opacity: 0.45; translate: -5px 0; }
+  }
+  /* Arrow flips once open, to say "click to close" */
+  .peek.side-left.open .peek-arrow { transform: scaleX(-1); }
+  .peek.side-right.open .peek-arrow { transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .peek, .peek-body { transition: opacity 0.2s; }
+    .peek:not(.open) .peek-arrow { animation: none; }
+  }
+
+  @media (max-width: 760px) {
+    .peek { min-height: 120px; }
+    .peek-arrow { flex-basis: 38px; font-size: 30px; }
+  }
+
+  /* Photos can't be dragged out, selected, or right-clicked ("Open image in new tab") */
+  img {
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;   /* no long-press save menu on iPhone */
+    pointer-events: none;
+  }
+  .carousel, .portrait { user-select: none; -webkit-user-select: none; }
+
+  /* ---------- Settings gear (same as the ePortfolio page) ---------- */
+  /* ── FAB STACK ── */
+  /* Gear is anchored at bottom-right. Sub-buttons are absolutely
+     placed above it using bottom offsets so they never go below. */
+  .fab-stack {
+    opacity: 0;
+    transform: translateY(12px) scale(0.85);
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.34,1.4,0.64,1);
+  }
+  .fab-stack.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  #fab-main {
+    transition: opacity 0.18s, transform 0.22s cubic-bezier(0.34,1.5,0.64,1), box-shadow 0.18s;
+  }
+  #fab-main:hover { opacity: 0.9; transform: translateY(-3px) scale(1.08); box-shadow: 0 6px 18px rgba(0,0,0,0.22); }
+  #fab-main:active { transform: translateY(0) scale(0.96); }
+  #fab-main.open:hover { transform: translateY(-3px) scale(1.08) rotate(45deg); }
+  .fab-stack {
+    position: fixed;
+    bottom: max(28px, env(safe-area-inset-bottom, 28px));
+    right: max(28px, env(safe-area-inset-right, 28px));
+    width: 48px;
+    z-index: 100;
+  }
+
+  /* Main gear button — sits at the very bottom */
+  .fab-main {
+    position: relative;
+    width: 48px; height: 48px;
+    background: #ffffff; color: #1a1a18;
+    border: 1px solid #e8e8e8; border-radius: 50%;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.14);
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), box-shadow 0.18s;
+    z-index: 2;
+  }
+  .fab-main:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.18); }
+  .fab-main.open { transform: rotate(45deg); }
+  .fab-main svg { pointer-events: none; }
+
+  /* Sub-buttons — absolutely above the gear */
+  .fab-sub {
+    position: absolute;
+    right: 3px; /* centered within 48px stack (42px button, 3px offset) */
+    width: 42px; height: 42px;
+    background: #ffffff; color: #1a1a18;
+    border: 1px solid #e8e8e8; border-radius: 50%;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+    /* collapsed: stacked on top of gear */
+    opacity: 0;
+    transform: translateY(0) scale(0.7);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .fab-sub svg { pointer-events: none; display: block; }
+  .fab-sub:hover { box-shadow: 0 5px 16px rgba(0,0,0,0.16); }
+
+  /* theme above lang: theme=58px, lang=116px */
+  #fab-theme { bottom: 58px; }
+  #fab-lang  { bottom: 116px; }
+
+  /* Expanded */
+  .fab-stack.open #fab-theme {
+    opacity: 1; transform: translateY(0) scale(1); pointer-events: auto;
+    transition-delay: 0.04s;
+  }
+  .fab-stack.open #fab-lang {
+    opacity: 1; transform: translateY(0) scale(1); pointer-events: auto;
+    transition-delay: 0.09s;
+  }
+
+  /* ── LANGUAGE PANEL ── */
+  /* anchored to the right edge, opens upward from just above the gear */
+  .lang-panel {
+    position: fixed;
+    bottom: calc(max(28px, env(safe-area-inset-bottom, 28px)) + 60px);
+    right: calc(max(28px, env(safe-area-inset-right, 28px)) + 60px);
+    width: 220px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.13);
+    z-index: 99;
+    /* closed */
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+    transform-origin: bottom right;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.34,1.3,0.64,1);
+  }
+  .lang-panel.open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  /* Page blur overlay when lang panel is open */
+  .page-blur-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 98;
+    backdrop-filter: blur(4px) brightness(0.92);
+    -webkit-backdrop-filter: blur(4px) brightness(0.92);
+    background: rgba(0,0,0,0.08);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+  .page-blur-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  [data-theme="dark"] .page-blur-overlay {
+    background: rgba(0,0,0,0.3);
+  }
+
+  .lang-panel-label {
+    font-family: var(--ff-label);
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-hint);
+    margin-bottom: 8px;
+  }
+
+  .lang-search {
+    width: 100%; padding: 7px 10px;
+    font-family: var(--ff-label); font-size: 13px;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: var(--panel); color: var(--text);
+    outline: none; margin-bottom: 8px;
+    box-sizing: border-box;
+  }
+  .lang-search:focus { border-color: var(--link); }
+
+  .lang-list {
+    display: flex; flex-direction: column; gap: 2px;
+    max-height: 220px; overflow-y: auto;
+  }
+  .lang-list::-webkit-scrollbar { width: 4px; }
+  .lang-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .lang-opt {
+    display: flex; align-items: center;
+    padding: 7px 9px; border-radius: 7px;
+    border: none; background: none; cursor: pointer;
+    font-family: var(--ff-label); font-size: 13px;
+    color: var(--text); text-align: left; width: 100%;
+    transition: background 0.12s;
+  }
+  .lang-opt:hover { background: var(--panel); }
+  .lang-opt.active { background: var(--card-accent-bg); color: var(--card-accent); font-weight: 600; }
+  @media (max-width: 540px) { .lang-panel { width: min(220px, calc(100vw - 110px)); } }
+</style>
+
+<div class="page">
+
+  <a class="back-btn" href="index.html">
+    <span class="arrow">←</span>
+    Back
+  </a>
+
+  <div class="page-header">
+    <div class="portrait">
+      <img draggable="false" src="headshot.jpg" alt="Henrique Vasconcellos Filho">
+    </div>
+    <div class="header-text">
+      <p class="eyebrow">About Me</p>
+      <h1 class="page-title">Henrique Vasconcellos Filho</h1>
+      <p class="page-subtitle">Biology B.S. · Applied Spanish B.S. · Aspiring Physician</p>
+    </div>
+  </div>
+
+  <div class="sections-grid">
+
+    <div class="section">
+      <div class="section-body">
+        <p class="section-label">Background</p>
+        <h2>Who I Am</h2>
+        <p>
+          I was born in Recife, Brazil. I spent my formative years there until I moved to the United States. As a first-generation immigrant, I had to navigate a new language, a new culture, and a new way of seeing the world. The various facets of navigating through contrasting cultural identities, contrasting perspectives, and contrasting cotidiary lives developed a strong capacity for resilience and adaptability. My experiences have made me deeply curious about how people communicate across difference, and taught me that good medicine begins with understanding the whole person.
+        </p>
+      </div>
+      <div class="section-photo carousel" aria-roledescription="carousel">
+        <div class="track">
+          <div class="slide"><img draggable="false" src="%27about%27%20photos/about1.jpg" alt="Background photo 1" loading="lazy"></div>
+          <div class="slide"><img draggable="false" src="%27about%27%20photos/about2.jpg" alt="Background photo 2" loading="lazy"></div>
+          <div class="slide"><img draggable="false" src="%27about%27%20photos/about3.jpg" alt="Background photo 3" loading="lazy"></div>
+        </div>
+        <button class="nav prev" aria-label="Previous photo">&#8249;</button>
+        <button class="nav next" aria-label="Next photo">&#8250;</button>
+        <div class="dots"></div>
+      </div>
+      <!-- Pop-out card for this section: edit the title and text -->
+      <aside class="peek">
+        <div class="peek-body">
+          <p class="section-label">Background</p>
+          <h3>More About Me</h3>
+          <p> Short story here; a memory from Recife, the move to the U.S., or a moment that shaped why I want to practice medicine</p>
+        </div>
+        <button class="peek-arrow" aria-expanded="false" aria-label="Show more: More About Me">&#8250;</button>
+      </aside>
+    </div>
+
+    <div class="section">
+      <div class="section-body">
+        <p class="section-label">Interests</p>
+        <h2>What I Think About</h2>
+        <ul class="fact-list">
+          <li>How biomedical technology is reshaping access to care, and what communities get left out</li>
+          <li>Language as clinical infrastructure, and what gets lost when a patient can't speak to their doctor</li>
+          <li>Global health systems, and the politics of medical equity</li>
+          <li>.</li>
+          <li>.</li>
+        </ul>
+      </div>
+      <div class="section-photo carousel" aria-roledescription="carousel">
+        <div class="track">
+          <div class="slide"><!-- <img draggable="false" src="photo-1.jpg" alt=""> --></div>
+          <div class="slide"><!-- <img draggable="false" src="photo-2.jpg" alt=""> --></div>
+          <div class="slide"><!-- <img draggable="false" src="photo-3.jpg" alt=""> --></div>
+        </div>
+        <button class="nav prev" aria-label="Previous photo">&#8249;</button>
+        <button class="nav next" aria-label="Next photo">&#8250;</button>
+        <div class="dots"></div>
+      </div>
+      <!-- Pop-out card for this section: edit the title and text -->
+      <aside class="peek">
+        <div class="peek-body">
+          <p class="section-label">Interests</p>
+          <h3>Going Deeper</h3>
+          <p>A sentence or two on what sparked one of these interests, or something I'm reading or researching about right now.</p>
+        </div>
+        <button class="peek-arrow" aria-expanded="false" aria-label="Show more: Going Deeper">&#8250;</button>
+      </aside>
+    </div>
+
+    <div class="section">
+      <div class="section-body">
+        <p class="section-label">Goals</p>
+        <h2>Where I'm Going</h2>
+        <p>
+          I'm applying to medical school with the aim of practicing in underserved, multilingual communities: places where the gap between patient and provider is widest, and where language-competent care makes the most difference.
+        </p>
+        <p>
+          Long-term, I want to pursue global medicine, with a focus on the intersection of technology and clinical practice to improve outcomes without losing sight of the human behind each case.
+        </p>
+      </div>
+      <div class="section-photo carousel" aria-roledescription="carousel">
+        <div class="track">
+          <div class="slide fit" style="--photo: url('%27about%27%20photos/about4.jpg');"><img draggable="false" src="%27about%27%20photos/about4.jpg" alt="Goals photo 1" loading="lazy"></div>
+          <div class="slide"><img draggable="false" src="%27about%27%20photos/about5.jpg" alt="Goals photo 2" loading="lazy"></div>
+          <div class="slide"><img draggable="false" src="%27about%27%20photos/about6.jpg" alt="Goals photo 3" loading="lazy"></div>
+        </div>
+        <button class="nav prev" aria-label="Previous photo">&#8249;</button>
+        <button class="nav next" aria-label="Next photo">&#8250;</button>
+        <div class="dots"></div>
+      </div>
+      <!-- Pop-out card for this section: edit the title and text -->
+      <aside class="peek">
+        <div class="peek-body">
+          <p class="section-label">Goals</p>
+          <h3>The Plan</h3>
+          <p>Add more detail here — specialties I'm drawn to, the communities I want to serve, or what the next few years look like</p>
+        </div>
+        <button class="peek-arrow" aria-expanded="false" aria-label="Show more: The Plan">&#8250;</button>
+      </aside>
+    </div>
+
+    <div class="section">
+      <div class="section-body">
+        <p class="section-label">Education</p>
+        <h2>Penn State University</h2>
+        <ul class="fact-list">
+          <li>B.S. Biology: Vertebrate Physiology concentration</li>
+          <li>B.S. Applied Spanish</li>
+          <li>Minor in Global & International Studies</li>
+          <li>Certificate in Spanish for Healthcare</li>
+          <li>Certificate in Global Spanish for Business</li>
+        </ul>
+        <p>
+        
+        </p>
+         <p>
+          I chose Penn State for its rigor and diversity, and I built a curriculum that refused to separate science from the humanities. For me, those fields were always the same project.
+        </p>
+      </div>
+      <div class="section-photo carousel" aria-roledescription="carousel">
+        <div class="track">
+          <div class="slide"><img draggable="false" src="%27about%27%20photos/about7.jpg" alt="Education photo 1" loading="lazy"></div>
+          <div class="slide"><img draggable="false" src="%27about%27%20photos/about8.jpg" alt="Education photo 2" loading="lazy"></div>
+          <div class="slide"><img draggable="false" src="%27about%27%20photos/about9.jpg" alt="Education photo 3" loading="lazy"></div>
+        </div>
+        <button class="nav prev" aria-label="Previous photo">&#8249;</button>
+        <button class="nav next" aria-label="Next photo">&#8250;</button>
+        <div class="dots"></div>
+      </div>
+      <!-- Pop-out card for this section: edit the title and text -->
+      <aside class="peek">
+        <div class="peek-body">
+          <p class="section-label">Education</p>
+          <h3>Highlights</h3>
+          <p>Add standout coursework, research, honors or a professor who changed how I think.</p>
+        </div>
+        <button class="peek-arrow" aria-expanded="false" aria-label="Show more: Highlights">&#8250;</button>
+      </aside>
+    </div>
+
+    <div class="section">
+      <div class="section-body">
+        <p class="section-label">Languages</p>
+        <h2>How I Communicate</h2>
+        <p>I understand the importance of communications across cultures. Fluency in three languages has been an intentional goal, and has shaped my approach to patient interaction and research.</p>
+        <ul class="fact-list">
+          <li>Portuguese: native proficiency</li>
+          <li>English: native proficiency</li>
+          <li>Spanish: native proficiency, clinical training</li>
+          <li>French: elementary proficiency</li>
+        </ul>
+      </div>
+      <div class="section-photo carousel" aria-roledescription="carousel">
+        <div class="track">
+          <div class="slide" style="overflow: hidden;"><img draggable="false" src="%27about%27%20photos/about10.jpg" alt="Languages photo 1" style="transform: scale(1.3);" loading="lazy"></div>
+          <div class="slide"><img draggable="false" src="%27about%27%20photos/about11.jpg" alt="Languages photo 2" loading="lazy"></div>
+          <div class="slide"><img draggable="false" src="%27about%27%20photos/about12.jpg" alt="Languages photo 3" loading="lazy"></div>
+        </div>
+        <button class="nav prev" aria-label="Previous photo">&#8249;</button>
+        <button class="nav next" aria-label="Next photo">&#8250;</button>
+        <div class="dots"></div>
+      </div>
+      <!-- Pop-out card for this section: edit the title and text -->
+      <aside class="peek">
+        <div class="peek-body">
+          <p class="section-label">Languages</p>
+          <h3>In Practice</h3>
+          <p>A moment where speaking a patient’s language made a real difference</p>
+        </div>
+        <button class="peek-arrow" aria-expanded="false" aria-label="Show more: In Practice">&#8250;</button>
+      </aside>
+    </div>
+
+    <div class="section">
+      <div class="section-body">
+        <p class="section-label">Outside the Lab</p>
+        <h2>What Else I Do</h2>
+        <ul class="fact-list">
+          <li>Film and street photography; graphic design</li>
+          <li>Racquet sports: tennis, pickleball, table-tennis</li>
+          <li>Running, hiking, chess</li>
+          <li>Iteration and development</li>
+        </ul>
+      </div>
+      <div class="section-photo carousel" aria-roledescription="carousel">
+        <div class="track">
+          <div class="slide fit" style="--photo: url('%27about%27%20photos/about13.jpg');"><img draggable="false" src="%27about%27%20photos/about13.jpg" alt="Outside the Lab photo 1" style="transform: scale(1.2); transform-origin: center bottom;" loading="lazy"></div>
+          <div class="slide"><img draggable="false" src="%27about%27%20photos/about14.jpg" alt="Outside the Lab photo 2" loading="lazy"></div>
+          <div class="slide"><img draggable="false" src="%27about%27%20photos/about15.jpg" alt="Outside the Lab photo 3" loading="lazy"></div>
+        </div>
+        <button class="nav prev" aria-label="Previous photo">&#8249;</button>
+        <button class="nav next" aria-label="Next photo">&#8250;</button>
+        <div class="dots"></div>
+      </div>
+      <!-- Pop-out card for this section: edit the title and text -->
+      <aside class="peek">
+        <div class="peek-body">
+          <p class="section-label">Outside the Lab</p>
+          <h3>Behind the Lens</h3>
+          <p>Film and street photography is how I slow down and notice people and places. Check out my photography portfolio!</p>
+          <a class="peek-link" href="https://hvasconcellosfilho.github.io/gallery-alt.html" target="_blank" rel="noopener">View my portfolio &rarr;</a>
+        </div>
+        <button class="peek-arrow" aria-expanded="false" aria-label="Show more: Behind the Lens">&#8250;</button>
+      </aside>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  // Carousels: all advance together on one shared timer; arrows, dots and swipe work too
+  const AUTO_MS = 60000; // time between automatic switches, in milliseconds (60000 = 1 minute)
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const carousels = [];
+
+  document.querySelectorAll('.carousel').forEach(carousel => {
+    const track = carousel.querySelector('.track');
+    const slides = [...track.children];
+    const dotsBox = carousel.querySelector('.dots');
+    let index = 0;
+
+    const dots = slides.map((_, i) => {
+      const b = document.createElement('button');
+      b.setAttribute('aria-label', 'Go to photo ' + (i + 1));
+      dotsBox.appendChild(b);
+      return b;
+    });
+
+    function paint() { dots.forEach((d, i) => d.classList.toggle('active', i === index)); }
+
+    // A copy of the first slide sits after the last one, so 3 → 1 keeps moving the same way
+    const n = slides.length;
+    if (n > 1) {
+      const clone = slides[0].cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+    }
+    const jump = pos => track.scrollTo({ left: pos * track.clientWidth, behavior: 'auto' });
+
+    // One slide at a time: clicks made while a slide is moving are queued, then played in order
+    let busy = false, queued = 0, queuedDot = null, safety;
+
+    function go(i) {
+      let target = i;
+      if (i >= n) {                 // past the last photo: slide onto the copy of photo 1
+        target = n; index = 0;
+      } else if (i < 0) {           // before photo 1: hop to the copy, then slide back to the last photo
+        jump(n); target = n - 1; index = n - 1;
+      } else {
+        index = i;
+      }
+      busy = true;
+      track.scrollTo({ left: target * track.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+      paint();
+      clearTimeout(safety);
+      safety = setTimeout(settle, 900);   // in case the browser never reports the slide finishing
+    }
+
+    // Called once a slide has finished moving
+    function settle() {
+      clearTimeout(safety);
+      const pos = Math.round(track.scrollLeft / track.clientWidth);
+      if (pos >= n) { jump(0); index = 0; }    // landed on the copy: swap to the real photo 1 unnoticed
+      else index = pos;
+      paint();
+      busy = false;
+      if (queuedDot !== null) { const d = queuedDot; queuedDot = null; if (d !== index) go(d); }
+      else if (queued) { const dir = Math.sign(queued); queued -= dir; go(index + dir); }
+    }
+
+    function step(dir) {
+      if (busy) { queued = Math.max(-(n - 1), Math.min(n - 1, queued + dir)); return; }
+      go(index + dir);
+    }
+    function goTo(i) {
+      if (busy) { queuedDot = i; queued = 0; return; }
+      if (i !== index) go(i);
+    }
+
+    carousel.querySelector('.prev').addEventListener('click', () => { step(-1); restartClock(); });
+    carousel.querySelector('.next').addEventListener('click', () => { step(1); restartClock(); });
+    dots.forEach((d, i) => d.addEventListener('click', () => { goTo(i); restartClock(); }));
+
+    // A slide (or a swipe) has finished once scrolling goes quiet
+    let scrollEnd;
+    track.addEventListener('scroll', () => {
+      clearTimeout(scrollEnd);
+      scrollEnd = setTimeout(settle, 80);
+    });
+    track.addEventListener('touchend', restartClock);
+
+    window.addEventListener('resize', () => track.scrollTo({ left: index * track.clientWidth }));
+
+    paint();
+    carousels.push({ next: () => step(1), count: slides.length });
+  });
+
+  // One clock for every carousel, so they all switch at the same moment.
+  // Using any carousel by hand restarts the clock, so nothing jumps right after you click.
+  let clock = null;
+  function tick() { if (!document.hidden) carousels.forEach(c => c.count > 1 && c.next()); }
+  function restartClock() {
+    if (reduceMotion) return;
+    clearInterval(clock);
+    clock = setInterval(tick, AUTO_MS);
+  }
+  restartClock();
+</script>
+
+<script>
+  // Pop-out side cards: slide in while their section is in the middle of the screen
+  const peeks = [...document.querySelectorAll('.peek')];
+
+  const canHover = window.matchMedia('(hover: hover)').matches;
+  const ARROW_W = () => peeks[0].querySelector('.peek-arrow').offsetWidth;
+
+  // Cards are written inside each section, but live at page level so the page can slide
+  peeks.forEach(peek => {
+    const section = peek.closest('.section');
+    const n = [...section.parentNode.children].indexOf(section);
+    peek._section = section;
+    peek.classList.add(n % 2 === 0 ? 'side-left' : 'side-right');
+    document.body.appendChild(peek);
+  });
+
+  const BODY_W = 260;   // widest an open card's text area gets, in px
+  const GAP = 16;       // space kept between an open card and the box's border line
+  // Open only as wide as the empty margin beside the box, so it never reaches the border
+  function makeRoom(peek, open) {
+    if (!open) return;
+    const box = peek._section.getBoundingClientRect();
+    const onLeft = peek.classList.contains('side-left');
+    const space = (onLeft ? box.left : window.innerWidth - box.right) - GAP - ARROW_W() - 24;
+    peek.style.setProperty('--body-w', Math.max(170, Math.min(BODY_W, space)) + 'px');
+  }
+
+  const SIZE_MS = 350;   // keep in step with --peek-size
+  const HOVER_GRACE_MS = 150;  // brief pause before closing when the mouse leaves (stops flicker)
+
+  function setOpen(peek, open) {
+    clearTimeout(peek._closeTimer);
+    if (peek.classList.contains('open') === open) return;
+    peek.style.setProperty('--body-w', Math.min(BODY_W, window.innerWidth - ARROW_W() - 24) + 'px');
+    peek.classList.toggle('open', open);
+    const opened = peeks.find(p => p.classList.contains('open'));
+    makeRoom(opened, !!opened);
+    peek.querySelector('.peek-arrow').setAttribute('aria-expanded', open);
+  }
+
+  peeks.forEach(peek => {
+    // Whole card is clickable
+    peek.addEventListener('click', e => {
+      e.stopPropagation();
+      if (e.target.closest('a')) return;      // let links inside the card work normally
+      // Mouse: hovering already opened it, so a click keeps it open. Touch: tap toggles.
+      setOpen(peek, canHover ? true : !peek.classList.contains('open'));
+    });
+    if (canHover) {
+      peek.addEventListener('mouseenter', () => { if (peek.classList.contains('show')) setOpen(peek, true); });
+      peek.addEventListener('mouseleave', () => {
+        clearTimeout(peek._closeTimer);
+        peek._closeTimer = setTimeout(() => setOpen(peek, false), HOVER_GRACE_MS);
+      });
+    }
+  });
+
+  // Show the card for whichever section is at the middle of the screen (one at a time),
+  // with the card centred beside that box
+  let active = null;
+  function update() {
+    // Reference line sits at mid-screen, sliding lower over the last half-screen of scrolling
+    // so the final box (which can't reach the middle) still gets its turn
+    const vh = window.innerHeight;
+    const toEnd = document.documentElement.scrollHeight - vh - window.scrollY;
+    const mid = vh * (0.5 + 0.4 * Math.max(0, 1 - toEnd / (vh / 2)));
+    let best = null, bestDist = Infinity;
+    peeks.forEach(p => {
+      const r = p._section.getBoundingClientRect();
+      const dist = mid < r.top ? r.top - mid : mid > r.bottom ? mid - r.bottom : 0;
+      if (dist < bestDist) { best = p; bestDist = dist; }
+    });
+    if (bestDist > window.innerHeight * 0.25) best = null;  // nothing near the middle (e.g. very top of page)
+    if (best !== active) {
+      if (active) hide(active);
+      if (best) { clearTimeout(best._hideTimer); best.classList.add('show'); }
+      active = best;
+    }
+    if (active) {
+      // Pin the card to the vertical centre of its box
+      const r = active._section.getBoundingClientRect();
+      active.style.top = (r.top + window.scrollY + r.height / 2) + 'px';
+    }
+  }
+  // Leaving: if open, collapse first and slide out once it has closed; if closed, slide out now
+  function hide(peek) {
+    const wasOpen = peek.classList.contains('open');
+    setOpen(peek, false);
+    clearTimeout(peek._hideTimer);
+    peek._hideTimer = setTimeout(() => { if (peek !== active) peek.classList.remove('show'); }, wasOpen ? SIZE_MS : 0);
+  }
+
+  let ticking = false;
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { update(); ticking = false; }); } };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+
+  // Click outside or press Esc to close
+  document.addEventListener('click', () => peeks.forEach(p => setOpen(p, false)));
+  window.addEventListener('resize', () => { const o = peeks.find(p => p.classList.contains('open')); makeRoom(o, !!o); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') peeks.forEach(p => setOpen(p, false)); });
+</script>
+
+<script>
+  // Block the right-click menu and dragging on photos
+  document.querySelectorAll('.carousel, .portrait').forEach(el => {
+    el.addEventListener('contextmenu', e => e.preventDefault());
+    el.addEventListener('dragstart', e => e.preventDefault());
+  });
+</script>
+
+<!-- FAB stack: gear anchored at bottom, subs positioned absolutely above -->
+<div class="fab-stack visible" id="fab-stack">
+  <!-- Main gear at bottom -->
+  <button class="fab-main" id="fab-main" title="Settings">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </svg>
+  </button>
+  <!-- Sub: language (58px above gear) -->
+  <button class="fab-sub" id="fab-lang" title="Language">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+  </button>
+  <!-- Sub: theme (116px above gear) -->
+  <button class="fab-sub" id="fab-theme" title="Toggle dark / light mode">
+    <!-- icon swapped by JS -->
+  </button>
+</div>
+
+<!-- Blur overlay (sits below lang panel, above page) -->
+<div class="page-blur-overlay" id="page-blur-overlay"></div>
+<!-- Language panel: search + list, anchored above gear along right edge -->
+<div class="lang-panel" id="lang-panel">
+  <div class="lang-panel-label" style="display:flex;align-items:center;justify-content:space-between;">
+    Language
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
+  </div>
+  <input class="lang-search" id="lang-search" type="text" placeholder="Search…" autocomplete="off">
+  <div class="lang-list" id="lang-list"></div>
+</div>
+
+<script>
+  // ── Google Translate init ──
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+      pageLanguage: 'en',
+      includedLanguages: 'en,es,fr,de,it,pt,ru,zh-CN,ja,ko,ar,hi,nl,pl,sv,tr',
+      layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+      autoDisplay: false
+    }, 'google_translate_element');
+  }
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<!-- hidden GT host element -->
+<div id="google_translate_element" style="display:none"></div>
+<style>
+  /* Hide Google Translate toolbar */
+  .goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-frame,
+  div#goog-gt-, .skiptranslate { display: none !important; }
+  body { top: 0 !important; }
+</style>
+
+<script>
+  var fabStack  = document.getElementById('fab-stack');
+  var fabMain   = document.getElementById('fab-main');
+  var fabTheme  = document.getElementById('fab-theme');
+  var fabLang   = document.getElementById('fab-lang');
+  var langPanel   = document.getElementById('lang-panel');
+  var langList     = document.getElementById('lang-list');
+  var langSearch   = document.getElementById('lang-search');
+  var blurOverlay  = document.getElementById('page-blur-overlay');
+
+  // ── Theme ──
+  var SUN_SVG  = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M18.36 5.64l1.41-1.41"/></svg>';
+  var MOON_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>';
+
+  var isDark = false;
+  try { isDark = localStorage.getItem('portfolio-theme') === 'dark'; } catch(e) {}
+
+  function applyTheme(dark) {
+    isDark = dark;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    fabTheme.innerHTML = dark ? SUN_SVG : MOON_SVG;
+    try { localStorage.setItem('portfolio-theme', dark ? 'dark' : 'light'); } catch(e) {}
+  }
+  applyTheme(isDark);
+
+  fabTheme.addEventListener('click', function(e) {
+    e.stopPropagation();
+    applyTheme(!isDark);
+  });
+
+  // ── FAB stack open/close ──
+  fabMain.addEventListener('click', function(e) {
+    e.stopPropagation();
+    var opening = !fabStack.classList.contains('open');
+    fabStack.classList.toggle('open');
+    fabMain.classList.toggle('open');
+    if (!opening) { langPanel.classList.remove('open'); blurOverlay.classList.remove('active'); }
+  });
+
+  // ── Language pill tray ──
+  var LANGS = [
+    { code:'en',    name:'English' },
+    { code:'es',    name:'Español' },
+    { code:'fr',    name:'Français' },
+    { code:'de',    name:'Deutsch' },
+    { code:'it',    name:'Italiano' },
+    { code:'pt',    name:'Português' },
+    { code:'ru',    name:'Русский' },
+    { code:'zh-CN', name:'中文' },
+    { code:'ja',    name:'日本語' },
+    { code:'ko',    name:'한국어' },
+    { code:'ar',    name:'العربية' },
+    { code:'hi',    name:'हिन्दी' },
+    { code:'nl',    name:'Nederlands' },
+    { code:'pl',    name:'Polski' },
+    { code:'sv',    name:'Svenska' },
+    { code:'tr',    name:'Türkçe' },
+  ];
+  var activeLang = 'en';
+  try {
+    var gtMatch = document.cookie.match(/googtrans=\/en\/([^;]+)/);
+    if (gtMatch) {
+      activeLang = decodeURIComponent(gtMatch[1]);
+    } else {
+      activeLang = localStorage.getItem('portfolio-lang') || 'en';
+    }
+  } catch(e) {}
+
+  function buildList(filter) {
+    langList.innerHTML = '';
+    var q = (filter || '').toLowerCase();
+    LANGS.filter(function(l) {
+      return !q || l.name.toLowerCase().includes(q) || l.code.includes(q);
+    }).forEach(function(l) {
+      var btn = document.createElement('button');
+      btn.className = 'lang-opt' + (l.code === activeLang ? ' active' : '');
+      btn.textContent = l.name;
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        doTranslate(l.code);
+      });
+      langList.appendChild(btn);
+    });
+  }
+  buildList('');
+
+  fabLang.addEventListener('click', function(e) {
+    e.stopPropagation();
+    var opening = !langPanel.classList.contains('open');
+    langPanel.classList.toggle('open');
+    blurOverlay.classList.toggle('active', opening);
+    if (opening) { langSearch.value = ''; buildList(''); langSearch.focus(); }
+  });
+
+  langSearch.addEventListener('input', function() { buildList(langSearch.value); });
+  langSearch.addEventListener('click', function(e) { e.stopPropagation(); });
+
+  function doTranslate(code) {
+    activeLang = code;
+    try { localStorage.setItem('portfolio-lang', code); } catch(e) {}
+    langPanel.classList.remove('open');
+    blurOverlay.classList.remove('active');
+    fabStack.classList.remove('open');
+    fabMain.classList.remove('open');
+    buildList('');
+    // Set googtrans cookie directly — most reliable method across browsers
+    if (code === 'en') {
+      document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC';
+      document.cookie = 'googtrans=; path=/; domain=' + location.hostname + '; expires=Thu, 01 Jan 1970 00:00:00 UTC';
+      location.reload();
+      return;
+    }
+    document.cookie = 'googtrans=/en/' + code + '; path=/';
+    document.cookie = 'googtrans=/en/' + code + '; path=/; domain=' + location.hostname;
+    location.reload();
+  }
+
+  // Close everything on outside click
+  document.addEventListener('click', function(e) {
+    if (!fabStack.contains(e.target) && !langPanel.contains(e.target)) {
+      fabStack.classList.remove('open');
+      fabMain.classList.remove('open');
+      langPanel.classList.remove('open');
+      blurOverlay.classList.remove('active');
+    }
+  });
+</script>

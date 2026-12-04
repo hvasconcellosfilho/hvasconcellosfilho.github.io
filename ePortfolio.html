@@ -1,8 +1,25 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <script>
+  // Coming back from the About page (Back link or browser Back)? Skip the opening animation
+  // and play the reverse transition instead.
+  try {
+    var vtB = +sessionStorage.getItem('vt-from-about');
+    sessionStorage.removeItem('vt-from-about');
+    if (vtB && Date.now() - vtB < 10000) document.documentElement.classList.add('vt-back', 'vt-back-card');
+  } catch (e) {}
+</script>
+<script>
   // Apply the theme chosen on any page of the site before the page draws (no white flash)
   try { if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
-</script></head><body>
+</script>
+<style>
+  /* Opt in to page transitions here in the head, so the browser sees it before the first draw */
+  @view-transition { navigation: auto; }
+  @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+</style>
+<!-- Wait to draw until the cards exist, so they can take part in the transition -->
+<link rel="expect" href="#col-cards" blocking="render">
+</head><body>
 <title>Henrique Vasconcellos Filho</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Georgia:ital,wght@0,400;0,700;1,400&display=swap">
 
@@ -478,6 +495,38 @@
   }
   .lang-opt:hover { background: var(--panel); }
   .lang-opt.active { background: var(--card-accent-bg); color: var(--card-accent); font-weight: 600; }
+
+  /* ---------- Page transition: About shrinks back into its card ---------- */
+  @view-transition { navigation: auto; }
+  @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+  .portrait-wrap { view-transition-name: headshot; }
+  .vt-back-card .cards-grid .card:first-child { view-transition-name: page-sheet; }
+  ::view-transition-group(page-sheet) {
+    animation-duration: 900ms; animation-delay: 300ms; animation-timing-function: cubic-bezier(.65,0,.25,1);
+    box-shadow: 0 0 0 1px var(--border), 0 10px 40px rgba(0,0,0,0.08);
+  }
+  ::view-transition-old(page-sheet) {
+    width: 100%; height: 100%; object-fit: fill;
+    animation: vt-sheet-back 1200ms linear both;
+  }
+  ::view-transition-new(page-sheet) {
+    height: 100%; object-fit: none; object-position: left top;
+    animation: vt-fade-in 450ms ease 750ms both;
+  }
+  ::view-transition-group(headshot) {
+    animation-duration: 1050ms; animation-delay: 225ms; animation-timing-function: cubic-bezier(.65,0,.25,1);
+  }
+  ::view-transition-old(headshot), ::view-transition-new(headshot) { height: 100%; object-fit: cover; }
+  ::view-transition-old(root) { animation: vt-fade-out 375ms ease both; }
+  ::view-transition-new(root) { animation: vt-rise 750ms cubic-bezier(.65,0,.25,1) 450ms both; }
+  @keyframes vt-fade-out { to { opacity: 0; } }
+  @keyframes vt-fade-in  { from { opacity: 0; } }
+  @keyframes vt-rise     { from { opacity: 0; transform: scale(0.96); } }
+  @keyframes vt-sheet-back { 0% { opacity: 0; } 25% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
+  /* coming back from inside the site: skip the opening animation, show everything at once */
+  .vt-back .col-intro, .vt-back .col-photo, .vt-back .col-cards,
+  .vt-back .btn-row .arrow-btn, .vt-back .btn-row .icon-btn { opacity: 1 !important; animation: none !important; }
+  .vt-back .col-photo { border-right-width: 1px; transition: none; }
 </style>
 
 <div class="page" id="page">
@@ -566,7 +615,7 @@
 </div>
 
 <script>
-  if (window.innerWidth > 860) {
+  if (window.innerWidth > 860 && !document.documentElement.classList.contains('vt-back')) {
     var colIntro = document.getElementById('col-intro');
     var colPhoto = document.getElementById('col-photo');
     var colCards = document.getElementById('col-cards');
@@ -781,4 +830,18 @@
   });
 </script>
 
+<script>
+  // Clicking a card: that card is the one that grows into the next page
+  document.querySelectorAll('.card .card-link').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var card = link.closest('.card');
+      document.documentElement.classList.remove('vt-back-card');
+      document.querySelectorAll('.card').forEach(function (c) { c.style.viewTransitionName = ''; });
+      card.style.viewTransitionName = 'page-sheet';
+      try { sessionStorage.setItem('vt-from-card', Date.now()); } catch (e) {}
+    });
+  });
+  // If this page is shown again from the browser's Back cache, clear the old card name
+  addEventListener('pageshow', function () { document.querySelectorAll('.card').forEach(function (c) { c.style.viewTransitionName = ''; }); });
+</script>
 </body></html>

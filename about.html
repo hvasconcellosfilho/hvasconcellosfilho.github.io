@@ -722,7 +722,7 @@
   @keyframes vt-recede   { to { opacity: 0; transform: scale(0.96); } }
   @keyframes vt-sheet-in { 0% { opacity: 0; } 18% { opacity: 1; } 62% { opacity: 1; } 100% { opacity: 0; } }
   /* content builds in after arriving from the ePortfolio page */
-  .vt-enter .page-header, .vt-enter .section { opacity: 0; }
+  .vt-enter .header-text, .vt-enter .section { opacity: 0; }   /* not the headshot: it glides in on its own */
 </style>
 
 <div class="vt-sheet" aria-hidden="true"></div>
@@ -1344,7 +1344,7 @@
 <script>
   // Build the content in, one block after another, as the card finishes growing
   if (document.documentElement.classList.contains('vt-enter')) {
-    var vtItems = document.querySelectorAll('.page-header, .section');
+    var vtItems = document.querySelectorAll('.header-text, .section');
     vtItems.forEach(function (el, i) {
       el.animate(
         [{ opacity: 0, transform: 'translateY(27px)' }, { opacity: 1, transform: 'translateY(0)' }],

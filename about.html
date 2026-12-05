@@ -708,8 +708,12 @@
     overflow: clip; border-radius: 50%;
     animation: vt-round-in 1125ms cubic-bezier(.65,0,.25,1) 120ms both;
   }
-  ::view-transition-old(headshot) { animation: none; opacity: 1; }
-  ::view-transition-new(headshot) { animation: none; opacity: 0; }
+  /* the two pages crop the photo differently, so blend from the ePortfolio crop to this page's
+     crop during the second half of the glide, while the photo is small - it lands exactly */
+  ::view-transition-old(headshot) { animation: vt-hs-out 1125ms linear 120ms both; }
+  ::view-transition-new(headshot) { animation: vt-hs-in 1125ms linear 120ms both; }
+  @keyframes vt-hs-out { 0%, 45% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes vt-hs-in  { 0%, 45% { opacity: 0; } 100% { opacity: 1; } }
   @keyframes vt-round-in { from { border-radius: 4px; } }
   ::view-transition-old(root) { animation: vt-recede 675ms cubic-bezier(.65,0,.25,1) both; }
   ::view-transition-new(root) { animation: vt-fade-in 300ms ease 560ms both; }

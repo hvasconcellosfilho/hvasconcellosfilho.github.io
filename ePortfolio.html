@@ -524,10 +524,11 @@
     animation: vt-round-out 1050ms cubic-bezier(.65,0,.25,1) 225ms both;
   }
   /* blend from the About page's crop to this page's crop during the first half, while the photo is small */
-  ::view-transition-old(headshot) { animation: vt-hs-out 1050ms linear 225ms both; }
-  ::view-transition-new(headshot) { animation: vt-hs-in 1050ms linear 225ms both; }
-  @keyframes vt-hs-out { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
-  @keyframes vt-hs-in  { 0% { opacity: 0; } 50%, 100% { opacity: 1; } }
+  /* the About crop stays solid underneath; this page's crop fades in on top early, while the
+     photo is small, so the photo is never see-through */
+  ::view-transition-old(headshot) { animation: none; opacity: 1; mix-blend-mode: normal; }
+  ::view-transition-new(headshot) { mix-blend-mode: normal; animation: vt-hs-in 1050ms linear 225ms both; }
+  @keyframes vt-hs-in { 0%, 6% { opacity: 0; } 30%, 100% { opacity: 1; } }
   @keyframes vt-round-out { from { border-radius: 50%; } }
   ::view-transition-old(root) { animation: vt-fade-out 375ms ease both; }
   ::view-transition-new(root) { animation: vt-rise 750ms cubic-bezier(.65,0,.25,1) 450ms both; }

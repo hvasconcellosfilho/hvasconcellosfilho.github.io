@@ -170,9 +170,15 @@
   .simple li { display: flex; gap: 0.65rem; font-size: 14.5px; line-height: 1.5; color: var(--text-muted); }
   .simple li::before { content: "—"; color: var(--text-hint); flex-shrink: 0; }
 
-  .langs { display: flex; flex-direction: column; gap: 0.7rem; }
-  .lang { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 15px; }
-  .lang span:last-child { font-family: var(--ff-label); font-size: 12px; color: var(--text-hint); }
+  .langs { display: flex; flex-direction: column; gap: 1rem; }
+  .lang { font-size: 15px; }
+  .lang-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.4rem; }
+  .lang-row span:last-child { font-family: var(--ff-label); font-size: 12px; color: var(--text-hint); }
+  /* proficiency bars: fill to --level, growing in when the box comes into view */
+  .bar { height: 6px; border-radius: 3px; background: var(--panel); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: calc(var(--level) * 100%); border-radius: 3px; background: var(--accent);
+           transform-origin: left; transition: transform 0.9s cubic-bezier(.65,0,.25,1); }
+  .bars-waiting .bar i { transform: scaleX(0); transition: none; }   /* start empty without animating down first */
 
   @media (max-width: 860px) {
     .grid { grid-template-columns: minmax(0, 1fr); }
@@ -559,11 +565,12 @@
 
       <section class="section">
         <p class="label">Languages</p>
+        <!-- --level sets how full each bar is (1 = full) -->
         <div class="langs">
-          <div class="lang"><span>English</span><span>Native</span></div>
-          <div class="lang"><span>Portuguese</span><span>Native</span></div>
-          <div class="lang"><span>Spanish</span><span>Native</span></div>
-          <div class="lang"><span>French</span><span>Elementary</span></div>
+          <div class="lang" style="--level: 1"><div class="lang-row"><span>English</span><span>Native</span></div><div class="bar"><i></i></div></div>
+          <div class="lang" style="--level: 1"><div class="lang-row"><span>Portuguese</span><span>Native</span></div><div class="bar"><i></i></div></div>
+          <div class="lang" style="--level: 1"><div class="lang-row"><span>Spanish</span><span>Native</span></div><div class="bar"><i></i></div></div>
+          <div class="lang" style="--level: 0.34"><div class="lang-row"><span>French</span><span>Elementary</span></div><div class="bar"><i></i></div></div>
         </div>
       </section>
 
@@ -600,6 +607,22 @@
     el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     el.addEventListener('dragstart', function (e) { e.preventDefault(); });
   });
+</script>
+
+<script>
+  // Language bars grow in the first time the Languages box scrolls into view
+  (function () {
+    var box = document.querySelector('.langs');
+    if (!box || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    box.classList.add('bars-waiting');
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) {
+        setTimeout(function () { box.classList.remove('bars-waiting'); }, 250);
+        io.disconnect();
+      }
+    }, { threshold: 0.4 });
+    io.observe(box);
+  })();
 </script>
 
 <!-- FAB stack: gear anchored at bottom, subs positioned absolutely above -->

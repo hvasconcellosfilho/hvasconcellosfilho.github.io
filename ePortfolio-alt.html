@@ -1626,9 +1626,28 @@
       var LOOKS = {
         warm:  { bg: '#d9cfbd', sky: '#eef2f6', ground: '#cdbb98', hemi: 1.7, sun: '#fff0d6', bounce: '#ffe7c4', wash: '#fff1d8', col: '#e2d6c0', plinth: '#e7dfcf', mirror: 0xb8b0a2, exposure: 1.3, sunI: 3.2, bounceI: 6, washI: 60, skyTint: '#ffffff', outTint: '#ffffff', shaft: 1 },
         dark:  { bg: '#1c1b19', sky: '#7d8794', ground: '#3a3632', hemi: 1.6, sun: '#ffd7a6', sunI: 2.9, bounce: '#ffc48c', bounceI: 3.5, wash: '#ffdcae', washI: 90, col: '#77736c', plinth: '#7d7870', mirror: 0x77736c, exposure: 1.5, skyTint: '#3b4658', outTint: '#2f3a2c', shaft: 0.55 },
-        white: { bg: '#ecebe7', sky: '#f4f6f8', ground: '#dcd8cf', hemi: 1.8, sun: '#fff7ec', bounce: '#fff4e6', wash: '#fffaf2', col: '#f1efea', plinth: '#f3f1ec', mirror: 0xc4c2bc, exposure: 1.22, sunI: 3.2, bounceI: 6, washI: 60, skyTint: '#ffffff', outTint: '#ffffff', shaft: 1 }
+        white: { bg: '#eceef0', sky: '#e8eef6', ground: '#d2d6da', hemi: 1.2, sun: '#ffd29c', bounce: '#ffe6c4', wash: '#ffc47c', shaftTint: '#ffcf8f', col: '#f1efea', plinth: '#f3f1ec', mirror: 0xc6c6c2, exposure: 1.62, sunI: 7.5, bounceI: 3, washI: 170, skyTint: '#ffffff', outTint: '#ffffff', shaft: 1.9, ao: 1, washA: Math.PI / 4.6 }
       };
       var lookNow = '', shaftK = 1;
+      // soft contact shadows where things meet the floor (used by the light-mode gallery)
+      function shadowTex(radial) {
+        var c = document.createElement('canvas'); c.width = c.height = 256; var g = c.getContext('2d'), gr;
+        if (radial) { gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(40,36,30,0.55)'); gr.addColorStop(0.45, 'rgba(40,36,30,0.28)'); gr.addColorStop(1, 'rgba(40,36,30,0)'); }
+        else { gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, 'rgba(40,36,30,0.42)'); gr.addColorStop(1, 'rgba(40,36,30,0)'); }
+        g.fillStyle = gr; g.fillRect(0, 0, 256, 256); var t = new THREE.CanvasTexture(c); return t;
+      }
+      var aoMat = [];
+      function aoDecal(radial, w, d, x, z, rotZ) {
+        var m = new THREE.MeshBasicMaterial({ map: shadowTex(radial), transparent: true, depthWrite: false, opacity: 0, fog: false });
+        aoMat.push(m);
+        var p = new THREE.Mesh(new THREE.PlaneGeometry(w, d), m); p.rotation.x = -Math.PI / 2; p.rotation.z = rotZ || 0;
+        p.position.set(x, 0.012, z); p.renderOrder = 1; scene.add(p);
+      }
+      aoDecal(true, 5.4, 5.4, 0, -8);                                   // under the plinth and moss stone
+      aoDecal(true, 2.6, 2.6, -5.6, -4.5); aoDecal(true, 2.2, 2.2, -5.4, -9.5);   // column bases
+      aoDecal(false, W - 0.8, 1.6, 0, ZB + 1.7);                         // along the ledge at the back wall
+      aoDecal(false, D, 1.4, -W / 2 + 0.7, ZC, -Math.PI / 2);            // along the left wall
+      aoDecal(false, D, 1.4,  W / 2 - 0.7, ZC,  Math.PI / 2);            // along the right wall
       function applyLook() {
         var rc = document.documentElement.classList;
         var k = rc.contains('white-look') ? 'white' : rc.contains('dark-look') ? 'dark' : 'warm';   // white gallery in light mode, dark gallery in dark mode, beige for the nature view
@@ -1658,7 +1677,8 @@
         mirror.material.uniforms.color.value.set(L.mirror);
         renderer.toneMappingExposure = L.exposure;
         sun.intensity = L.sunI; bounce.intensity = L.bounceI; wash.intensity = L.washI;
-        sky.material.color.set(L.skyTint); outside.material.color.set(L.outTint); shaftK = L.shaft;
+        sky.material.color.set(L.skyTint); outside.material.color.set(L.outTint); shaftK = L.shaft; shaftMat.color.set(L.shaftTint || '#ffffff');   // warmer light rays in light mode
+        aoMat.forEach(function (m) { m.opacity = L.ao || 0; }); wash.angle = L.washA || Math.PI / 3.2;
       }
       applyLook();
       new MutationObserver(function () { applyLook(); if (started) { place(clock.elapsedTime); renderer.render(scene, camera); } })

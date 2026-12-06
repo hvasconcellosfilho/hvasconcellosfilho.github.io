@@ -245,6 +245,17 @@
   /* Build-in: hidden until the script below rises them in (not the headshot, so it can glide in later) */
   .build-in .header-text, .build-in .downloads, .build-in .section { opacity: 0; }
 
+
+  /* Photos can't be dragged out, selected, or right-clicked ("Save image" / "Open image in new tab") */
+  img {
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;   /* no long-press save menu on iPhone */
+    pointer-events: none;
+  }
+  .portrait { user-select: none; -webkit-user-select: none; }
+
   /* ---------- Settings button (same as the other pages) ---------- */
   /* ── FAB STACK ── */
   /* Gear is anchored at bottom-right. Sub-buttons are absolutely
@@ -413,7 +424,7 @@
 <div class="page">
 
   <header class="page-header" id="page-header">
-    <div class="portrait"><img src="headshot.jpg" alt="Henrique Vasconcellos Filho"></div>
+    <div class="portrait"><img draggable="false" src="headshot.jpg" alt="Henrique Vasconcellos Filho"></div>
     <div class="header-text">
       <p class="eyebrow">Résumé</p>
       <h1 class="page-title">Henrique Vasconcellos Filho</h1>
@@ -581,6 +592,14 @@
     });
     document.documentElement.classList.remove('build-in');
   }
+</script>
+
+<script>
+  // Block the right-click menu and dragging on the headshot
+  document.querySelectorAll('.portrait').forEach(function (el) {
+    el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  });
 </script>
 
 <!-- FAB stack: gear anchored at bottom, subs positioned absolutely above -->

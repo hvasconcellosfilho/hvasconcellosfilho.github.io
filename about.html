@@ -1355,3 +1355,18 @@
     document.documentElement.classList.remove('vt-enter');
   }
 </script>
+
+<script>
+  // Leaving this page: if the headshot is scrolled off-screen, don't let it glide (it would slide
+  // in from above the window). The ePortfolio page is told, so its photo just appears with the page.
+  addEventListener('pageswap', function () {
+    var el = document.querySelector('.portrait'); if (!el) return;
+    var r = el.getBoundingClientRect();
+    var hidden = r.bottom < 0 || r.top > window.innerHeight;
+    el.style.viewTransitionName = hidden ? 'none' : '';
+    try { if (hidden) sessionStorage.setItem('vt-no-headshot', Date.now()); else sessionStorage.removeItem('vt-no-headshot'); } catch (e) {}
+  });
+  // Shown again from the browser's Back cache: restore the glide
+  addEventListener('pageshow', function () { var el = document.querySelector('.portrait'); if (el) el.style.viewTransitionName = ''; });
+</script>
+

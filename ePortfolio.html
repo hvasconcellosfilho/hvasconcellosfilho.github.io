@@ -3,9 +3,16 @@
   // Coming back from the About page (Back link or browser Back)? Skip the opening animation
   // and play the reverse transition instead.
   try {
-    var vtB = +sessionStorage.getItem('vt-from-about');
-    sessionStorage.removeItem('vt-from-about');
-    if (vtB && Date.now() - vtB < 10000) document.documentElement.classList.add('vt-back', 'vt-back-card');
+    // which page did we just come back from? (its card is the one the page shrinks back into)
+    var vtPages = ['about', 'resume'];
+    for (var vi = 0; vi < vtPages.length; vi++) {
+      var vtB = +sessionStorage.getItem('vt-from-' + vtPages[vi]);
+      sessionStorage.removeItem('vt-from-' + vtPages[vi]);
+      if (vtB && Date.now() - vtB < 10000) {
+        document.documentElement.classList.add('vt-back');
+        document.documentElement.setAttribute('data-vt-back', vtPages[vi]);
+      }
+    }
   } catch (e) {}
 </script>
 <script>
@@ -500,7 +507,8 @@
   @view-transition { navigation: auto; }
   @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
   .portrait-wrap { view-transition-name: headshot; }
-  .vt-back-card .cards-grid .card:first-child { view-transition-name: page-sheet; }
+  [data-vt-back="about"]  .cards-grid .card:nth-child(1) { view-transition-name: page-sheet; }
+  [data-vt-back="resume"] .cards-grid .card:nth-child(2) { view-transition-name: page-sheet; }
   ::view-transition-group(page-sheet) {
     animation-duration: 900ms; animation-delay: 300ms; animation-timing-function: cubic-bezier(.65,0,.25,1);
     box-shadow: 0 0 0 1px var(--border), 0 10px 40px rgba(0,0,0,0.08);
@@ -577,7 +585,7 @@
         <span class="card-label">02</span>
         <h2 class="card-heading">Résumé</h2>
         <p class="card-body">My academic background, professional experiences, qualifications, and skills developed along the way. Learn more about my education.</p>
-        <a class="card-link" href="about.html">View More</a>
+        <a class="card-link" href="resume.html">View More</a>
       </div>
       <div class="card">
         <span class="card-label">03</span>
@@ -848,7 +856,7 @@
   document.querySelectorAll('.card .card-link').forEach(function (link) {
     link.addEventListener('click', function () {
       var card = link.closest('.card');
-      document.documentElement.classList.remove('vt-back-card');
+      document.documentElement.removeAttribute('data-vt-back');
       document.querySelectorAll('.card').forEach(function (c) { c.style.viewTransitionName = ''; });
       card.style.viewTransitionName = 'page-sheet';
       try { sessionStorage.setItem('vt-from-card', Date.now()); } catch (e) {}

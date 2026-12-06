@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résumé — Henrique Vasconcellos Filho</title>
+<meta name="description" content="Résumé of Henrique Vasconcellos Filho, a Biology and Applied Spanish student at Penn State and aspiring physician: clinical, research and global experience.">
+<!-- Wait to draw until the header (with the headshot) exists, so it can take part in the transition -->
+<link rel="expect" href="#page-header" blocking="render">
+<link rel="canonical" href="https://hvasconcellosfilho.github.io/resume.html">
+
+<!-- Preview card shown when this link is shared (iMessage, LinkedIn, email, Slack, X...) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Henrique Vasconcellos Filho">
+<meta property="og:title" content="Résumé — Henrique Vasconcellos Filho">
+<meta property="og:description" content="Résumé of Henrique Vasconcellos Filho, a Biology and Applied Spanish student at Penn State and aspiring physician: clinical, research and global experience.">
+<meta property="og:url" content="https://hvasconcellosfilho.github.io/resume.html">
+<meta property="og:image" content="https://hvasconcellosfilho.github.io/resume-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Henrique Vasconcellos Filho, Résumé: Biology B.S., Applied Spanish B.S., Aspiring Physician">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Résumé — Henrique Vasconcellos Filho">
+<meta name="twitter:description" content="Résumé of Henrique Vasconcellos Filho, a Biology and Applied Spanish student at Penn State and aspiring physician: clinical, research and global experience.">
+<meta name="twitter:image" content="https://hvasconcellosfilho.github.io/resume-preview.jpg">
+
+<script>
+  // Build-in: the page's blocks rise in one after another (same effect as the About page).
+  // Skipped for visitors who have "reduce motion" turned on.
+  try {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('build-in');
+    var rsT = +sessionStorage.getItem('vt-from-card');           // arrived via a card's grow transition?
+    sessionStorage.removeItem('vt-from-card');
+    window.__fromCard = !!(rsT && Date.now() - rsT < 10000);
+  } catch (e) {}
+  // Leaving this page: let the ePortfolio page know, so it can play the reverse transition
+  addEventListener('pagehide', function () { try { sessionStorage.setItem('vt-from-resume', Date.now()); } catch (e) {} });
+</script>
+<script>
+  // Apply the theme chosen on any page of the site before the page draws
+  try { if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+</script>
+<style>
+  :root {
+    --bg: #ffffff;
+    --panel: #f4f4f4;
+    --text: #1a1a18;
+    --text-muted: #5a5a54;
+    --text-hint: #9a9a90;
+    --border: #e8e8e8;
+    --accent: #4a7a72;
+    --accent-bg: #d4e6e1;
+    --card: #ffffff;
+    --card-accent: #7a9e96;
+    --card-accent-bg: #d4e6e1;
+    --link: #4a7a72;
+    --arrow-bg: #1a1a18;
+    --arrow-fg: #ffffff;
+    --frost: rgba(255, 255, 255, 0.85);
+    --ff-body: Georgia, 'Times New Roman', serif;
+    --ff-label: system-ui, -apple-system, sans-serif;
+  }
+  [data-theme="dark"] {
+    --bg: #111110;
+    --panel: #1c1c1a;
+    --text: #f0f0ee;
+    --text-muted: #9a9a90;
+    --text-hint: #6a6a60;
+    --border: #2e2e2c;
+    --accent: #7abfb5;
+    --accent-bg: #1e3330;
+    --card: #1c1c1a;
+    --card-accent: #7a9e96;
+    --card-accent-bg: #1e3330;
+    --link: #7abfb5;
+    --arrow-bg: #f0f0ee;
+    --arrow-fg: #111110;
+    --frost: rgba(17, 17, 16, 0.85);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--ff-body);
+    font-size: 16px;
+    line-height: 1.7;
+    padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  .page { max-width: 1200px; margin: 0 auto; padding: calc(3rem + 32px + 3.5rem) 3rem 0; }
+
+  /* Back button: same as the About page */
+  .back-btn {
+    position: fixed; top: 20px; left: 20px; z-index: 60;
+    padding: 6px 14px 6px 6px; border-radius: 999px;
+    background: var(--frost); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: var(--ff-label); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-hint); text-decoration: none; transition: color 0.15s;
+  }
+  .back-btn:hover { color: var(--text); }
+  .back-btn .arrow {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--arrow-bg); color: var(--arrow-fg); font-size: 14px;
+  }
+
+  /* Header */
+  .page-header {
+    display: flex; align-items: center; gap: 2.5rem;
+    margin-bottom: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--border);
+  }
+  .portrait { width: 100px; height: 100px; border-radius: 50%; overflow: hidden; background: var(--panel); flex-shrink: 0; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .header-text { flex: 1; min-width: 0; }
+  .eyebrow, .label {
+    font-family: var(--ff-label); font-weight: 700; text-transform: uppercase; color: var(--text-hint);
+  }
+  .eyebrow { font-size: 12px; letter-spacing: 0.18em; margin: 0 0 0.5rem; }
+  .page-title { font-size: 2rem; font-weight: 700; line-height: 1.15; margin: 0 0 0.5rem; }
+  .contact { font-size: 14px; color: var(--text-muted); margin: 0; }
+  .contact a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .download {
+    display: inline-flex; align-items: center; gap: 0.55rem; flex-shrink: 0;
+    padding: 0.75rem 1.25rem; border-radius: 999px;
+    background: var(--arrow-bg); color: var(--arrow-fg); text-decoration: none;
+    font-family: var(--ff-label); font-size: 13px; font-weight: 600; letter-spacing: 0.03em;
+    transition: transform 0.2s cubic-bezier(.34,1.5,.64,1), opacity 0.15s;
+  }
+  .download:hover { transform: translateY(-2px); opacity: 0.9; }
+
+  /* Sections: same boxes as the About page */
+  .grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+  .col { display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
+  .section { border: 1px solid var(--border); border-radius: 4px; padding: 2.25rem 2.5rem; }
+  .label { font-size: 12px; letter-spacing: 0.16em; margin: 0 0 1.4rem; color: var(--text-muted); }
+
+  .entry + .entry { margin-top: 1.6rem; padding-top: 1.6rem; border-top: 1px solid var(--border); }
+  .entry-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .org { font-size: 1.15rem; font-weight: 700; line-height: 1.3; margin: 0; }
+  .where { font-family: var(--ff-label); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-hint); white-space: nowrap; }
+  .role-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin: 0.2rem 0 0; }
+  .role { font-size: 14.5px; font-style: italic; color: var(--text-muted); margin: 0; }
+  .when { font-family: var(--ff-label); font-size: 12px; color: var(--text-hint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .note { font-size: 14px; color: var(--text-muted); margin: 0.2rem 0 0; }
+
+  .points { list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex; flex-direction: column; gap: 0.45rem; }
+  .points li { display: flex; gap: 0.65rem; font-size: 14.5px; line-height: 1.6; color: var(--text-muted); }
+  .points li::before { content: "—"; color: var(--text-hint); flex-shrink: 0; }
+
+  .activities { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; }
+  .activities li { padding: 0.85rem 0; border-top: 1px solid var(--border); }
+  .activities li:first-child { border-top: none; padding-top: 0; }
+  .act-name { font-size: 15px; font-weight: 700; line-height: 1.35; display: block; }
+  .act-meta { display: flex; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.2rem; }
+  .tag {
+    font-family: var(--ff-label); font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
+    color: var(--accent); background: var(--accent-bg); border-radius: 999px; padding: 0.15rem 0.6rem;
+  }
+
+
+  .tag.member { color: var(--text-muted); background: var(--panel); box-shadow: inset 0 0 0 1px var(--border); }   /* memberships: neutral grey; leadership roles stay green */
+  .downloads { display: flex; gap: 0.6rem; flex-wrap: wrap; flex-shrink: 0; }
+  .download.alt { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--border); }
+  .skill + .skill { margin-top: 1rem; }
+  .skill .skill-name { font-family: var(--ff-label); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-hint); margin: 0 0 0.2rem; }
+  .skill p { font-size: 14.5px; line-height: 1.6; color: var(--text-muted); margin: 0; }
+  .simple { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.55rem; }
+  .simple li { display: flex; gap: 0.65rem; font-size: 14.5px; line-height: 1.5; color: var(--text-muted); }
+  .simple li::before { content: "—"; color: var(--text-hint); flex-shrink: 0; }
+
+  .langs { display: flex; flex-direction: column; gap: 0.7rem; }
+  .lang { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 15px; }
+  .lang span:last-child { font-family: var(--ff-label); font-size: 12px; color: var(--text-hint); }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .page { padding-left: 1rem; padding-right: 1rem; }
+  }
+  @media (max-width: 600px) {
+    .page-header { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 1rem 1.25rem; align-items: center; }
+    .portrait { width: 76px; height: 76px; }
+    .page-title { font-size: 1.5rem; }
+    .downloads { grid-column: 1 / -1; }
+    .section { padding: 1.6rem 1.4rem; }
+  }
+
+
+  .site-footer {
+    margin-top: 3.5rem; padding: 0 0 1.75rem;
+    font-family: var(--ff-label); font-size: 12px; letter-spacing: 0.04em; color: var(--text-hint); text-align: center;
+  }
+
+  @media (max-width: 600px) { .site-footer { text-align: left; padding-right: 72px; } }   /* clear of the settings button */
+
+  /* ---------- Page transition: the ePortfolio card grows into this page ----------
+     Runs in browsers with cross-page view transitions (Chrome/Edge, recent Safari);
+     others simply change page. Timings are 1.5x the demo speed. */
+  @view-transition { navigation: auto; }
+  @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+  .portrait { view-transition-name: headshot; }
+  .vt-sheet {                      /* invisible page-coloured sheet the card grows into */
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: var(--bg);
+    view-transition-name: page-sheet;
+  }
+  ::view-transition-group(page-sheet) {
+    animation-duration: 975ms; animation-timing-function: cubic-bezier(.65,0,.25,1);
+    box-shadow: 0 0 0 1px var(--border), 0 10px 40px rgba(0,0,0,0.08);
+  }
+  ::view-transition-old(page-sheet) {   /* the card's own text fades as it starts to grow */
+    height: 100%; object-fit: none; object-position: left top;
+    animation: vt-fade-out 240ms ease both;
+  }
+  ::view-transition-new(page-sheet) {
+    width: 100%; height: 100%; object-fit: fill;
+    animation: vt-sheet-in 975ms linear both;
+  }
+  ::view-transition-group(headshot) {
+    z-index: 2;   /* always above the growing card sheet */
+    animation-duration: 1125ms; animation-delay: 120ms; animation-timing-function: cubic-bezier(.65,0,.25,1);
+  }
+  ::view-transition-old(headshot), ::view-transition-new(headshot) { height: 100%; object-fit: cover; }
+  /* one photo, fully visible the whole way, its corners rounding from rectangle to circle */
+  ::view-transition-image-pair(headshot) {
+    overflow: clip; border-radius: 50%;
+    animation: vt-round-in 1125ms cubic-bezier(.65,0,.25,1) 120ms both;
+  }
+  /* the two pages crop the photo differently, so blend from the ePortfolio crop to this page's
+     crop during the second half of the glide, while the photo is small - it lands exactly */
+  /* the ePortfolio crop stays solid underneath; this page's crop fades in on top near the end,
+     so the photo is never see-through */
+  ::view-transition-old(headshot) { animation: none; opacity: 1; mix-blend-mode: normal; }
+  ::view-transition-new(headshot) { mix-blend-mode: normal; animation: vt-hs-in 1125ms linear 120ms both; }
+  @keyframes vt-hs-in { 0%, 68% { opacity: 0; } 92%, 100% { opacity: 1; } }
+  @keyframes vt-round-in { from { border-radius: 4px; } }
+  ::view-transition-old(root) { animation: vt-recede 675ms cubic-bezier(.65,0,.25,1) both; }
+  ::view-transition-new(root) { animation: vt-fade-in 300ms ease 560ms both; }
+  @keyframes vt-fade-out { to { opacity: 0; } }
+  @keyframes vt-fade-in  { from { opacity: 0; } }
+  @keyframes vt-recede   { to { opacity: 0; transform: scale(0.96); } }
+  @keyframes vt-sheet-in { 0% { opacity: 0; } 18% { opacity: 1; } 62% { opacity: 1; } 100% { opacity: 0; } }
+
+  /* Build-in: hidden until the script below rises them in (not the headshot, so it can glide in later) */
+  .build-in .header-text, .build-in .downloads, .build-in .section { opacity: 0; }
+
+  /* ---------- Settings button (same as the other pages) ---------- */
+  /* ── FAB STACK ── */
+  /* Gear is anchored at bottom-right. Sub-buttons are absolutely
+     placed above it using bottom offsets so they never go below. */
+  .fab-stack {
+    opacity: 0;
+    transform: translateY(12px) scale(0.85);
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.34,1.4,0.64,1);
+  }
+  .fab-stack.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  #fab-main {
+    transition: opacity 0.18s, transform 0.22s cubic-bezier(0.34,1.5,0.64,1), box-shadow 0.18s;
+  }
+  #fab-main:hover { opacity: 0.9; transform: translateY(-3px) scale(1.08); box-shadow: 0 6px 18px rgba(0,0,0,0.22); }
+  #fab-main:active { transform: translateY(0) scale(0.96); }
+  #fab-main.open:hover { transform: translateY(-3px) scale(1.08) rotate(45deg); }
+  .fab-stack {
+    position: fixed;
+    bottom: max(28px, env(safe-area-inset-bottom, 28px));
+    right: max(28px, env(safe-area-inset-right, 28px));
+    width: 48px;
+    z-index: 100;
+  }
+
+  /* Main gear button — sits at the very bottom */
+  .fab-main {
+    position: relative;
+    width: 48px; height: 48px;
+    background: #ffffff; color: #1a1a18;
+    border: 1px solid #e8e8e8; border-radius: 50%;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.14);
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), box-shadow 0.18s;
+    z-index: 2;
+  }
+  .fab-main:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.18); }
+  .fab-main.open { transform: rotate(45deg); }
+  .fab-main svg { pointer-events: none; }
+
+  /* Sub-buttons — absolutely above the gear */
+  .fab-sub {
+    position: absolute;
+    right: 3px; /* centered within 48px stack (42px button, 3px offset) */
+    width: 42px; height: 42px;
+    background: #ffffff; color: #1a1a18;
+    border: 1px solid #e8e8e8; border-radius: 50%;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+    /* collapsed: stacked on top of gear */
+    opacity: 0;
+    transform: translateY(0) scale(0.7);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .fab-sub svg { pointer-events: none; display: block; }
+  .fab-sub:hover { box-shadow: 0 5px 16px rgba(0,0,0,0.16); }
+
+  /* theme above lang: theme=58px, lang=116px */
+  #fab-theme { bottom: 58px; }
+  #fab-lang  { bottom: 116px; }
+
+  /* Expanded */
+  .fab-stack.open #fab-theme {
+    opacity: 1; transform: translateY(0) scale(1); pointer-events: auto;
+    transition-delay: 0.04s;
+  }
+  .fab-stack.open #fab-lang {
+    opacity: 1; transform: translateY(0) scale(1); pointer-events: auto;
+    transition-delay: 0.09s;
+  }
+
+  /* ── LANGUAGE PANEL ── */
+  /* anchored to the right edge, opens upward from just above the gear */
+  .lang-panel {
+    position: fixed;
+    bottom: calc(max(28px, env(safe-area-inset-bottom, 28px)) + 60px);
+    right: calc(max(28px, env(safe-area-inset-right, 28px)) + 60px);
+    width: 220px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.13);
+    z-index: 99;
+    /* closed */
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+    transform-origin: bottom right;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.34,1.3,0.64,1);
+  }
+  .lang-panel.open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  /* Page blur overlay when lang panel is open */
+  .page-blur-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 98;
+    backdrop-filter: blur(4px) brightness(0.92);
+    -webkit-backdrop-filter: blur(4px) brightness(0.92);
+    background: rgba(0,0,0,0.08);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+  .page-blur-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  [data-theme="dark"] .page-blur-overlay {
+    background: rgba(0,0,0,0.3);
+  }
+
+  .lang-panel-label {
+    font-family: var(--ff-label);
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-hint);
+    margin-bottom: 8px;
+  }
+
+  .lang-search {
+    width: 100%; padding: 7px 10px;
+    font-family: var(--ff-label); font-size: 13px;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: var(--panel); color: var(--text);
+    outline: none; margin-bottom: 8px;
+    box-sizing: border-box;
+  }
+  .lang-search:focus { border-color: var(--link); }
+
+  .lang-list {
+    display: flex; flex-direction: column; gap: 2px;
+    max-height: 220px; overflow-y: auto;
+  }
+  .lang-list::-webkit-scrollbar { width: 4px; }
+  .lang-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .lang-opt {
+    display: flex; align-items: center;
+    padding: 7px 9px; border-radius: 7px;
+    border: none; background: none; cursor: pointer;
+    font-family: var(--ff-label); font-size: 13px;
+    color: var(--text); text-align: left; width: 100%;
+    transition: background 0.12s;
+  }
+  .lang-opt:hover { background: var(--panel); }
+  .lang-opt.active { background: var(--card-accent-bg); color: var(--card-accent); font-weight: 600; }
+  @media (max-width: 540px) { .lang-panel { width: min(220px, calc(100vw - 110px)); } }
+</style>
+</head>
+<body>
+
+<a class="back-btn" href="ePortfolio.html"><span class="arrow">←</span> Back</a>
+
+<div class="vt-sheet" aria-hidden="true"></div>
+<div class="page">
+
+  <header class="page-header" id="page-header">
+    <div class="portrait"><img src="headshot.jpg" alt="Henrique Vasconcellos Filho"></div>
+    <div class="header-text">
+      <p class="eyebrow">Résumé</p>
+      <h1 class="page-title">Henrique Vasconcellos Filho</h1>
+      <p class="contact">
+        <a href="mailto:riquinhodoria@gmail.com">riquinhodoria@gmail.com</a> ·
+        <a href="https://linkedin.com/in/henrique-vasconcellos-filho" target="_blank" rel="noopener">LinkedIn</a>
+      </p>
+    </div>
+    <!-- The two PDF versions: upload them next to this page with these exact names -->
+    <div class="downloads">
+      <a class="download" href="resume-clinical.pdf" download>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Clinical PDF
+      </a>
+      <a class="download alt" href="resume-research.pdf" download>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Research PDF
+      </a>
+    </div>
+  </header>
+
+  <div class="grid">
+
+    <div class="col">
+      <section class="section">
+        <p class="label">Education</p>
+        <div class="entry">
+          <div class="entry-top"><h2 class="org">B.S. Biology · B.S. Applied Spanish</h2><span class="where">University Park, PA</span></div>
+          <div class="role-row"><p class="role">The Pennsylvania State University</p><span class="when">2027</span></div>
+          <p class="note">Minor in Global &amp; International Studies · Certificates in Spanish for Healthcare and Global Spanish for Business</p>
+          <ul class="points"><li>Relevant coursework: Advanced Human Anatomy, Physiology, Genetics, Advanced Biochemistry, Organic Chemistry, Medical Spanish.</li></ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <p class="label">Clinical Experience</p>
+        <div class="entry">
+          <div class="entry-top"><h2 class="org">Clinical Shadowing &amp; Observership</h2><span class="where">Baltimore, MD</span></div>
+          <div class="role-row"><p class="role">The Johns Hopkins Hospital</p><span class="when">2025 – Present</span></div>
+          <ul class="points">
+            <li>Completed 100+ hours of clinical observation in surgical and hospital settings, including anesthesiology, cardiology, orthopedics, and gynecology.</li>
+            <li>Gained firsthand exposure to clinical workflows, collaboration, and coordination among interdisciplinary healthcare teams across multiple specialties.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <p class="label">Professional Experience</p>
+        <div class="entry">
+          <div class="entry-top"><h2 class="org">Research Assistant</h2><span class="where">University Park, PA</span></div>
+          <div class="role-row"><p class="role">Dussias Brain Tracking Laboratory</p><span class="when">2026 – Present</span></div>
+          <ul class="points">
+            <li>Contribute to research on language acquisition, syntactic processing, brain plasticity, and second-language (L2) speech using EEG (electroencephalography), eye-tracking, and behavioral research methods.</li>
+            <li>Lead experimental studies on differences in language processing between L1 and L2 speakers, and coordinate data collection.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-top"><h2 class="org">Research Assistant</h2><span class="where">University Park, PA</span></div>
+          <div class="role-row"><p class="role">Pulido Cognition of Adult Language Acquisition Laboratory</p><span class="when">2026 – Present</span></div>
+          <ul class="points"><li>Investigate the processing of multiword units and collocations (conventional word combinations), language acquisition, and differences between L1 and L2 speakers.</li></ul>
+        </div>
+        <div class="entry">
+          <div class="entry-top"><h2 class="org">Research &amp; Development Intern</h2><span class="where">Baltimore, MD</span></div>
+          <div class="role-row"><p class="role">Delfi Diagnostics</p><span class="when">2022</span></div>
+          <ul class="points">
+            <li>Completed a 120-hour internship in genomic laboratories focused on early cancer detection research.</li>
+            <li>Gained exposure to fragmentomics data and machine-learning applications in early cancer diagnostics, alongside PCR amplification, DNA/RNA purification, micropipetting, gel electrophoresis, and next-generation sequencing preparation.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-top"><h2 class="org">Tennis Coach</h2><span class="where">Multi-location</span></div>
+          <div class="role-row"><p class="role">Self-employed</p><span class="when">2021 – Present</span></div>
+          <ul class="points">
+            <li>Provide group and individualized instruction to beginner and youth players.</li>
+            <li>Developed expertise in mentorship, confidence building, and small-business operations.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="section">
+        <p class="label">Global Experience</p>
+        <div class="entry">
+          <div class="entry-top"><h2 class="org">Immersion Program</h2><span class="where">Cádiz, Spain</span></div>
+          <div class="role-row"><p class="role">Universidad de Cádiz</p><span class="when">2026</span></div>
+          <ul class="points"><li>Rigorous coursework that improved proficiency, cultural and global awareness, and the use of Spanish across settings.</li></ul>
+        </div>
+        <div class="entry">
+          <div class="entry-top"><h2 class="org">Undergraduate Researcher</h2><span class="where">Puebla, Mexico</span></div>
+          <div class="role-row"><p class="role">Universidad Iberoamericana · Immersion Program</p><span class="when">2026</span></div>
+          <ul class="points"><li>Collected field-based linguistic data on grammatical variation in Spanish speech, focusing on future-in-the-past expression in the conditional and periphrastic future tenses.</li></ul>
+        </div>
+        <div class="entry">
+          <div class="entry-top"><h2 class="org">Laboratory Coursework</h2><span class="where">Dublin, Ireland</span></div>
+          <div class="role-row"><p class="role">University College Dublin · Immersion Program</p><span class="when">2025</span></div>
+          <ul class="points"><li>Built foundational wet-lab skills in multi-step chemical synthesis, reaction mechanisms, and analytical techniques including TLC, melting point analysis, IR, UV-Vis, and NMR spectroscopy.</li></ul>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="col">
+      <section class="section">
+        <p class="label">Skills</p>
+        <div class="skill"><p class="skill-name">Clinical</p><p>EPIC Systems, EHR software</p></div>
+        <div class="skill"><p class="skill-name">Molecular biology</p><p>PCR amplification, DNA/RNA purification, micropipetting, gel electrophoresis, NGS preparation</p></div>
+        <div class="skill"><p class="skill-name">Analytical chemistry</p><p>Multi-step organic synthesis, thin-layer chromatography, IR, UV-Vis, and NMR spectroscopy</p></div>
+        <div class="skill"><p class="skill-name">Research methods</p><p>EEG, eye-tracking, behavioral data collection</p></div>
+        <div class="skill"><p class="skill-name">Computer</p><p>Microsoft Word, Excel, PowerPoint; R statistical software</p></div>
+      </section>
+
+      <section class="section">
+        <p class="label">Credentials</p>
+        <ul class="simple">
+          <li>Basic Life Support (BLS), CPR/AED (Adult &amp; Pediatric)</li>
+          <li>Certified Healthcare Interpreter (CCHI)</li>
+          <li>Emergency Medical Technician (in training)</li>
+          <li>Human Subjects Research Training (IRB)</li>
+          <li>Good Laboratory Practice (GLP) Certification</li>
+          <li>Bloodborne Pathogens Safety Certificate</li>
+          <li>Maryland State Seal of Biliteracy – Spanish</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <p class="label">Leadership &amp; Involvement</p>
+        <ul class="activities">
+          <li><span class="act-name">Penn State Club Tennis</span><span class="act-meta"><span class="tag">President</span><span></span></span></li>
+          <li><span class="act-name">Latino Pre-Health Student Association</span><span class="act-meta"><span class="tag">Vice President</span><span></span></span></li>
+          <li><span class="act-name">REI: Professional Real Estate Fraternity</span><span class="act-meta"><span class="tag">Co-President</span><span></span></span></li>
+          <li><span class="act-name">PEK: Professional Medical Fraternity</span><span class="act-meta"><span class="tag">Active Member</span><span></span></span></li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <p class="label">Languages</p>
+        <div class="langs">
+          <div class="lang"><span>English</span><span>Native</span></div>
+          <div class="lang"><span>Portuguese</span><span>Native</span></div>
+          <div class="lang"><span>Spanish</span><span>Native</span></div>
+          <div class="lang"><span>French</span><span>Elementary</span></div>
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+
+  <footer class="site-footer">© <span id="copy-year">2026</span> Henrique Vasconcellos Filho. All rights reserved.</footer>
+  <script>document.getElementById('copy-year').textContent = new Date().getFullYear();</script>
+</div>
+
+<script>
+  // Rise the blocks in, top to bottom and left to right, one a moment after another
+  if (document.documentElement.classList.contains('build-in')) {
+    var items = Array.prototype.slice.call(document.querySelectorAll('.header-text, .downloads, .section'));
+    items.sort(function (a, b) {
+      var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      return Math.abs(ra.top - rb.top) > 40 ? ra.top - rb.top : ra.left - rb.left;
+    });
+    var start = window.__fromCard ? 630 : 120;   // after a card transition, wait for it like About does
+    items.forEach(function (el, i) {
+      el.animate(
+        [{ opacity: 0, transform: 'translateY(27px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: 675, delay: start + Math.min(i, 6) * 135, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'backwards' }
+      );
+    });
+    document.documentElement.classList.remove('build-in');
+  }
+</script>
+
+<!-- FAB stack: gear anchored at bottom, subs positioned absolutely above -->
+<div class="fab-stack visible" id="fab-stack">
+  <!-- Main gear at bottom -->
+  <button class="fab-main" id="fab-main" title="Settings">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </svg>
+  </button>
+  <!-- Sub: language (58px above gear) -->
+  <button class="fab-sub" id="fab-lang" title="Language">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+  </button>
+  <!-- Sub: theme (116px above gear) -->
+  <button class="fab-sub" id="fab-theme" title="Toggle dark / light mode">
+    <!-- icon swapped by JS -->
+  </button>
+</div>
+
+<!-- Blur overlay (sits below lang panel, above page) -->
+<div class="page-blur-overlay" id="page-blur-overlay"></div>
+<!-- Language panel: search + list, anchored above gear along right edge -->
+<div class="lang-panel" id="lang-panel">
+  <div class="lang-panel-label" style="display:flex;align-items:center;justify-content:space-between;">
+    Language
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
+  </div>
+  <input class="lang-search" id="lang-search" type="text" placeholder="Search…" autocomplete="off">
+  <div class="lang-list" id="lang-list"></div>
+</div>
+
+<script>
+  // ── Google Translate init ──
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+      pageLanguage: 'en',
+      includedLanguages: 'en,es,fr,de,it,pt,ru,zh-CN,ja,ko,ar,hi,nl,pl,sv,tr',
+      layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+      autoDisplay: false
+    }, 'google_translate_element');
+  }
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<!-- hidden GT host element -->
+<div id="google_translate_element" style="display:none"></div>
+<style>
+  /* Hide Google Translate toolbar */
+  .goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-frame,
+  div#goog-gt-, .skiptranslate { display: none !important; }
+  body { top: 0 !important; }
+</style>
+
+<script>
+  var fabStack  = document.getElementById('fab-stack');
+  var fabMain   = document.getElementById('fab-main');
+  var fabTheme  = document.getElementById('fab-theme');
+  var fabLang   = document.getElementById('fab-lang');
+  var langPanel   = document.getElementById('lang-panel');
+  var langList     = document.getElementById('lang-list');
+  var langSearch   = document.getElementById('lang-search');
+  var blurOverlay  = document.getElementById('page-blur-overlay');
+
+  // ── Theme ──
+  var SUN_SVG  = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M18.36 5.64l1.41-1.41"/></svg>';
+  var MOON_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>';
+
+  var isDark = false;
+  try { isDark = localStorage.getItem('portfolio-theme') === 'dark'; } catch(e) {}
+
+  function applyTheme(dark) {
+    isDark = dark;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    fabTheme.innerHTML = dark ? SUN_SVG : MOON_SVG;
+    try { localStorage.setItem('portfolio-theme', dark ? 'dark' : 'light'); } catch(e) {}
+  }
+  applyTheme(isDark);
+
+  fabTheme.addEventListener('click', function(e) {
+    e.stopPropagation();
+    applyTheme(!isDark);
+  });
+
+  // ── FAB stack open/close ──
+  fabMain.addEventListener('click', function(e) {
+    e.stopPropagation();
+    var opening = !fabStack.classList.contains('open');
+    fabStack.classList.toggle('open');
+    fabMain.classList.toggle('open');
+    if (!opening) { langPanel.classList.remove('open'); blurOverlay.classList.remove('active'); }
+  });
+
+  // ── Language pill tray ──
+  var LANGS = [
+    { code:'en',    name:'English' },
+    { code:'es',    name:'Español' },
+    { code:'fr',    name:'Français' },
+    { code:'de',    name:'Deutsch' },
+    { code:'it',    name:'Italiano' },
+    { code:'pt',    name:'Português' },
+    { code:'ru',    name:'Русский' },
+    { code:'zh-CN', name:'中文' },
+    { code:'ja',    name:'日本語' },
+    { code:'ko',    name:'한국어' },
+    { code:'ar',    name:'العربية' },
+    { code:'hi',    name:'हिन्दी' },
+    { code:'nl',    name:'Nederlands' },
+    { code:'pl',    name:'Polski' },
+    { code:'sv',    name:'Svenska' },
+    { code:'tr',    name:'Türkçe' },
+  ];
+  var activeLang = 'en';
+  try {
+    var gtMatch = document.cookie.match(/googtrans=\/en\/([^;]+)/);
+    if (gtMatch) {
+      activeLang = decodeURIComponent(gtMatch[1]);
+    } else {
+      activeLang = localStorage.getItem('portfolio-lang') || 'en';
+    }
+  } catch(e) {}
+
+  function buildList(filter) {
+    langList.innerHTML = '';
+    var q = (filter || '').toLowerCase();
+    LANGS.filter(function(l) {
+      return !q || l.name.toLowerCase().includes(q) || l.code.includes(q);
+    }).forEach(function(l) {
+      var btn = document.createElement('button');
+      btn.className = 'lang-opt' + (l.code === activeLang ? ' active' : '');
+      btn.textContent = l.name;
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        doTranslate(l.code);
+      });
+      langList.appendChild(btn);
+    });
+  }
+  buildList('');
+
+  fabLang.addEventListener('click', function(e) {
+    e.stopPropagation();
+    var opening = !langPanel.classList.contains('open');
+    langPanel.classList.toggle('open');
+    blurOverlay.classList.toggle('active', opening);
+    if (opening) { langSearch.value = ''; buildList(''); langSearch.focus(); }
+  });
+
+  langSearch.addEventListener('input', function() { buildList(langSearch.value); });
+  langSearch.addEventListener('click', function(e) { e.stopPropagation(); });
+
+  function doTranslate(code) {
+    activeLang = code;
+    try { localStorage.setItem('portfolio-lang', code); } catch(e) {}
+    langPanel.classList.remove('open');
+    blurOverlay.classList.remove('active');
+    fabStack.classList.remove('open');
+    fabMain.classList.remove('open');
+    buildList('');
+    // Set googtrans cookie directly — most reliable method across browsers
+    if (code === 'en') {
+      document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC';
+      document.cookie = 'googtrans=; path=/; domain=' + location.hostname + '; expires=Thu, 01 Jan 1970 00:00:00 UTC';
+      location.reload();
+      return;
+    }
+    document.cookie = 'googtrans=/en/' + code + '; path=/';
+    document.cookie = 'googtrans=/en/' + code + '; path=/; domain=' + location.hostname;
+    location.reload();
+  }
+
+  // Close everything on outside click
+  document.addEventListener('click', function(e) {
+    if (!fabStack.contains(e.target) && !langPanel.contains(e.target)) {
+      fabStack.classList.remove('open');
+      fabMain.classList.remove('open');
+      langPanel.classList.remove('open');
+      blurOverlay.classList.remove('active');
+    }
+  });
+</script>
+
+</body>
+</html>

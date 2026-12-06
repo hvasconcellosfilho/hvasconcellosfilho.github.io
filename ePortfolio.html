@@ -13,6 +13,10 @@
         document.documentElement.setAttribute('data-vt-back', vtPages[vi]);
       }
     }
+    // the page we came from had its headshot scrolled off-screen: no glide this time
+    var vtNH = +sessionStorage.getItem('vt-no-headshot');
+    sessionStorage.removeItem('vt-no-headshot');
+    if (vtNH && Date.now() - vtNH < 10000) document.documentElement.classList.add('vt-no-headshot');
   } catch (e) {}
 </script>
 <script>
@@ -507,6 +511,7 @@
   @view-transition { navigation: auto; }
   @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
   .portrait-wrap { view-transition-name: headshot; }
+  .vt-no-headshot .portrait-wrap { view-transition-name: none; }
   [data-vt-back="about"]  .cards-grid .card:nth-child(1) { view-transition-name: page-sheet; }
   [data-vt-back="resume"] .cards-grid .card:nth-child(2) { view-transition-name: page-sheet; }
   ::view-transition-group(page-sheet) {

@@ -665,7 +665,7 @@
   <button class="fab-sub" id="fab-lang" title="Language">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
   </button>
-  <!-- Sub: plain background (174px above gear) -->
+  <!-- Sub: plain background (row left of the gear) -->
   <button class="fab-sub" id="fab-plain" type="button" title="Plain background: off" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6 6.6 6 11.3a6 6 0 0 1-12 0c0-4.7 6-11.3 6-11.3z"/></svg></button>
   <!-- Sub: frosted glass (row left of the gear, hidden while the plain background is on) -->
   <button class="fab-sub" id="fab-glass" type="button" title="Frosted glass: off" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 14l4-4M10 17l7-7M14 7l3-3" opacity=".7"/></svg></button>
@@ -2020,7 +2020,7 @@
      is the page's own, unchanged.
      ====================================================================================== -->
 <style>
-  .fab-stack.open #fab-glass { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; transition-delay: 0.09s; }
+  .fab-stack.open #fab-glass { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; transition-delay: 0.14s; }
   /* plain background on: there's nothing to frost, so the glass button steps away (and comes back when it's off) */
   html.plain-bg .fab-stack #fab-glass { opacity: 0; transform: translateY(0) scale(0.7); pointer-events: none; transition-delay: 0s; }
   #fab-glass.on { background: #1a1a18; color: #ffffff; border-color: #1a1a18; }
@@ -2137,13 +2137,13 @@
      look in the current colour mode. Frosted glass rests while it's on (there's nothing behind to frost) and its button is
      hidden. On by default for first-time visitors; after that the visitor's choice is remembered. -->
 <style>
-  /* plain background sits in the column above the gear (over language and theme); cubes and glass sit in a row to
-     the LEFT of the gear (cubes nearest, glass outside it, so when glass hides there's no gap) */
-  .fab-stack #fab-plain { bottom: 174px; }
-  .fab-stack.open #fab-plain { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; transition-delay: 0.14s; }
-  .fab-stack #fab-cards, .fab-stack #fab-glass { bottom: 3px; }
+  /* the three look options sit in a row to the LEFT of the gear (cubes nearest, then plain background, then glass,
+     so when glass hides there's no gap); language and theme stay in the column above the gear */
+  .fab-stack.open #fab-plain { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; transition-delay: 0.09s; }
+  .fab-stack #fab-cards, .fab-stack #fab-plain, .fab-stack #fab-glass { bottom: 3px; }
   .fab-stack #fab-cards { right: 61px; }
-  .fab-stack #fab-glass { right: 119px; }
+  .fab-stack #fab-plain { right: 119px; }
+  .fab-stack #fab-glass { right: 177px; }
   .fab-stack.open #fab-cards { transition-delay: 0.04s; }
   #fab-plain.on { background: #1a1a18; color: #ffffff; border-color: #1a1a18; }
 </style>

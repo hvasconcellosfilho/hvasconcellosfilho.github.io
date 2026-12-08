@@ -809,11 +809,20 @@
     box-shadow: 0 30px 60px -32px rgba(0, 0, 0, 0.22); }
   html.cubes[data-theme="dark"] .section { border-color: #4a4a45; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6); }
   html.cubes.plain-bg.leaf .section { border-color: #cfc3aa; }
+  /* the header becomes a panel too (as in the room view) */
+  /* its unused outline sides start see-through (not the text colour), so switching the panel on fades the
+     outline in instead of flashing a dark line */
+  .page-header { border-top-color: transparent; border-left-color: transparent; border-right-color: transparent; }
+  html.cubes .page-header {
+    border-radius: 32px; border: 1.5px solid #c4c0b5; background: var(--card);
+    box-shadow: 0 30px 60px -32px rgba(0, 0, 0, 0.22); padding: 1.75rem 2.25rem; }
+  html.cubes[data-theme="dark"] .page-header { border-color: #4a4a45; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6); }
+  html.cubes.plain-bg.leaf .page-header { border-color: #cfc3aa; }
   html.cubes .section-photo, html.cubes .section-photo .track, html.cubes .slide { border-radius: 18px; }
   html.cubes .section-photo { overflow: hidden; }
   html.bg-on.cubes .section, html.bg-on.cubes .page-header { border: 1.5px solid var(--pnl-line-cube); background: var(--pnl); box-shadow: var(--pnl-shadow); }
   html.bg-on.cubes .page-header { border-radius: 32px; }
-  @media (max-width: 760px) { html.cubes .section, html.bg-on.cubes .page-header { border-radius: 24px; } }
+  @media (max-width: 760px) { html.cubes .section, html.cubes .page-header { border-radius: 24px; } }
 
   /* ---- frosted glass (room view only): the same frost and tints as the ePortfolio panel and cards ---- */
   html.glass.bg-on .page-header, html.glass.bg-on .section, html.glass.bg-on .peek {

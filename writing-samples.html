@@ -436,7 +436,9 @@
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
   .sample-preview:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px var(--border), 0 18px 32px -14px rgba(0, 0, 0, 0.35); }
-  .sample-preview img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .sample-preview img { width: 100%; height: auto; display: block; }
+  .sample-preview:has(img) { aspect-ratio: auto; }                 /* with a picture, the frame takes the picture's own shape */
+  .sample-preview.wide { flex-basis: 320px; }                      /* landscape pictures (a poster, a slide) get a wider frame */
   html.cubes .sample-preview { border-radius: 14px; }
   .sample-body { flex: 1; min-width: 0; }
   .sample .label { margin-bottom: 0.6rem; }
@@ -456,6 +458,7 @@
   @media (max-width: 760px) {
     .sample, .sample:nth-child(even) { flex-direction: column; align-items: stretch; gap: 1.5rem; }
     .sample-preview { flex: none; width: 150px; }
+    .sample-preview.wide { width: 100%; max-width: 340px; }
     .reflect-link { margin-left: 0; width: 100%; }
   }
 </style>
@@ -1156,10 +1159,8 @@
 
     <!-- Sample 1: put the PDF at writing/sample-1.pdf and a picture of its first page at writing/sample-1.jpg -->
     <section class="section sample" id="sample-1">
-      <a class="sample-preview" href="writing/sample-1.pdf" target="_blank" rel="noopener" aria-label="Open sample 1 (PDF)">
-        <span class="preview-empty">First page<br>preview</span>
-        <!-- once the picture is ready, replace the line above with:
-        <img src="writing/sample-1.jpg" alt="First page of sample 1"> -->
+      <a class="sample-preview wide" href="writing/sample-1.pdf" target="_blank" rel="noopener" aria-label="Open sample 1 (PDF)">
+        <img src="writing/sample-1.jpg" alt="First page of sample 1">
       </a>
       <div class="sample-body">
         <p class="label">01 · Research Poster</p>
@@ -1178,9 +1179,7 @@
     <!-- Sample 2: put the PDF at writing/sample-2.pdf and a picture of its first page at writing/sample-2.jpg -->
     <section class="section sample" id="sample-2">
       <a class="sample-preview" href="writing/sample-2.pdf" target="_blank" rel="noopener" aria-label="Open sample 2 (PDF)">
-        <span class="preview-empty">First page<br>preview</span>
-        <!-- once the picture is ready, replace the line above with:
-        <img src="writing/sample-2.jpg" alt="First page of sample 2"> -->
+        <img src="writing/sample-2.jpg" alt="First page of sample 2">
       </a>
       <div class="sample-body">
         <p class="label">02 · Instruction Set</p>
@@ -1199,9 +1198,7 @@
     <!-- Sample 3: put the PDF at writing/sample-3.pdf and a picture of its first page at writing/sample-3.jpg -->
     <section class="section sample" id="sample-3">
       <a class="sample-preview" href="writing/sample-3.pdf" target="_blank" rel="noopener" aria-label="Open sample 3 (PDF)">
-        <span class="preview-empty">First page<br>preview</span>
-        <!-- once the picture is ready, replace the line above with:
-        <img src="writing/sample-3.jpg" alt="First page of sample 3"> -->
+        <img src="writing/sample-3.jpg" alt="First page of sample 3">
       </a>
       <div class="sample-body">
         <p class="label">03 ·Product Description</p>
@@ -1219,10 +1216,8 @@
 
     <!-- Sample 4: put the PDF at writing/sample-4.pdf and a picture of its first page at writing/sample-4.jpg -->
     <section class="section sample" id="sample-4">
-      <a class="sample-preview" href="writing/sample-4.pdf" target="_blank" rel="noopener" aria-label="Open sample 4 (PDF)">
-        <span class="preview-empty">First page<br>preview</span>
-        <!-- once the picture is ready, replace the line above with:
-        <img src="writing/sample-4.jpg" alt="First page of sample 4"> -->
+      <a class="sample-preview wide" href="writing/sample-4.pdf" target="_blank" rel="noopener" aria-label="Open sample 4 (PDF)">
+        <img src="writing/sample-4.jpg" alt="First page of sample 4">
       </a>
       <div class="sample-body">
         <p class="label">04 · Professional Portfolio</p>

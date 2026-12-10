@@ -424,7 +424,15 @@
   @media (max-width: 540px) { .lang-panel { width: min(220px, calc(100vw - 110px)); } }
 
   /* ---------- Writing samples ---------- */
-  .intro { font-size: 16px; line-height: 1.7; color: var(--text-muted); max-width: 680px; margin: 0 0 2.5rem; }
+  /* the introduction sits on its own panel, full width like the header and the boxes below it */
+  .intro { font-size: 16px; line-height: 1.7; color: var(--text-muted); margin: 0 0 2.5rem;
+    border: 1px solid var(--border); border-radius: 4px; padding: 1.75rem 2.25rem; }
+  html.cubes .intro { border: 1.5px solid #c4c0b5; border-radius: 32px; background: var(--card); box-shadow: 0 30px 60px -32px rgba(0, 0, 0, 0.22); }
+  html.cubes[data-theme="dark"] .intro { border-color: #4a4a45; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6); }
+  html.cubes.plain-bg.leaf .intro { border-color: #cfc3aa; }
+  html.blend-ready .intro { transition: background-color 0.9s ease, border-color 0.9s ease, border-radius 0.6s ease, box-shadow 0.6s ease; }
+  @media (max-width: 600px) { .intro { padding: 1.4rem 1.4rem; } }
+  @media (max-width: 760px) { html.cubes .intro { border-radius: 24px; } }
   .samples { display: flex; flex-direction: column; gap: 2rem; }
   .sample { display: flex; align-items: center; gap: 2.75rem; }
   .sample:nth-child(even) { flex-direction: row-reverse; }        /* preview on the left, then on the right, and so on */
@@ -452,7 +460,7 @@
   .reflect-link:hover { opacity: 0.65; }
   /* over the room, the introduction sits on a panel like everything else, so it stays readable */
   html.bg-on .intro { max-width: none; background: var(--pnl); border: 1px solid var(--pnl-line); border-radius: 4px;
-    box-shadow: var(--pnl-shadow); padding: 1.4rem 2.25rem; margin-bottom: 2rem; }
+    box-shadow: var(--pnl-shadow); margin-bottom: 2.5rem; }
   html.bg-on.cubes .intro { border: 1.5px solid var(--pnl-line-cube); border-radius: 32px; }
   html.glass.bg-on .intro { -webkit-backdrop-filter: blur(24px) saturate(1.3); backdrop-filter: blur(24px) saturate(1.3); }
   @media (max-width: 760px) {
@@ -589,9 +597,11 @@
   html.bg-on.dark-look { --panel: #2a2a27; }
   html.bg-on.white-look { --panel: #efede8; }
   html.bg-on .site-footer {
-    width: fit-content; margin: 3.5rem auto 1.75rem; padding: 0.55rem 1.1rem; border-radius: 999px;
+    width: fit-content; margin: 2.95rem auto 0; padding: 0.55rem 1.1rem; border-radius: 999px;   /* 3.5rem minus the pill's padding: the text sits where it does without the pill */
     background: var(--frost); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   @media (max-width: 600px) { html.bg-on .site-footer { margin-left: 0; } }
+  /* the space under the pill is padding on the page, not margin on the pill, so every browser keeps it */
+  html.bg-on .page { padding-bottom: 1.2rem; }
   html.bg-on .download.alt { background: var(--pnl); }
 </style>
 </head>

@@ -550,9 +550,11 @@
   html.bg-on.dark-look { --panel: #2a2a27; }
   html.bg-on.white-look { --panel: #efede8; }
   html.bg-on .site-footer {
-    width: fit-content; margin: 3.5rem auto 1.75rem; padding: 0.55rem 1.1rem; border-radius: 999px;
+    width: fit-content; margin: 2.95rem auto 0; padding: 0.55rem 1.1rem; border-radius: 999px;   /* 3.5rem minus the pill's padding: the text sits where it does without the pill */
     background: var(--frost); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   @media (max-width: 600px) { html.bg-on .site-footer { margin-left: 0; } }
+  /* the space under the pill is padding on the page, not margin on the pill, so every browser keeps it */
+  html.bg-on .page { padding-bottom: 1.2rem; }
   html.bg-on .download.alt { background: var(--pnl); }
 </style>
 </head>

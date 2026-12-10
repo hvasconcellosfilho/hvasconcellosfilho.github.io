@@ -803,6 +803,20 @@
   html.bg-on .section { background: var(--pnl); border-color: var(--pnl-line); box-shadow: var(--pnl-shadow); }
   html.bg-on .peek { background: var(--pnl); }
 
+  /* copyright line at the bottom, the same as on the Résumé, Writing Samples and Reflections pages */
+  html .page { padding-bottom: 0; }                                  /* the footer now provides the space at the bottom */
+  .site-footer {
+    margin-top: 3.5rem; padding: 0 0 1.75rem;
+    font-family: var(--ff-label); font-size: 12px; letter-spacing: 0.04em; color: var(--text-hint); text-align: center;
+  }
+  @media (max-width: 600px) { .site-footer { text-align: left; padding-right: 72px; } }   /* clear of the settings button */
+  html.bg-on .site-footer {
+    width: fit-content; margin: 2.95rem auto 0; padding: 0.55rem 1.1rem; border-radius: 999px;   /* 3.5rem minus the pill's padding: the text sits where it does without the pill */
+    background: var(--frost); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  @media (max-width: 600px) { html.bg-on .site-footer { margin-left: 0; max-width: calc(100% - 72px); } }   /* clear of the settings button */
+  /* the space under the pill is padding on the page, not margin on the pill, so every browser keeps it */
+  html.bg-on .page { padding-bottom: 1.2rem; }
+
   /* ---- 3D cubes: rounded panels, like the ePortfolio panel with the cubes on ---- */
   html.cubes .section {
     border-radius: 32px; border: 1.5px solid #c4c0b5; background: var(--card);
@@ -1612,6 +1626,9 @@
     </div>
 
   </div>
+
+  <footer class="site-footer">© <span id="copy-year">2026</span> Henrique Vasconcellos Filho. All rights reserved.</footer>
+  <script>document.getElementById('copy-year').textContent = new Date().getFullYear();</script>
 
 </div>
 

@@ -1481,7 +1481,7 @@
         <div class="peek-body">
           <p class="section-label">Background</p>
           <h3>More About Me</h3>
-          <p> I believe there is tremendous value in exposing yourself to unfamiliar perspectives. My experiences have taught me to challenge my assumptions and recognize the limitations of my own understanding, fostering a desire to continually broaden my perspective of the world and the people within it.</p>
+          <p> I believe there is tremendous value in exposing oneself to unfamiliar perspectives. My experiences across cultures, languages, and academic disciplines have taught me to challenge my assumptions and recognize the limitations of my own understanding, fostering a desire to continually broaden my perspective of the world and the people within it.</p>
         </div>
         <button class="peek-arrow" aria-expanded="false" aria-label="Show more: More About Me">&#8250;</button>
       </aside>
@@ -1780,6 +1780,47 @@
     document.body.appendChild(peek);
   });
 
+  // Phones and narrow tablets have no room beside the boxes, so each card becomes a line under its box's text
+  // ("More About Me" with a down arrow) that opens to show the text in place
+  const inlineMQ = window.matchMedia('(max-width: 860px)');
+  let inlineMode = false;
+  peeks.forEach(peek => {
+    const body = peek.querySelector('.peek-body');
+    const inner = document.createElement('div');
+    inner.className = 'peek-inner';
+    while (body.firstChild) inner.appendChild(body.firstChild);
+    body.appendChild(inner);
+    const h3 = peek.querySelector('h3');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'peek-toggle';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    btn.firstChild.textContent = h3 ? h3.textContent : 'More';
+    peek.insertBefore(btn, peek.firstChild);
+  });
+  function togglePeek(peek) {
+    const open = !peek.classList.contains('expanded');
+    peek.classList.toggle('expanded', open);
+    peek.querySelector('.peek-toggle').setAttribute('aria-expanded', open);
+  }
+  function applyMode() {
+    inlineMode = inlineMQ.matches;
+    peeks.forEach(peek => {
+      clearTimeout(peek._hideTimer); clearTimeout(peek._closeTimer);
+      peek.classList.remove('show', 'open');
+      peek.style.top = '';
+      if (inlineMode) { peek.classList.add('inline'); (peek._section.querySelector('.section-body') || peek._section).appendChild(peek); }
+      else {
+        peek.classList.remove('inline', 'expanded');
+        peek.querySelector('.peek-toggle').setAttribute('aria-expanded', 'false');
+        document.body.appendChild(peek);
+      }
+    });
+    active = null;
+    if (!inlineMode) update();
+  }
+
   const BODY_W = 260;   // widest an open card's text area gets, in px
   const GAP = 16;       // space kept between an open card and the box's border line
   // Open only as wide as the empty margin beside the box, so it never reaches the border
@@ -1809,11 +1850,15 @@
     peek.addEventListener('click', e => {
       e.stopPropagation();
       if (e.target.closest('a')) return;      // let links inside the card work normally
+      if (inlineMode) {                       // phones: the title line opens and closes the text
+        if (e.target.closest('.peek-toggle')) togglePeek(peek);
+        return;
+      }
       // Mouse: hovering already opened it, so a click keeps it open. Touch: tap toggles.
       setOpen(peek, canHover ? true : !peek.classList.contains('open'));
     });
     if (canHover) {
-      peek.addEventListener('mouseenter', () => { if (peek.classList.contains('show')) setOpen(peek, true); });
+      peek.addEventListener('mouseenter', () => { if (!inlineMode && peek.classList.contains('show')) setOpen(peek, true); });
       peek.addEventListener('mouseleave', () => {
         clearTimeout(peek._closeTimer);
         peek._closeTimer = setTimeout(() => setOpen(peek, false), HOVER_GRACE_MS);
@@ -1825,6 +1870,7 @@
   // with the card centred beside that box
   let active = null;
   function update() {
+    if (inlineMode) return;   // phones: the cards sit inside their boxes instead
     // Reference line sits at mid-screen, sliding lower over the last half-screen of scrolling
     // so the final box (which can't reach the middle) still gets its turn
     const vh = window.innerHeight;
@@ -1860,7 +1906,8 @@
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { update(); ticking = false; }); } };
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
-  update();
+  applyMode();
+  inlineMQ.addEventListener('change', applyMode);
 
   // Click outside or press Esc to close
   document.addEventListener('click', () => peeks.forEach(p => setOpen(p, false)));
@@ -2220,3 +2267,40 @@
     });
   })();
 </script>
+
+<style>
+  /* the card's text sits in one wrapper (.peek-inner); the side cards lay it out exactly as before */
+  .peek-body > .peek-inner { width: auto; margin: 0 !important; }
+  .peek-inner > * { width: calc(var(--body-w, 260px) - 2rem); }
+  .peek.side-right .peek-inner > * { margin-left: 1.2rem; margin-right: 0.8rem; }
+  .peek.side-left .peek-inner > * { margin-left: 1.2rem; }
+
+  /* ---------- Pop-out cards on phones and narrow tablets: a line under each box's text that opens in place ---------- */
+  .peek-toggle { display: none; }
+  html .peek.inline {
+    position: static; transform: none; opacity: 1; pointer-events: auto; cursor: auto;
+    display: block; min-height: 0; margin-top: 1.4rem;
+    border: 0; border-top: 1px solid var(--border); border-radius: 0; padding: 0;
+    background: none !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+    transition: none;
+  }
+  .peek.inline .peek-arrow { display: none; }
+  .peek.inline .peek-toggle {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%;
+    padding: 1rem 0 0; background: none; border: 0; cursor: pointer;
+    font-family: var(--ff-label); font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--text); text-align: left;
+  }
+  .peek.inline .peek-toggle svg { flex: none; color: var(--text-muted); transition: transform 0.3s ease; }
+  .peek.inline.expanded .peek-toggle svg { transform: rotate(180deg); }
+  html .peek.inline .peek-body {
+    width: auto; opacity: 1; overflow: hidden;
+    display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s cubic-bezier(.2,.8,.2,1);
+  }
+  html .peek.inline.expanded .peek-body { grid-template-rows: 1fr; }
+  .peek.inline .peek-inner { min-height: 0; }
+  html .peek.inline .peek-body .peek-inner > * { width: auto; margin-left: 0; margin-right: 0; }
+  .peek.inline .peek-inner > .section-label, .peek.inline .peek-inner > h3 { display: none; }
+  html .peek.inline .peek-inner > p:not(.section-label) { margin: 0.85rem 0 0.25rem; font-size: 15px; line-height: 1.7; }
+  html .peek.inline .peek-inner > .peek-link { margin: 0.5rem 0 0.25rem; }
+  @media (prefers-reduced-motion: reduce) { html .peek.inline .peek-body, .peek.inline .peek-toggle svg { transition: none; } }
+</style>

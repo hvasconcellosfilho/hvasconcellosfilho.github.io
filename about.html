@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 <script>try { var rc = document.documentElement.classList, ls = localStorage, lf = ls.getItem('portfolio-moss') === 'on', dk = ls.getItem('portfolio-theme') === 'dark', pl = ls.getItem('portfolio-plain') !== 'off'; rc.toggle('leaf', lf); rc.toggle('bg-on', !pl); rc.toggle('plain-bg', pl); rc.toggle('white-look', !lf && !dk && !pl); rc.toggle('dark-look', !lf && dk && !pl); rc.toggle('glass', !pl && ls.getItem('portfolio-glass') !== 'off'); rc.toggle('cubes', ls.getItem('portfolio-cards') !== 'off'); } catch (e) {}</script>
 <title>About Me — Henrique Vasconcellos Filho</title>
@@ -381,6 +382,9 @@
     .section-photo { flex: none; width: 100%; }
   }
 
+  /* phones: narrower side margins, like the other pages */
+  @media (max-width: 860px) { .page { padding-left: 1rem; padding-right: 1rem; } }
+
   @media (max-width: 480px) {
     .page-header {
       flex-direction: column;
@@ -396,7 +400,8 @@
     --peek-size: 0.35s;    /* expanding / collapsing */
     --peek-ease: cubic-bezier(.2,.8,.2,1);
   }
-  html, body { overflow-x: clip; }   /* hidden cards sit just off-screen; don't let them add sideways scrolling */
+  html, body { overflow-x: clip; }
+  body { position: relative; }   /* the side cards are placed inside the page's body, so its clip also hides them when they're tucked away (phones would otherwise widen the page to fit them) */   /* hidden cards sit just off-screen; don't let them add sideways scrolling */
   .peek {
     position: absolute;   /* scrolls with the page, pinned to its box's centre */
     top: 0;

@@ -14,7 +14,7 @@
 </script>
 <style>
   html.vt-nav .page-header { view-transition-name: hdr-panel; }
-  html.vt-nav .page-title { view-transition-name: hdr-name; }
+  html.vt-nav .page-title { view-transition-name: hdr-name; width: fit-content; max-width: 100%; }   /* box hugs the name */
   html.vt-nav .vt-sheet { view-transition-name: none; }
   html.vt-nav .site-nav { view-transition-name: site-nav; }      /* the corner buttons stay put too */
   html.vt-nav .back-btn { view-transition-name: back-btn; }
@@ -28,6 +28,9 @@
   html.vt-nav::view-transition-image-pair(headshot) { animation: none; }
   html.vt-nav::view-transition-new(headshot) { animation: none; }
   html.vt-nav::view-transition-old(hdr-panel), html.vt-nav::view-transition-new(hdr-panel) { height: 100%; }
+  html.vt-nav::view-transition-old(hdr-name), html.vt-nav::view-transition-new(hdr-name) { width: auto; height: auto; }   /* never stretch the name */
+  html.vt-nav::view-transition-old(hdr-name) { animation: vt-nav-out 190ms ease both; mix-blend-mode: normal; }        /* old name out, then the new one in, */
+  html.vt-nav::view-transition-new(hdr-name) { animation: vt-nav-in 240ms ease 170ms both; mix-blend-mode: normal; }   /* so two wrappings never overlap */
   @keyframes vt-nav-out { to { opacity: 0; } }
   @keyframes vt-nav-in { from { opacity: 0; } }
 </style>

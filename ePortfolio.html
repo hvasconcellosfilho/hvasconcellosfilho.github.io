@@ -1026,6 +1026,10 @@
     box-shadow: 0 30px 60px -32px rgba(0, 0, 0, 0.22);
   }
   html.cubes:not(.bg-on)[data-theme="dark"] .left-panel::before { border-color: #4a4a45; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6); }
+  /* plain look with the cubes off: the hidden panel already has those colours, so switching the cubes on or off
+     only fades it in or out (no beige flash from the room look's panel colour) */
+  html:not(.bg-on) .left-panel::before { background: var(--card); border-color: #c4c0b5; box-shadow: 0 30px 60px -32px rgba(0, 0, 0, 0.22); }
+  html:not(.bg-on)[data-theme="dark"] .left-panel::before { border-color: #4a4a45; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6); }
   /* no vertical divider while the cubes are on: the panel already separates the two sides */
   html.cubes .col-photo, html.cubes .col-photo.phase2 { border-right-color: transparent !important; }
   .vt-back .left-panel { opacity: 1 !important; }

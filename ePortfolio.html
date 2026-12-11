@@ -2186,4 +2186,30 @@
     html.link-pulse.cards-risen.cards-risen.cards-risen .card .card-link { animation: none; }
   }
 </style>
+
+<style>
+  /* ── PHONES: compact cards. Number, title and an arrow on one line, the description below; the whole card is the link ── */
+  @media (max-width: 540px) {
+    .cards-grid { gap: 0.7rem; }
+    .cards-grid .card {
+      position: relative;
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 0.7rem; align-items: baseline;
+      padding: 1.05rem 1.2rem 1.15rem; min-height: 0; aspect-ratio: auto;
+    }
+    .cards-grid .card-label   { grid-column: 1; grid-row: 1; margin: 0; }
+    .cards-grid .card-heading { grid-column: 2; grid-row: 1; margin: 0; font-size: 1.1rem; }
+    .cards-grid .card-body    { grid-column: 1 / -1; grid-row: 2; margin-top: 0.45rem; font-size: 13px; line-height: 1.6; }
+    /* "View More" becomes the arrow (the words stay for screen readers), and stretches over the whole card */
+    .cards-grid .card-link {
+      grid-column: 3; grid-row: 1; align-self: center; margin: 0;
+      font-size: 0; text-decoration: none; line-height: 1; -webkit-tap-highlight-color: transparent;
+    }
+    .cards-grid .card-link::before { content: "\2192"; font-size: 17px; }
+    .cards-grid .card-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+    .cards-grid .card:active { opacity: 0.85; }
+    /* Reflections keeps its colour, with darker text so it doesn't look faded */
+    .cards-grid .card-accent .card-heading { color: color-mix(in srgb, var(--card-accent) 55%, var(--text)); }
+    .cards-grid .card-accent .card-body { color: color-mix(in srgb, var(--card-accent) 35%, var(--text-muted)); }
+  }
+</style>
 </body></html>

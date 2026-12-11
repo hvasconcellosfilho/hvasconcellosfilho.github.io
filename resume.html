@@ -191,6 +191,7 @@
   .section[id] { scroll-margin-top: 5.5rem; }                     /* a jump lands clear of the Back button */
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   @media (max-width: 860px) {
+    .page-header { margin-bottom: 1.5rem; }                        /* same gap above and below the Jump to panel */
     .jump-nav { display: block; margin: 0 0 1.5rem; padding: 1.25rem 1.4rem; }
     .jump-nav .label { margin: 0 0 0.75rem; }
     .jump-links { display: flex; flex-wrap: wrap; gap: 0.45rem; }
@@ -205,6 +206,7 @@
     .page-header { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 1rem 1.25rem; align-items: center; }
     .portrait { width: 76px; height: 76px; }
     .page-title { font-size: 1.5rem; }
+    .page { padding-left: 0; padding-right: 0; }                     /* boxes sit 16px from the screen edge, like the ePortfolio page */
     .downloads { grid-column: 1 / -1; flex-wrap: nowrap; gap: 0.5rem; }
     .download { padding: 0.5rem 0.85rem; gap: 0.4rem; font-size: 11.5px; }   /* smaller PDF buttons, side by side */
     .download svg { width: 13px; height: 13px; }
@@ -217,7 +219,7 @@
     font-family: var(--ff-label); font-size: 12px; letter-spacing: 0.04em; color: var(--text-hint); text-align: center;
   }
 
-  @media (max-width: 600px) { .site-footer { text-align: left; padding-right: 72px; } }   /* clear of the settings button */
+  @media (max-width: 600px) { .site-footer { text-align: center; padding-left: 64px; padding-right: 64px; } }   /* between the back-to-top and settings buttons */
 
   /* ---------- Page transition: the ePortfolio card grows into this page ----------
      Runs in browsers with cross-page view transitions (Chrome/Edge, recent Safari);
@@ -569,7 +571,7 @@
   html.bg-on .site-footer {
     width: fit-content; margin: 2.95rem auto 0; padding: 0.55rem 1.1rem; border-radius: 999px;   /* 3.5rem minus the pill's padding: the text sits where it does without the pill */
     background: var(--frost); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-  @media (max-width: 600px) { html.bg-on .site-footer { margin-left: 0; } }
+  @media (max-width: 600px) { html.bg-on .site-footer { max-width: calc(100% - 128px); } }   /* between the back-to-top and settings buttons */
   /* the space under the pill is padding on the page, not margin on the pill, so every browser keeps it */
   html.bg-on .page { padding-bottom: 1.2rem; }
   html.bg-on .download.alt { background: var(--pnl); }

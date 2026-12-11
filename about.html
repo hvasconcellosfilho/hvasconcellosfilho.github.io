@@ -1,6 +1,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<script>
+  // Arrived from another page's top-right links? Then the header panel, the name and the headshot stay in place
+  // while the rest of the page changes (cards from the ePortfolio keep their own transition)
+  try {
+    var vtN = +sessionStorage.getItem('vt-nav');
+    sessionStorage.removeItem('vt-nav');
+    if (vtN && Date.now() - vtN < 5000 && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('vt-nav');
+  } catch (e) {}
+</script>
+<style>
+  html.vt-nav .page-header { view-transition-name: hdr-panel; }
+  html.vt-nav .page-title { view-transition-name: hdr-name; }
+  html.vt-nav .vt-sheet { view-transition-name: none; }
+  html.vt-nav .site-nav { view-transition-name: site-nav; }      /* the corner buttons stay put too */
+  html.vt-nav .back-btn { view-transition-name: back-btn; }
+  html.vt-nav.build-in .header-text, html.vt-nav.build-in .downloads { opacity: 1; }   /* the header is already there */
+  html.vt-nav::view-transition-old(root) { animation: vt-nav-out 220ms ease both; }
+  html.vt-nav::view-transition-new(root) { animation: vt-nav-in 320ms ease 120ms both; }
+  html.vt-nav::view-transition-group(hdr-panel), html.vt-nav::view-transition-group(hdr-name), html.vt-nav::view-transition-group(headshot),
+  html.vt-nav::view-transition-group(site-nav), html.vt-nav::view-transition-group(back-btn) {
+    animation-duration: 450ms; animation-delay: 0s; animation-timing-function: cubic-bezier(.65, 0, .25, 1);
+  }
+  html.vt-nav::view-transition-image-pair(headshot) { animation: none; }
+  html.vt-nav::view-transition-new(headshot) { animation: none; }
+  html.vt-nav::view-transition-old(hdr-panel), html.vt-nav::view-transition-new(hdr-panel) { height: 100%; }
+  @keyframes vt-nav-out { to { opacity: 0; } }
+  @keyframes vt-nav-in { from { opacity: 0; } }
+</style>
 <script>try { var rc = document.documentElement.classList, ls = localStorage, lf = ls.getItem('portfolio-moss') === 'on', dk = ls.getItem('portfolio-theme') === 'dark', pl = ls.getItem('portfolio-plain') !== 'off'; rc.toggle('leaf', lf); rc.toggle('bg-on', !pl); rc.toggle('plain-bg', pl); rc.toggle('white-look', !lf && !dk && !pl); rc.toggle('dark-look', !lf && dk && !pl); rc.toggle('glass', !pl && ls.getItem('portfolio-glass') !== 'off'); rc.toggle('cubes', ls.getItem('portfolio-cards') !== 'off'); } catch (e) {}</script>
 <title>About Me — Henrique Vasconcellos Filho</title>
 <!-- Wait to draw until the header (with the headshot) exists, so it can take part in the transition -->
@@ -1429,10 +1457,12 @@
 
   <!-- Site navigation (top right) -->
 <nav class="site-nav" aria-label="Portfolio pages">
-  <a href="about.html" aria-current="page">About</a>
-  <a href="resume.html">Résumé</a>
-  <a href="writing-samples.html">Writing Samples</a>
-  <a href="reflections.html">Reflections</a>
+  <div class="site-nav-links">
+    <a href="about.html" aria-current="page">About</a>
+    <a href="resume.html">Résumé</a>
+    <a href="writing-samples.html"><span class="full">Writing Samples</span><span class="short">Writing</span></a>
+    <a href="reflections.html">Reflections</a>
+  </div>
 </nav>
 <a class="back-btn" href="ePortfolio.html">
     <span class="arrow">←</span>
@@ -2313,39 +2343,80 @@
 </style>
 
 <style>
-  /* ---------- Site navigation (top right, across from the Back button; wide screens) ---------- */
+  /* ---------- Site navigation (top right, across from the Back button) ---------- */
   .site-nav {
     position: fixed; z-index: 60;
     top: max(20px, env(safe-area-inset-top, 0px)); right: max(20px, env(safe-area-inset-right, 0px));
+  }
+  .site-nav-links {
     display: flex; align-items: center; gap: 0.25rem;
     height: 44px; padding: 0 6px; border-radius: 999px;
     background: var(--frost); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   }
-  .site-nav a {
+  .site-nav-links a {
     position: relative; padding: 0.55rem 0.85rem; border-radius: 999px;
     font-family: var(--ff-label); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--text-hint); text-decoration: none; white-space: nowrap;
-    transition: color 0.15s ease;
+    color: var(--text-hint); text-decoration: none; white-space: nowrap; text-align: center;
+    transition: color 0.15s ease; -webkit-tap-highlight-color: transparent;
   }
-  .site-nav a:hover, .site-nav a:focus-visible { color: var(--text); }
-  .site-nav a[aria-current="page"] { color: var(--text); }
-  .site-nav a[aria-current="page"]::after {               /* small line under the page you're on */
+  .site-nav-links a:hover, .site-nav-links a:focus-visible { color: var(--text); }
+  .site-nav-links a[aria-current="page"] { color: var(--text); }
+  .site-nav-links a[aria-current="page"]::after {          /* small line under the page you're on */
     content: ""; position: absolute; left: 0.85rem; right: 0.85rem; bottom: 0.3rem;
     height: 1.5px; border-radius: 1px; background: currentColor;
   }
-  @media (max-width: 860px) { .site-nav { display: none; } }   /* phones and tablets use the Jump to panel instead */
+  .site-nav-links .short { display: none; }
+
+  /* narrow screens: same spacing as on desktop, anchored to the right edge; the Back button shows only its
+     arrow to make room, and on the smallest phones the spacing steps down just enough to fit */
+  @media (max-width: 680px) {
+    .back-btn { font-size: 0; gap: 0; padding: 6px; }
+    .back-btn .arrow { font-size: 14px; }
+  }
+  @media (max-width: 540px) {
+    .site-nav-links .full { display: none; }
+    .site-nav-links .short { display: inline; }
+    .site-nav-links a { font-size: 11px; letter-spacing: 0.06em; }
+  }
+  @media (max-width: 460px) {
+    .site-nav-links { padding: 0 4px; gap: 0; }
+    .site-nav-links a { padding-left: 0.6rem; padding-right: 0.6rem; }
+    .site-nav-links a[aria-current="page"]::after { left: 0.6rem; right: 0.6rem; }
+  }
+  @media (max-width: 404px) {
+    .site-nav-links a { padding-left: 0.42rem; padding-right: 0.42rem; letter-spacing: 0.04em; }
+    .site-nav-links a[aria-current="page"]::after { left: 0.42rem; right: 0.42rem; }
+  }
+  @media (max-width: 379px) {
+    .site-nav-links a { font-size: 10px; letter-spacing: 0.02em; padding-left: 0.3rem; padding-right: 0.3rem; }
+    .site-nav-links a[aria-current="page"]::after { left: 0.3rem; right: 0.3rem; }
+  }
+  @media (max-width: 335px) {
+    .site-nav-links a { letter-spacing: 0; padding-left: 0.2rem; padding-right: 0.2rem; }
+    .site-nav-links a[aria-current="page"]::after { left: 0.2rem; right: 0.2rem; }
+  }
 </style>
 <script>
-  // Going to another page from the top-right links: don't leave the "came back from this page" note for the
-  // ePortfolio, so its reverse animation only plays when you really go back to it
   (function () {
-    var navAway = false;
-    document.querySelectorAll('.site-nav a').forEach(function (a) {
-      a.addEventListener('click', function () { navAway = true; });
+    var nav = document.querySelector('.site-nav'), navAway = false;
+    // going to another page from these links: keep the header in place during the transition (when it's on screen),
+    // and don't leave the "came back from this page" note for the ePortfolio
+    nav.querySelectorAll('.site-nav-links a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        navAway = true;
+        var h = document.querySelector('.page-header'), r = h && h.getBoundingClientRect();
+        var onScreen = r && r.bottom > 0 && r.top < innerHeight;
+        if (onScreen && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('vt-nav');
+          try { sessionStorage.setItem('vt-nav', Date.now()); } catch (e) {}
+        }
+      });
     });
     addEventListener('pagehide', function () {
       if (navAway) try { sessionStorage.removeItem('vt-from-about'); } catch (e) {}
       navAway = false;
     });
+    // shown again from the browser's Back cache: everything back to normal
+    addEventListener('pageshow', function (e) { if (e.persisted) document.documentElement.classList.remove('vt-nav'); });
   })();
 </script>

@@ -626,25 +626,25 @@
       <div class="card">
         <span class="card-label">01</span>
         <h2 class="card-heading">About Me</h2>
-        <p class="card-body">First-generation Brazilian immigrant, interested in biomedical technology and cultures through language. Learn more about my story.</p>
+        <p class="card-body">First-generation Brazilian immigrant, interested in biomedical technology and cultures through language. <span class="card-more">Learn more about my story.</span></p>
         <a class="card-link" href="about.html">View More</a>
       </div>
       <div class="card">
         <span class="card-label">02</span>
         <h2 class="card-heading">Résumé</h2>
-        <p class="card-body">My academic background, professional experiences, qualifications, and skills developed along the way. Learn more about my education.</p>
+        <p class="card-body">My academic background, professional experiences, qualifications, and skills developed along the way. <span class="card-more">Learn more about my education.</span></p>
         <a class="card-link" href="resume.html">View More</a>
       </div>
       <div class="card">
         <span class="card-label">03</span>
         <h2 class="card-heading">Writing Samples</h2>
-        <p class="card-body">Four selected technical writing projects showing how I communicate complex ideas clearly. Learn more about each sample.</p>
+        <p class="card-body">Four selected technical writing projects showing how I communicate complex ideas clearly. <span class="card-more">Learn more about each sample.</span></p>
         <a class="card-link" href="writing-samples.html">View More</a>
       </div>
       <div class="card card-accent">
         <span class="card-label">04</span>
         <h2 class="card-heading">Reflections</h2>
-        <p class="card-body">An examination of my technical writing and its relevance to my pursuits. Learn more about my reasoning.</p>
+        <p class="card-body">An examination of my technical writing and its relevance to my pursuits. <span class="card-more">Learn more about my reasoning.</span></p>
         <a class="card-link" href="reflections.html">View More</a>
       </div>
     </div>
@@ -2210,6 +2210,23 @@
     /* Reflections keeps its colour, with darker text so it doesn't look faded */
     .cards-grid .card-accent .card-heading { color: color-mix(in srgb, var(--card-accent) 55%, var(--text)); }
     .cards-grid .card-accent .card-body { color: color-mix(in srgb, var(--card-accent) 35%, var(--text-muted)); }
+  }
+</style>
+
+<style>
+  /* ── PHONES: the cards sit closer under the main panel ── */
+  @media (max-width: 540px) {
+    html:is(.bg-on, .cubes) .page .col-cards { margin-top: 0.5rem; padding-top: 0.625rem; }    /* about 18px below the panel */
+    html:not(.bg-on):not(.cubes) .page .col-cards { margin-top: 1.1rem; padding-top: 1.1rem; }  /* no panel: some room around the divider line */
+  }
+</style>
+
+<style>
+  /* ── PHONES: the "Learn more…" line in each card is green, like a link (the whole card opens the page) ── */
+  @media (max-width: 540px) {
+    .cards-grid .card .card-more {
+      color: var(--link);
+    }
   }
 </style>
 </body></html>

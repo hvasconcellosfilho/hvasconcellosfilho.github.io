@@ -213,13 +213,13 @@
     .sample-actions .download svg { width: 13px; height: 13px; }
     .intro { margin-bottom: 1.5rem; }
     .samples { gap: 1.5rem; }
-    /* portrait samples (Instruction Set, Product Description): the page preview sits beside the label, title and course
-       line, and the summary, tags and buttons run full width below, instead of a small preview alone above everything */
+    /* portrait samples (Instruction Set, Product Description): the label, title and course line on the left with the page
+       preview beside them on the right; the summary, tags and buttons run full width below */
     .sample:not(:has(.sample-preview.wide)) {
-      display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 1.1rem; row-gap: 0; align-items: start; }
+      display: grid; grid-template-columns: minmax(0, 1fr) 104px; column-gap: 1.1rem; row-gap: 0; align-items: start; }
     .sample:not(:has(.sample-preview.wide)) .sample-body { display: contents; }
-    .sample:not(:has(.sample-preview.wide)) .sample-preview { grid-column: 1; grid-row: 1 / span 3; width: 104px; align-self: start; }
-    .sample:not(:has(.sample-preview.wide)) :is(.label, .sample-title, .sample-context) { grid-column: 2; }
+    .sample:not(:has(.sample-preview.wide)) .sample-preview { grid-column: 2; grid-row: 1 / span 3; width: 104px; align-self: start; }
+    .sample:not(:has(.sample-preview.wide)) :is(.label, .sample-title, .sample-context) { grid-column: 1; }
     .sample:not(:has(.sample-preview.wide)) .sample-title { font-size: 1.2rem; }
     .sample:not(:has(.sample-preview.wide)) :is(.sample-summary, .sample-tags, .sample-actions) { grid-column: 1 / -1; }
     .sample:not(:has(.sample-preview.wide)) .sample-summary { margin-top: 1.25rem; }

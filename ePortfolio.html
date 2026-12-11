@@ -2234,4 +2234,13 @@
     }
   }
 </style>
+
+<style>
+  /* ── The whole card opens its page (on phones too). The "View More" link stretches over the card, and it shows its
+        hover look while the pointer is anywhere on the card. ── */
+  .cards-grid .card { position: relative; }
+  .cards-grid .card-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .cards-grid .card:hover .card-link { opacity: 0.65; }
+  .cards-grid .card:has(.card-link:focus-visible) { outline: 2px solid var(--link); outline-offset: 3px; }
+</style>
 </body></html>

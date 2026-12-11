@@ -2222,10 +2222,11 @@
 </style>
 
 <style>
-  /* ── PHONES: the "Learn more…" line in each card is green, like a link (the whole card opens the page) ── */
+  /* ── PHONES: the "Learn more…" line in each card is green and underlined, like a link (the whole card opens the page) ── */
   @media (max-width: 540px) {
     .cards-grid .card .card-more {
-      color: var(--link);
+      color: var(--link); text-decoration: underline;
+      text-underline-offset: 3px; text-decoration-thickness: 1px;
     }
   }
 </style>

@@ -3,6 +3,61 @@
 <head>
 <meta charset="utf-8">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<style>
+  /* ---------- Site navigation (top right, across from the Back button). Kept at the top of the page so the
+     bar is styled from the very first frame (it takes part in the page-to-page transition) ---------- */
+  .site-nav {
+    position: fixed; z-index: 60;
+    top: max(20px, env(safe-area-inset-top, 0px)); right: max(20px, env(safe-area-inset-right, 0px));
+  }
+  .site-nav-links {
+    display: flex; align-items: center; gap: 0.25rem;
+    height: 44px; padding: 0 6px; border-radius: 999px;
+    background: var(--frost); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+  .site-nav-links a {
+    position: relative; padding: 0.55rem 0.85rem; border-radius: 999px;
+    font-family: var(--ff-label); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-hint); text-decoration: none; white-space: nowrap; text-align: center;
+    transition: color 0.15s ease; -webkit-tap-highlight-color: transparent;
+  }
+  .site-nav-links a:hover, .site-nav-links a:focus-visible { color: var(--text); }
+  .site-nav-links a[aria-current="page"] { color: var(--text); }
+  .site-nav-links a[aria-current="page"]::after {          /* small line under the page you're on */
+    content: ""; position: absolute; left: 0.85rem; right: 0.85rem; bottom: 0.3rem;
+    height: 1.5px; border-radius: 1px; background: currentColor;
+  }
+  .site-nav-links .short { display: none; }
+
+  /* narrow screens: same spacing as on desktop, anchored to the right edge; the Back button shows only its
+     arrow to make room, and on the smallest phones the spacing steps down just enough to fit */
+  @media (max-width: 680px) {
+    html .back-btn { font-size: 0; gap: 0; padding: 6px; }
+    html .back-btn .arrow { font-size: 14px; }
+  }
+  @media (max-width: 540px) {
+    .site-nav-links .full { display: none; }
+    .site-nav-links .short { display: inline; }
+    .site-nav-links a { font-size: 11px; letter-spacing: 0.06em; }
+  }
+  @media (max-width: 460px) {
+    .site-nav-links { padding: 0 4px; gap: 0; }
+    .site-nav-links a { padding-left: 0.6rem; padding-right: 0.6rem; }
+    .site-nav-links a[aria-current="page"]::after { left: 0.6rem; right: 0.6rem; }
+  }
+  @media (max-width: 404px) {
+    .site-nav-links a { padding-left: 0.42rem; padding-right: 0.42rem; letter-spacing: 0.04em; }
+    .site-nav-links a[aria-current="page"]::after { left: 0.42rem; right: 0.42rem; }
+  }
+  @media (max-width: 379px) {
+    .site-nav-links a { font-size: 10px; letter-spacing: 0.02em; padding-left: 0.3rem; padding-right: 0.3rem; }
+    .site-nav-links a[aria-current="page"]::after { left: 0.3rem; right: 0.3rem; }
+  }
+  @media (max-width: 335px) {
+    .site-nav-links a { letter-spacing: 0; padding-left: 0.2rem; padding-right: 0.2rem; }
+    .site-nav-links a[aria-current="page"]::after { left: 0.2rem; right: 0.2rem; }
+  }
+</style>
 <script>
   // Arrived from another page's top-right links? Then the header panel, the name and the headshot stay in place
   // while the rest of the page changes (cards from the ePortfolio keep their own transition)
@@ -29,8 +84,6 @@
   html.vt-nav::view-transition-new(headshot) { animation: none; }
   html.vt-nav::view-transition-old(hdr-panel), html.vt-nav::view-transition-new(hdr-panel) { height: 100%; }
   html.vt-nav::view-transition-old(hdr-name), html.vt-nav::view-transition-new(hdr-name) { width: auto; height: auto; }   /* never stretch the name */
-  html.vt-nav::view-transition-old(hdr-name) { animation: vt-nav-out 190ms ease both; mix-blend-mode: normal; }        /* old name out, then the new one in, */
-  html.vt-nav::view-transition-new(hdr-name) { animation: vt-nav-in 240ms ease 170ms both; mix-blend-mode: normal; }   /* so two wrappings never overlap */
   @keyframes vt-nav-out { to { opacity: 0; } }
   @keyframes vt-nav-in { from { opacity: 0; } }
 </style>
@@ -1687,60 +1740,6 @@
   })();
 </script>
 
-<style>
-  /* ---------- Site navigation (top right, across from the Back button) ---------- */
-  .site-nav {
-    position: fixed; z-index: 60;
-    top: max(20px, env(safe-area-inset-top, 0px)); right: max(20px, env(safe-area-inset-right, 0px));
-  }
-  .site-nav-links {
-    display: flex; align-items: center; gap: 0.25rem;
-    height: 44px; padding: 0 6px; border-radius: 999px;
-    background: var(--frost); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  }
-  .site-nav-links a {
-    position: relative; padding: 0.55rem 0.85rem; border-radius: 999px;
-    font-family: var(--ff-label); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--text-hint); text-decoration: none; white-space: nowrap; text-align: center;
-    transition: color 0.15s ease; -webkit-tap-highlight-color: transparent;
-  }
-  .site-nav-links a:hover, .site-nav-links a:focus-visible { color: var(--text); }
-  .site-nav-links a[aria-current="page"] { color: var(--text); }
-  .site-nav-links a[aria-current="page"]::after {          /* small line under the page you're on */
-    content: ""; position: absolute; left: 0.85rem; right: 0.85rem; bottom: 0.3rem;
-    height: 1.5px; border-radius: 1px; background: currentColor;
-  }
-  .site-nav-links .short { display: none; }
-
-  /* narrow screens: same spacing as on desktop, anchored to the right edge; the Back button shows only its
-     arrow to make room, and on the smallest phones the spacing steps down just enough to fit */
-  @media (max-width: 680px) {
-    .back-btn { font-size: 0; gap: 0; padding: 6px; }
-    .back-btn .arrow { font-size: 14px; }
-  }
-  @media (max-width: 540px) {
-    .site-nav-links .full { display: none; }
-    .site-nav-links .short { display: inline; }
-    .site-nav-links a { font-size: 11px; letter-spacing: 0.06em; }
-  }
-  @media (max-width: 460px) {
-    .site-nav-links { padding: 0 4px; gap: 0; }
-    .site-nav-links a { padding-left: 0.6rem; padding-right: 0.6rem; }
-    .site-nav-links a[aria-current="page"]::after { left: 0.6rem; right: 0.6rem; }
-  }
-  @media (max-width: 404px) {
-    .site-nav-links a { padding-left: 0.42rem; padding-right: 0.42rem; letter-spacing: 0.04em; }
-    .site-nav-links a[aria-current="page"]::after { left: 0.42rem; right: 0.42rem; }
-  }
-  @media (max-width: 379px) {
-    .site-nav-links a { font-size: 10px; letter-spacing: 0.02em; padding-left: 0.3rem; padding-right: 0.3rem; }
-    .site-nav-links a[aria-current="page"]::after { left: 0.3rem; right: 0.3rem; }
-  }
-  @media (max-width: 335px) {
-    .site-nav-links a { letter-spacing: 0; padding-left: 0.2rem; padding-right: 0.2rem; }
-    .site-nav-links a[aria-current="page"]::after { left: 0.2rem; right: 0.2rem; }
-  }
-</style>
 <script>
   (function () {
     var nav = document.querySelector('.site-nav'), navAway = false;

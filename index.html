@@ -34,7 +34,7 @@
    ============================================================ */
 const BOOKS = [
   { title:'About Me', page:'about.html', motif:'mark',
-    summary:' I’m a first-generation immigrant from Recife, Brazil. I believe good medicine begins with understanding the whole person.',
+    summary:'I’m a first-generation immigrant from Recife, Brazil. I believe good medicine begins with understanding the whole person.',
     button:'Read my story' },
   { title:'Résumé', page:'resume.html', motif:'cv',
     summary:'Clinical, research and leadership experience across four countries, shaped by science, cultural exploration and perseverance.',
@@ -46,10 +46,10 @@ const BOOKS = [
     summary:'The thinking behind each writing sample: the choices I made, the challenges I faced, and what I carry into medicine.',
     button:'Read my reflections' },
   { title:'Photography Portfolio', bar:'Photography', page:'gallery-alt.html', motif:'lens',
-    summary:'Film and street photography is how I slow down and notice people and places Check out my work!',
+    summary:'Film and street photography is how I slow down and notice people and places. Check out my work!',
     button:'Enter the gallery' },
   { title:'Projects', page:'projects.html', motif:'shelf',
-    summary:'Things I design and build, from anatomy study tools to websites and anything in betwen. Always under construction.',
+    summary:'Things I design and build, from anatomy study tools to websites and anything in between. Always under construction.',
     button:'See my projects' }
 ];
 /* ===================== end of the editable part ===================== */
@@ -62,6 +62,7 @@ try{const c=c0,s=k=>localStorage.getItem(k),g=k=>s('wall-'+k),m=s('portfolio-mos
 </script>
 <script>
 // play the entrance on a first visit or a reload, but not when returning from one of the pages
+addEventListener('pagereveal',e=>{if(e.viewTransition){const c=document.documentElement.classList;c.add('vt');if(/projects/.test(document.referrer))c.add('vtp')}});
 try{const n=performance.getEntriesByType('navigation')[0].type;if(location.hash==='#contact'||n==='back_forward'||(n!=='reload'&&/(about|resume|writing-samples|reflections|gallery|gallery-alt|projects)\.html/.test(document.referrer)))document.documentElement.classList.add('quick')}catch(e){}
 </script>
 <style>
@@ -153,6 +154,10 @@ h1{font-size:calc(var(--u)*67);line-height:1.04;margin:calc(var(--u)*26) 0 0 -.0
 @media (min-aspect-ratio:21/20){.at-start:not(.tight) .fabs #sTheme{right:calc(-1*(var(--gs) + var(--gg)));bottom:0}.at-start:not(.tight) .fabs #sLang{right:calc(-2*(var(--gs) + var(--gg)));bottom:0}}   /* on the opening view it continues the row, or opens upwards where the photo is too close */
 .panel .fabs .fab,.leaf .panel .fabs #sTheme,.maroon .panel .fabs #sTheme{background:#fff;color:#17181c;border:1px solid rgba(23,24,28,.13);box-shadow:0 3px 12px rgba(0,0,0,.1)}[data-theme=dark] .panel .fabs .fab{background:#d3d4da;color:#17181c;border-color:transparent}
 @media (hover:hover){.panel .fabs .fab:hover,[data-theme=dark] .panel .fabs .fab:not([aria-pressed=true]):hover{background:#e6e7eb;color:#17181c}}
+/* coming back from another page: that page steps away, this one comes in, and the photo glides to its place */
+::view-transition{background:var(--back)}::view-transition-old(*){animation-duration:150ms}::view-transition-old(root){animation:vq-out 150ms ease both}::view-transition-new(root){animation:vq-in 300ms ease 100ms both}
+::view-transition-group(headshot){z-index:2;animation-duration:500ms;animation-timing-function:cubic-bezier(.5,0,.15,1)}::view-transition-image-pair(headshot){overflow:clip;border-radius:calc(var(--u)*18);animation:vq-round 500ms cubic-bezier(.5,0,.15,1) both}::view-transition-old(headshot),::view-transition-new(headshot){height:100%;object-fit:cover;mix-blend-mode:normal}::view-transition-old(headshot){animation:none}::view-transition-new(headshot){animation:vq-late 500ms linear both}
+@keyframes vq-out{to{opacity:0}}@keyframes vq-in{from{opacity:0}}@keyframes vq-round{from{border-radius:14px}}html.vtp::view-transition-image-pair(headshot){animation-name:vq-circle}@keyframes vq-circle{from{border-radius:50%}}@keyframes vq-late{0%,35%{opacity:0}75%,100%{opacity:1}}html.vt.quick .page{animation:none}
 /* back to the top */
 .up{position:absolute;left:calc(var(--u)*-38 - var(--us));top:calc(var(--u)*72 - var(--us)/2);--us:max(36px,calc(var(--u)*38));z-index:7;width:var(--us);height:var(--us);border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--pn) 9%,transparent);color:var(--pn);transition:background-color .2s,transform .22s cubic-bezier(.34,1.5,.64,1)}.alps .up{background:rgba(255,255,255,.2)}
 @media (hover:hover){.up:hover{background:color-mix(in srgb,var(--pn) 17%,transparent);transform:translateY(-3px)}}
@@ -173,7 +178,7 @@ h1{font-size:calc(var(--u)*67);line-height:1.04;margin:calc(var(--u)*26) 0 0 -.0
 .side svg{display:block;width:100%;height:100%;opacity:var(--b)}
 .shade{pointer-events:none}.shade i{position:absolute;border-radius:50%;background:#14151c}.shade i:first-child{inset:0;opacity:.13;filter:blur(var(--bl))}.shade i:last-child{inset:26% 17%;opacity:.2;filter:blur(calc(var(--bl)*.5))}
 [data-theme=dark] .shade i{background:#000;opacity:.6}.alps .shade i{background:#04060c}.alps .shade i:first-child{opacity:.34}.alps .shade i:last-child{opacity:.5}
-.hit{position:absolute;display:block;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.at-start :is(.hit,.more){pointer-events:auto}.hit{position:absolute;display:block;border-radius:12px;-webkit-tap-highlight-color:transparent}
 .list{position:absolute;right:calc(var(--u)*58);top:calc(var(--u)*73);display:flex;flex-direction:column;align-items:flex-end}
 .list button{font-family:var(--serif);font-size:max(13.5px,calc(var(--u)*21));line-height:1;padding:.52em 0;text-align:right;color:var(--soft);opacity:.78;white-space:nowrap;transition:padding-right .15s ease,color .15s ease,opacity .15s ease}
 .list button::after{content:attr(data-t);display:block;height:0;overflow:hidden;visibility:hidden;font-weight:700}.list button[aria-current]{font-weight:700;color:var(--ink);opacity:1}
@@ -421,7 +426,7 @@ function opening(t){const d=pullEase(pulled);if(t===was0&&d===drawn)return;was0=
  btns.style.cssText=vis+(far?'':`;transform:translate(${z2('btns',0).toFixed(1)}px,${z2('btns',1).toFixed(1)}px)`);$('fabs').style.cssText=vis+(far?'':`;transform:translate(${z2('gear',0).toFixed(1)}px,${z2('gear',1).toFixed(1)}px)`);
  // the chosen card is handed over to the cube (see place()); the others fade, the nearest first
  const me=via!==null?via:0;pops.forEach((e,i)=>{const far=Math.hypot((i/3|0)-(me/3|0),i%3-me%3),x=smooth((t-far*.03)/.26);e.style.cssText=`--n:${i}`+(t<AWAY?'':i===me?';visibility:hidden':`;transform:scale(${(1-x*.16).toFixed(4)});opacity:${(1-x).toFixed(3)};pointer-events:none`+(x>.99?';visibility:hidden':''))});
- const q=smooth((t-.68)/.3),z=`opacity:${q.toFixed(3)};visibility:${q<.01?'hidden':'visible'};transform:translate`;$('up').style.cssText=`opacity:${smooth((t-.8)/.18).toFixed(3)};visibility:${t<.81?'hidden':'visible'}`;list.style.cssText=info.style.cssText=z+`(${((1-q)*46).toFixed(1)}px,0)`;hit.style.visibility='hidden'}
+ const q=smooth((t-.68)/.3),z=`opacity:${q.toFixed(3)};visibility:${q<.01?'hidden':'visible'};transform:translate`;$('up').style.cssText=`opacity:${smooth((t-.8)/.18).toFixed(3)};visibility:${t<.81?'hidden':'visible'}`;list.style.cssText=info.style.cssText=z+`(${((1-q)*46).toFixed(1)}px,0)`;hit.style.visibility=via!==null&&rest>=0&&rest<N?'visible':'hidden'}
 function layout(){if(end0)end0=-1;measure();if(listQ.matches)return;w=main.clientWidth;h=main.clientHeight;
  if(tallQ.matches){const b=info.offsetHeight;S=Math.min(w*.56,(h-b-96)/1.72,500);const p=Math.max(16,(h-S*1.72-34-b)/2);main.style.setProperty('--ib',p.toFixed(1)+'px');CX=w/2;CY=p+S*.76}
  else if(sqQ.matches){const b=info.offsetHeight,x=info.offsetLeft+info.offsetWidth/2;S=Math.max(90,Math.min(info.offsetWidth*.66,(h-b-110)/1.72,480));const p=Math.max(20,(h-S*1.72-34-b)/2);main.style.setProperty('--ib',p.toFixed(1)+'px');CX=x;CY=p+S*.76}
@@ -458,7 +463,7 @@ function contact(){if(tallQ.matches){$('talk').scrollIntoView({behavior:RM?'auto
 {const phoneQ=matchMedia('(max-aspect-ratio:21/20) and (max-width:599px),(max-height:480px)'),m=btns.querySelector('a[href^=mailto]'),mail=m.href,set=()=>{m.href=phoneQ.matches?mail:'#contact';m.title=phoneQ.matches?'Email':'Contact';m.setAttribute('aria-label',m.title)};set();phoneQ.addEventListener('change',set);   // on a phone, held either way, it opens an email
 m.addEventListener('click',e=>{if(phoneQ.matches||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();m.blur();if(!tallQ.matches&&rest===N){const a=$('talk').querySelector('.more');a.classList.remove('nudge');a.offsetWidth;a.classList.add('nudge')}else contact()})}   // already there: it points at the address
 // the cards: the one you click grows into the front of the cube, without rolling through the ones before it
-function enter(i,hot){if(tallQ.matches){go(i);main.scrollIntoView({behavior:RM?'auto':'smooth'});return}if(rest>=0)return;closeSettings();lift=hot?1.035:1;$('cube').classList.toggle('picked',!!hot);via=i;rest=i;pull=0;since=performance.now();mark(i)}
+function enter(i,hot){if(tallQ.matches){go(i);main.scrollIntoView({behavior:RM?'auto':'smooth'});return}if(rest>=0)return;closeSettings();lift=hot?1.035:1;$('cube').classList.toggle('picked',!!hot);spotAt=cards[i].getBoundingClientRect();via=i;rest=i;pull=0;since=performance.now();mark(i)}
 function top0(){if(tallQ.matches){scrollTo({top:0,behavior:RM?'auto':'smooth'});return}if(rest<0)return;closeSettings();if(via===null){via=s>N-.5?N:hold!==null?hold:Math.min(N-1,Math.round(Math.max(0,s)));s=Math.min(s,0);v=0}hold=null;shown=-1;lift=1;$('cube').classList.remove('picked');rest=-1;pull=0;since=performance.now()}
 cards.forEach((c,i)=>{c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')c.classList.add('on')});c.addEventListener('pointerleave',()=>c.classList.remove('on'));c.addEventListener('click',e=>{e.preventDefault();const hot=c.classList.contains('on');c.classList.remove('on');c.blur();enter(i,hot)})});
 for(const e of[main,$('cards'),$('talk')])e.addEventListener('dragstart',e=>e.preventDefault());
@@ -470,7 +475,9 @@ face.addEventListener('click',()=>{if(rest>=0)top0()});$('up').addEventListener(
 // ---- drawing
 const tilt={x:-12,y:-25,b:0};let mxp=null,myp=0;
 hit.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=hit.getBoundingClientRect();mxp=(e.clientX-r.left)/r.width-.5;myp=(e.clientY-r.top)/r.height-.5});hit.addEventListener('pointerleave',()=>mxp=null);
-hit.addEventListener('click',e=>{if(via!==null||Math.abs(s-rest)>.12)e.preventDefault()});   // opens its page only once a side has settled
+hit.addEventListener('click',e=>{if(rest<0||rest>=N||(via===null&&Math.abs(s-rest)>.6))e.preventDefault()});   // no need to wait for the cube: once the new side is mostly in view, it opens
+// a second click where the card was opens its page too, while the card is still on its way
+let spotAt=null;$('page').addEventListener('click',e=>{if(!spotAt||via===null||rest<0||rest>=N||e.defaultPrevented||e.target.closest('a,button'))return;const r=spotAt;if(e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom)location.href=B[rest].page});
 // the closing view: the cube leaves at the top while the words come up from below. end: how far along that is
 let end=0,end0=0;
 function talk(){if(end===end0)return;end0=end;const e=smooth(end),x=$('talk'),o=smooth((end-.35)/.6),off=via===N||s<0;info.style.opacity=off?0:end?cl(1-end*2.6).toFixed(3):'';info.style.visibility=off||end>.4?'hidden':'';info.style.transform=end?`translateY(${(-e*h*.3).toFixed(1)}px)`:'';hit.style.visibility=off||end>.02?'hidden':'';
@@ -485,6 +492,7 @@ function place(){if(listQ.matches)return;const r=Math.min(N-1,via!==null?via:hol
  $('cube').style.opacity=cl(inn*3).toFixed(3);$('cube').style.visibility=fly&&(T<AWAY||via===N)||c<.002?'hidden':'';$('cube').style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${z.toFixed(4)})`;$('solid').style.transform=m3(V);
  for(const o of sides){const g=Q.map(a=>a[0]*o.n[0]+a[1]*o.n[1]+a[2]*o.n[2]);if(V[2][0]*o.n[0]+V[2][1]*o.n[1]+V[2][2]*o.n[2]<-.35)continue;const L=j=>[-.35,-.85,.3].reduce((t,l,i)=>t+l*(Q[i][0]*o.T[0][j]+Q[i][1]*o.T[1][j]+Q[i][2]*o.T[2][j]),0);o.d.style.setProperty('--a',(Math.atan2(L(0),-L(1))/rad).toFixed(1)+'deg');o.d.style.setProperty('--b',smooth((g[2]-.12)/.42).toFixed(3));o.d.style.setProperty('--l',cl(.42-g[1]*.58-g[0]*.3).toFixed(3))}
  const e=S/2-R,P=[];for(let i=0;i<8;i++){const a=[(i&1?1:-1)*e,(i&2?1:-1)*e,(i&4?1:-1)*e],v=V.map(l=>l[0]*a[0]+l[1]*a[1]+l[2]*a[2]),g=PV/(PV-v[2]);for(let j=0;j<16;j++){const t=j*Math.PI/8;P.push([(v[0]+R*Math.cos(t))*g,(v[1]+R*Math.sin(t))*g])}}
+ hit.style.transform=fly?`translate(${(x-CX).toFixed(1)}px,${(y-CY).toFixed(1)}px) scale(${z.toFixed(3)})`:'';
  $('hull').setAttribute('d','M'+hull(P).map(a=>a[0].toFixed(1)+' '+a[1].toFixed(1)).join('L')+'Z');
  const l=(1-tilt.b/90)*z;$('shade').style.transform=`translate(${(x-S*.68*l).toFixed(1)}px,${(CY+S*.76).toFixed(1)}px) scale(${l.toFixed(3)})`;$('shade').style.opacity=(via===N?0:(fly?smooth((T-.5)/.46):c)*cl(1-end*2.2)).toFixed(3)}
 let last=0,start=0;function frame(n){const d=Math.min(.05,(n-last)/1000);last=n;if(inn<1)inn=cl((n-start-260)/1150);
